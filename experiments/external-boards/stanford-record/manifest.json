@@ -1,0 +1,721 @@
+{
+  "source_frames": [
+    {
+      "id": "f000000",
+      "time": 0.0,
+      "pts": 0,
+      "time_base": "1/30000",
+      "decode_index": 0,
+      "image": "cache/decode/frame-000000.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000001",
+      "time": 0.5005,
+      "pts": 15015,
+      "time_base": "1/30000",
+      "decode_index": 15,
+      "image": "cache/decode/frame-000001.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000002",
+      "time": 1.001,
+      "pts": 30030,
+      "time_base": "1/30000",
+      "decode_index": 30,
+      "image": "cache/decode/frame-000002.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000003",
+      "time": 1.5015,
+      "pts": 45045,
+      "time_base": "1/30000",
+      "decode_index": 45,
+      "image": "cache/decode/frame-000003.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000004",
+      "time": 2.002,
+      "pts": 60060,
+      "time_base": "1/30000",
+      "decode_index": 60,
+      "image": "cache/decode/frame-000004.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000005",
+      "time": 2.5025,
+      "pts": 75075,
+      "time_base": "1/30000",
+      "decode_index": 75,
+      "image": "cache/decode/frame-000005.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000006",
+      "time": 3.003,
+      "pts": 90090,
+      "time_base": "1/30000",
+      "decode_index": 90,
+      "image": "cache/decode/frame-000006.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000007",
+      "time": 3.5035,
+      "pts": 105105,
+      "time_base": "1/30000",
+      "decode_index": 105,
+      "image": "cache/decode/frame-000007.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000008",
+      "time": 4.004,
+      "pts": 120120,
+      "time_base": "1/30000",
+      "decode_index": 120,
+      "image": "cache/decode/frame-000008.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000009",
+      "time": 4.5045,
+      "pts": 135135,
+      "time_base": "1/30000",
+      "decode_index": 135,
+      "image": "cache/decode/frame-000009.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000010",
+      "time": 5.005,
+      "pts": 150150,
+      "time_base": "1/30000",
+      "decode_index": 150,
+      "image": "cache/decode/frame-000010.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000011",
+      "time": 5.5055,
+      "pts": 165165,
+      "time_base": "1/30000",
+      "decode_index": 165,
+      "image": "cache/decode/frame-000011.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000012",
+      "time": 6.006,
+      "pts": 180180,
+      "time_base": "1/30000",
+      "decode_index": 180,
+      "image": "cache/decode/frame-000012.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000013",
+      "time": 6.5065,
+      "pts": 195195,
+      "time_base": "1/30000",
+      "decode_index": 195,
+      "image": "cache/decode/frame-000013.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000014",
+      "time": 7.007,
+      "pts": 210210,
+      "time_base": "1/30000",
+      "decode_index": 210,
+      "image": "cache/decode/frame-000014.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000015",
+      "time": 7.5075,
+      "pts": 225225,
+      "time_base": "1/30000",
+      "decode_index": 225,
+      "image": "cache/decode/frame-000015.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000016",
+      "time": 8.008,
+      "pts": 240240,
+      "time_base": "1/30000",
+      "decode_index": 240,
+      "image": "cache/decode/frame-000016.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000017",
+      "time": 8.5085,
+      "pts": 255255,
+      "time_base": "1/30000",
+      "decode_index": 255,
+      "image": "cache/decode/frame-000017.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000018",
+      "time": 9.009,
+      "pts": 270270,
+      "time_base": "1/30000",
+      "decode_index": 270,
+      "image": "cache/decode/frame-000018.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000019",
+      "time": 9.5095,
+      "pts": 285285,
+      "time_base": "1/30000",
+      "decode_index": 285,
+      "image": "cache/decode/frame-000019.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000020",
+      "time": 10.01,
+      "pts": 300300,
+      "time_base": "1/30000",
+      "decode_index": 300,
+      "image": "cache/decode/frame-000020.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000021",
+      "time": 10.5105,
+      "pts": 315315,
+      "time_base": "1/30000",
+      "decode_index": 315,
+      "image": "cache/decode/frame-000021.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000022",
+      "time": 11.011,
+      "pts": 330330,
+      "time_base": "1/30000",
+      "decode_index": 330,
+      "image": "cache/decode/frame-000022.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000023",
+      "time": 11.5115,
+      "pts": 345345,
+      "time_base": "1/30000",
+      "decode_index": 345,
+      "image": "cache/decode/frame-000023.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000024",
+      "time": 12.012,
+      "pts": 360360,
+      "time_base": "1/30000",
+      "decode_index": 360,
+      "image": "cache/decode/frame-000024.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000025",
+      "time": 12.5125,
+      "pts": 375375,
+      "time_base": "1/30000",
+      "decode_index": 375,
+      "image": "cache/decode/frame-000025.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000026",
+      "time": 13.013,
+      "pts": 390390,
+      "time_base": "1/30000",
+      "decode_index": 390,
+      "image": "cache/decode/frame-000026.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000027",
+      "time": 13.5135,
+      "pts": 405405,
+      "time_base": "1/30000",
+      "decode_index": 405,
+      "image": "cache/decode/frame-000027.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000028",
+      "time": 14.014,
+      "pts": 420420,
+      "time_base": "1/30000",
+      "decode_index": 420,
+      "image": "cache/decode/frame-000028.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000029",
+      "time": 14.5145,
+      "pts": 435435,
+      "time_base": "1/30000",
+      "decode_index": 435,
+      "image": "cache/decode/frame-000029.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000030",
+      "time": 15.015,
+      "pts": 450450,
+      "time_base": "1/30000",
+      "decode_index": 450,
+      "image": "cache/decode/frame-000030.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000031",
+      "time": 15.5155,
+      "pts": 465465,
+      "time_base": "1/30000",
+      "decode_index": 465,
+      "image": "cache/decode/frame-000031.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000032",
+      "time": 16.016,
+      "pts": 480480,
+      "time_base": "1/30000",
+      "decode_index": 480,
+      "image": "cache/decode/frame-000032.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000033",
+      "time": 16.5165,
+      "pts": 495495,
+      "time_base": "1/30000",
+      "decode_index": 495,
+      "image": "cache/decode/frame-000033.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000034",
+      "time": 17.017,
+      "pts": 510510,
+      "time_base": "1/30000",
+      "decode_index": 510,
+      "image": "cache/decode/frame-000034.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000035",
+      "time": 17.5175,
+      "pts": 525525,
+      "time_base": "1/30000",
+      "decode_index": 525,
+      "image": "cache/decode/frame-000035.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000036",
+      "time": 18.018,
+      "pts": 540540,
+      "time_base": "1/30000",
+      "decode_index": 540,
+      "image": "cache/decode/frame-000036.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000037",
+      "time": 18.5185,
+      "pts": 555555,
+      "time_base": "1/30000",
+      "decode_index": 555,
+      "image": "cache/decode/frame-000037.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000038",
+      "time": 19.019,
+      "pts": 570570,
+      "time_base": "1/30000",
+      "decode_index": 570,
+      "image": "cache/decode/frame-000038.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000039",
+      "time": 19.5195,
+      "pts": 585585,
+      "time_base": "1/30000",
+      "decode_index": 585,
+      "image": "cache/decode/frame-000039.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000040",
+      "time": 20.02,
+      "pts": 600600,
+      "time_base": "1/30000",
+      "decode_index": 600,
+      "image": "cache/decode/frame-000040.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000041",
+      "time": 20.5205,
+      "pts": 615615,
+      "time_base": "1/30000",
+      "decode_index": 615,
+      "image": "cache/decode/frame-000041.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000042",
+      "time": 21.021,
+      "pts": 630630,
+      "time_base": "1/30000",
+      "decode_index": 630,
+      "image": "cache/decode/frame-000042.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000043",
+      "time": 21.5215,
+      "pts": 645645,
+      "time_base": "1/30000",
+      "decode_index": 645,
+      "image": "cache/decode/frame-000043.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000044",
+      "time": 22.022,
+      "pts": 660660,
+      "time_base": "1/30000",
+      "decode_index": 660,
+      "image": "cache/decode/frame-000044.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000045",
+      "time": 22.5225,
+      "pts": 675675,
+      "time_base": "1/30000",
+      "decode_index": 675,
+      "image": "cache/decode/frame-000045.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000046",
+      "time": 23.023,
+      "pts": 690690,
+      "time_base": "1/30000",
+      "decode_index": 690,
+      "image": "cache/decode/frame-000046.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000047",
+      "time": 23.5235,
+      "pts": 705705,
+      "time_base": "1/30000",
+      "decode_index": 705,
+      "image": "cache/decode/frame-000047.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000048",
+      "time": 24.024,
+      "pts": 720720,
+      "time_base": "1/30000",
+      "decode_index": 720,
+      "image": "cache/decode/frame-000048.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000049",
+      "time": 24.5245,
+      "pts": 735735,
+      "time_base": "1/30000",
+      "decode_index": 735,
+      "image": "cache/decode/frame-000049.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000050",
+      "time": 25.025,
+      "pts": 750750,
+      "time_base": "1/30000",
+      "decode_index": 750,
+      "image": "cache/decode/frame-000050.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000051",
+      "time": 25.5255,
+      "pts": 765765,
+      "time_base": "1/30000",
+      "decode_index": 765,
+      "image": "cache/decode/frame-000051.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000052",
+      "time": 26.026,
+      "pts": 780780,
+      "time_base": "1/30000",
+      "decode_index": 780,
+      "image": "cache/decode/frame-000052.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000053",
+      "time": 26.5265,
+      "pts": 795795,
+      "time_base": "1/30000",
+      "decode_index": 795,
+      "image": "cache/decode/frame-000053.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000054",
+      "time": 27.027,
+      "pts": 810810,
+      "time_base": "1/30000",
+      "decode_index": 810,
+      "image": "cache/decode/frame-000054.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000055",
+      "time": 27.5275,
+      "pts": 825825,
+      "time_base": "1/30000",
+      "decode_index": 825,
+      "image": "cache/decode/frame-000055.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000056",
+      "time": 28.028,
+      "pts": 840840,
+      "time_base": "1/30000",
+      "decode_index": 840,
+      "image": "cache/decode/frame-000056.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000057",
+      "time": 28.5285,
+      "pts": 855855,
+      "time_base": "1/30000",
+      "decode_index": 855,
+      "image": "cache/decode/frame-000057.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000058",
+      "time": 29.029,
+      "pts": 870870,
+      "time_base": "1/30000",
+      "decode_index": 870,
+      "image": "cache/decode/frame-000058.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000059",
+      "time": 29.5295,
+      "pts": 885885,
+      "time_base": "1/30000",
+      "decode_index": 885,
+      "image": "cache/decode/frame-000059.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000060",
+      "time": 30.03,
+      "pts": 900900,
+      "time_base": "1/30000",
+      "decode_index": 900,
+      "image": "cache/decode/frame-000060.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000061",
+      "time": 30.5305,
+      "pts": 915915,
+      "time_base": "1/30000",
+      "decode_index": 915,
+      "image": "cache/decode/frame-000061.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000062",
+      "time": 31.031,
+      "pts": 930930,
+      "time_base": "1/30000",
+      "decode_index": 930,
+      "image": "cache/decode/frame-000062.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000063",
+      "time": 31.5315,
+      "pts": 945945,
+      "time_base": "1/30000",
+      "decode_index": 945,
+      "image": "cache/decode/frame-000063.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000064",
+      "time": 32.032,
+      "pts": 960960,
+      "time_base": "1/30000",
+      "decode_index": 960,
+      "image": "cache/decode/frame-000064.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000065",
+      "time": 32.5325,
+      "pts": 975975,
+      "time_base": "1/30000",
+      "decode_index": 975,
+      "image": "cache/decode/frame-000065.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000066",
+      "time": 33.033,
+      "pts": 990990,
+      "time_base": "1/30000",
+      "decode_index": 990,
+      "image": "cache/decode/frame-000066.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000067",
+      "time": 33.5335,
+      "pts": 1006005,
+      "time_base": "1/30000",
+      "decode_index": 1005,
+      "image": "cache/decode/frame-000067.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000068",
+      "time": 34.034,
+      "pts": 1021020,
+      "time_base": "1/30000",
+      "decode_index": 1020,
+      "image": "cache/decode/frame-000068.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "f000069",
+      "time": 34.5345,
+      "pts": 1036035,
+      "time_base": "1/30000",
+      "decode_index": 1035,
+      "image": "cache/decode/frame-000069.png",
+      "width": 640,
+      "height": 360
+    }
+  ],
+  "config": {
+    "sample_seconds": 0.5,
+    "analysis_width": 640,
+    "board": "whiteboard",
+    "roi": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "confirm": 2,
+    "change_pixels": 35,
+    "change_fraction": 0.001,
+    "cut_fraction": 0.65,
+    "tile_size": 32,
+    "reconstruction": true
+  }
+}

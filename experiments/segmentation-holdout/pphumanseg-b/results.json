@@ -1,0 +1,94 @@
+{
+  "person": "pphumanseg",
+  "ink": null,
+  "person_stage": "b",
+  "checkpoints": {
+    "person": {
+      "adapter": "PPHumanSeg",
+      "file": "human_segmentation_pphumanseg_2023mar.onnx",
+      "sha256": "552d8a984054e59b5d773d24b9b12022b22046ceb2bbc4c9aaeaceb36a9ddf24"
+    },
+    "ink": null
+  },
+  "seconds": 11.25381866600219,
+  "cases": [
+    {
+      "lecture": "unseen-lecture06",
+      "case": 0,
+      "start": 422.422,
+      "end": 427.4265,
+      "pages": 1,
+      "directory": "unseen-lecture06-00",
+      "status": "original",
+      "reason": "hidden_writing_not_preserved",
+      "selected": 426.9265,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.9708328504827021,
+          "recall": 0.9834462277381094,
+          "f1": 0.9770988342572555,
+          "gt_pixels": 109099,
+          "predicted_pixels": 112181,
+          "gt_components_area_ge_10": 313,
+          "component_coverage_at_80pct": 0.9584664536741214
+        },
+        "B": {
+          "precision": 0.9708328504827021,
+          "recall": 0.9834462277381094,
+          "f1": 0.9770988342572555,
+          "gt_pixels": 109099,
+          "predicted_pixels": 112181,
+          "gt_components_area_ge_10": 313,
+          "component_coverage_at_80pct": 0.9584664536741214
+        }
+      }
+    },
+    {
+      "lecture": "unseen-lecture06",
+      "case": 1,
+      "start": 619.1185,
+      "end": 627.6265,
+      "pages": 1,
+      "directory": "unseen-lecture06-01",
+      "status": "composited",
+      "reason": "observed_hidden_writing_recovered",
+      "selected": 627.1265,
+      "provenance": "unseen-lecture06-01/p00000.provenance.json",
+      "metrics": {
+        "A": {
+          "precision": 0.8958005914659907,
+          "recall": 0.9904483189231957,
+          "f1": 0.9407498501614311,
+          "gt_pixels": 104903,
+          "predicted_pixels": 118350,
+          "gt_components_area_ge_10": 321,
+          "component_coverage_at_80pct": 0.9844236760124611
+        },
+        "B": {
+          "precision": 0.9736820364063633,
+          "recall": 0.9939944520175782,
+          "f1": 0.983733401207953,
+          "gt_pixels": 104903,
+          "predicted_pixels": 108937,
+          "gt_components_area_ge_10": 321,
+          "component_coverage_at_80pct": 0.9875389408099688
+        }
+      }
+    }
+  ],
+  "averages": {
+    "A": {
+      "recall": 0.9869472733306526,
+      "precision": 0.9333167209743464,
+      "f1": 0.9589243422093433
+    },
+    "B": {
+      "recall": 0.9887203398778438,
+      "precision": 0.9722574434445327,
+      "f1": 0.9804161177326043
+    }
+  },
+  "model_calls": 27,
+  "mean_model_ms": 20.52059474037917
+}

@@ -1,0 +1,26 @@
+{
+  "person": null,
+  "ink": null,
+  "person_stage": null,
+  "checkpoints": {
+    "person": null,
+    "ink": null
+  },
+  "seconds": 0.5248119039970334,
+  "cases": [
+    {
+      "lecture": "stanford-record",
+      "case": 0,
+      "start": 0,
+      "end": 6,
+      "pages": 2,
+      "directory": "stanford-record-00",
+      "expected_empty": true,
+      "status": "unexpected_page",
+      "selected": 5.005
+    }
+  ],
+  "averages": {},
+  "model_calls": 0,
+  "mean_model_ms": null
+}

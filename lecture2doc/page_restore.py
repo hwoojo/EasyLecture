@@ -50,7 +50,8 @@ def corrected_patch(source,x,y,width,height,roi_box,correction):
     return np.clip(np.rint(source.astype(float)+offset),0,255).astype('uint8')
 
 
-def restore_page(root, folder, page, frames, config, policy=None, states=(), context=None):
+def restore_page(root, folder, page, frames, config, policy=None, states=(), context=None,
+                 *, person_observation=None, ink_observation=None):
     selected=frames[page['selected_frame_id']]
     result=dict(id='pr'+page['id'][1:],board_page_id=page['id'],status='original',
         image=selected['image'],source_frame_ids=[selected['id']],provenance=None,
@@ -59,13 +60,24 @@ def restore_page(root, folder, page, frames, config, policy=None, states=(), con
     if not config.reconstruction:
         result['reason']='reconstruction_disabled';return result
     base_full=cv2.imread(str(root/selected['image']))
-    base=small(base_full,config);initial=measure_features(base,config.board)
+    def measure(frame_id, full):
+        image = small(full, config)
+        measured = measure_features(image, config.board)
+        if person_observation is not None:
+            foreground = person_observation(frame_id, full, image.shape[:2])
+            measured['foreground_core'] = foreground
+            measured['foreground'] = foreground
+        if ink_observation is not None:
+            measured['ink'] = ink_observation(frame_id, full, image.shape[:2])
+        measured['restoration_foreground'] = person_mask(image, measured)
+        return image, measured
+
+    base,initial=measure(selected['id'],base_full)
     h,w=base.shape[:2];kernel=np.ones((3,3),np.uint8)
     near=lambda a: cv2.dilate(a.astype('uint8'),kernel).astype(bool)
     bounds=(policy or {}).get('source_inferred_board_bounds',[0,0,w,h])
     board=np.zeros((h,w),bool);x,y,x2,y2=bounds;board[y:y2,x:x2]=True
     # Only the board interior matters; a lecturer outside it is not a defect.
-    initial['restoration_foreground']=person_mask(base,initial)
     mask=lambda m:m['restoration_foreground']
     if page.get('analysis_board_mask'):
         source_board=cv2.imread(str(root/page['analysis_board_mask']),cv2.IMREAD_GRAYSCALE)
@@ -156,9 +168,7 @@ def restore_page(root, folder, page, frames, config, policy=None, states=(), con
         result['reason']='insufficient_same_state_observations';return result
     observations=[]
     for fid in ids:
-        im=base if fid==selected['id'] else small(cv2.imread(str(root/frames[fid]['image'])),config)
-        m=initial if fid==selected['id'] else measure_features(im,config.board)
-        if 'restoration_foreground' not in m:m['restoration_foreground']=person_mask(im,m)
+        im,m=(base,initial) if fid==selected['id'] else measure(fid,cv2.imread(str(root/frames[fid]['image'])))
         fg=mask(m);ink=m['ink'] & ~fg
         shared=board & ~fg & ~mask(initial)
         if fid!=selected['id']:
@@ -389,14 +399,15 @@ def restore_page(root, folder, page, frames, config, policy=None, states=(), con
     return result
 
 
-def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress=None):
+def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress=None, *, ink_observation=None):
     by_id={f['id']:f for f in frames};results=[]
     contexts=scene_context(root,folder,states,by_id,config) if config.reconstruction and states and not all(p.get('analysis_board_mask') for p in pages) else {}
     for i,page in enumerate(pages):
         checkpoint=folder/(page['id']+'.result.json')
         if checkpoint.exists():result=read(checkpoint)
         else:
-            try:result=restore_page(root,folder,page,by_id,config,policy,states,contexts.get(page['scene']))
+            try:result=restore_page(root,folder,page,by_id,config,policy,states,contexts.get(page['scene']),
+                                    ink_observation=ink_observation)
             except Exception as exc:
                 result=dict(id='pr'+page['id'][1:],board_page_id=page['id'],status='original',
                     image=by_id[page['selected_frame_id']]['image'],source_frame_ids=[page['selected_frame_id']],

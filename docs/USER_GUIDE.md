@@ -48,6 +48,8 @@ MP4V·MKV 등 브라우저 재생 비호환 형식은 자동으로 H.264/AAC 사
 
 ## CLI
 
+V1.1부터 판서 분석은 기본 `--analysis-mode fast`(OpenCV)이며, `--analysis-mode deep`을 지정하면 LectureNet 필기 관측을 사용합니다. 웹 강의 등록에도 같은 선택이 있습니다. 모델 설치와 다운로드는 [V1.1 변경 내역](../README.md#v11-변경-내역--심층-모드-추가)을 참고하세요.
+
 ```bash
 # 자막을 사용한 CPU 누적 판서 기록
 lecture2doc process lecture.mp4 --out data/my-lecture \

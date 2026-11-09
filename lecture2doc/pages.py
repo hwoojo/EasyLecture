@@ -8,21 +8,28 @@ import os
 PAGE_VERSION = '2026-11-02.pages-17'
 
 
-def observations(root, folder, frames, config, progress=None):
+def observations(root, folder, frames, config, progress=None, *, ink_observation=None, ink_signature=None):
     """Checkpoint packed measurements, independently of page decision thresholds."""
-    previous = folder
-    folder = root / 'cache' / 'page-observations' / key([frames,config.board,config.analysis_width,config.roi], 'page-measurements-3')
+    inputs = [frames,config.board,config.analysis_width,config.roi]
+    if ink_signature is not None:
+        inputs.append(ink_signature)
+    folder = root / 'cache' / 'page-observations' / key(inputs, 'page-measurements-3')
     folder.mkdir(parents=True, exist_ok=True)
     chunks = []
-    for start in range(0, len(frames), 128):
+    chunk_size = 16 if ink_observation is not None else 128
+    for start in range(0, len(frames), chunk_size):
         path = folder / f'features-{start:06d}.npz'
         if not path.exists():
             inks, masks, sharp = [], [], []
-            for f in frames[start:start+128]:
+            for index, f in enumerate(frames[start:start+chunk_size], start + 1):
                 image = cv2.imread(str(root / f['image']))
                 if image is None:
                     raise ValueError(f"Unreadable source {f['id']}")
                 m = measure_features(small(image, config), config.board)
+                if ink_observation is not None:
+                    if progress:
+                        progress(f"심층 모드 · LectureNet 판서 관측 {index}/{len(frames)}")
+                    m['ink'] = ink_observation(image, m['ink'].shape)
                 inks.append(np.packbits(m['ink']))
                 masks.append(np.packbits(m['foreground']))
                 sharp.append(m['ink_sharpness'])
@@ -33,7 +40,7 @@ def observations(root, folder, frames, config, progress=None):
         with np.load(path) as data:
             chunks.append({k: data[k].copy() for k in data.files})
         if progress:
-            progress(f"완성 판서 관측 {min(start+128,len(frames))}/{len(frames)}")
+            progress(f"완성 판서 관측 {min(start+chunk_size,len(frames))}/{len(frames)}")
     if not chunks:
         return None
     return dict(ink=np.concatenate([c['ink'] for c in chunks]),
@@ -363,8 +370,8 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None):
         output_pixels='selected_original_only',source_inferred_board_bounds=bounds,persistent_unknown_fraction=unknown_area))
 
 
-def build_pages(root,folder,frames,config,duration,metrics,progress=None):
-    data=observations(root,folder,frames,config,progress)
+def build_pages(root,folder,frames,config,duration,metrics,progress=None, **observation_options):
+    data=observations(root,folder,frames,config,progress, **observation_options)
     result=group_pages(frames,data,config,duration,metrics,folder) if data else dict(pages=[],events=[])
     for page in result['pages']:
         for field,suffix in [('terminal_ink_mask','.target.png'),('analysis_board_mask','.board.png'),('terminal_absence_evidence','.evidence.npz')]:

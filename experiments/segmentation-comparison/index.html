@@ -1,0 +1,227 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<title>AccessMath 세그멘테이션 비교</title>
+<style>body{max-width:1280px;margin:2rem auto;padding:0 1rem;font:16px system-ui}
+img{width:100%;height:auto}table{border-collapse:collapse}td,th{padding:.4rem;border:1px solid #aaa}
+section{margin-bottom:2rem}</style>
+<h1>AccessMath 세그멘테이션 비교</h1>
+<p>동일한 실제 가림 구간에서 다시 생성한 A/B를 구간 밖 참고 원본으로 평가했습니다.</p>
+<table><tr><th>실행<th>A R / P / F1<th>B R / P / F1<th>평균 모델 시간 (ms)
+<tr><td>baseline<td>96.89% / 54.35% / 69.02%<td>99.39% / 85.14% / 90.98%<td>—
+<tr><td>lecturenet<td>96.88% / 59.76% / 72.79%<td>99.43% / 89.49% / 93.33%<td>5331.0
+<tr><td>mediapipe<td>96.06% / 48.78% / 64.31%<td>96.88% / 53.25% / 67.47%<td>88.5
+<tr><td>mediapipe-b<td>96.89% / 54.35% / 69.02%<td>99.39% / 84.70% / 90.69%<td>133.6
+<tr><td>pphumanseg<td>96.10% / 48.86% / 64.41%<td>97.54% / 57.17% / 70.34%<td>9.8
+<tr><td>pphumanseg-b<td>96.89% / 54.35% / 69.02%<td>99.39% / 86.25% / 91.67%<td>17.5
+<tr><td>yolo<td>96.10% / 48.86% / 64.41%<td>97.54% / 56.88% / 70.18%<td>39.9
+<tr><td>yolo-b<td>96.89% / 54.35% / 69.02%<td>99.39% / 85.00% / 90.85%<td>145.6
+</table>
+<h2>동일 프레임의 마스크</h2><img src="same-frame-masks.jpg" alt="동일 원본에 적용한 가림 마스크 비교">
+<section><h2>lecture01 · 구간 1</h2>
+<h3>baseline · 725.225–729.228초</h3>
+<p>A 78.13% · B 99.52% · observed_hidden_writing_recovered · 판서 1장 · 선택 728.728초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/lecture01-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>lecturenet · 725.225–729.228초</h3>
+<p>A 78.13% · B 99.43% · observed_hidden_writing_recovered · 판서 1장 · 선택 728.728초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="lecturenet/lecture01-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe · 725.225–729.228초</h3>
+<p>A 61.21% · B 61.21% · hidden_writing_not_preserved · 판서 1장 · 선택 727.727초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe/lecture01-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe-b · 725.225–729.228초</h3>
+<p>A 78.13% · B 98.81% · observed_hidden_writing_recovered · 판서 1장 · 선택 728.728초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe-b/lecture01-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg · 725.225–729.228초</h3>
+<p>A 61.21% · B 61.21% · hidden_writing_not_preserved · 판서 1장 · 선택 727.727초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg/lecture01-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 725.225–729.228초</h3>
+<p>A 78.13% · B 99.79% · observed_hidden_writing_recovered · 판서 1장 · 선택 728.728초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/lecture01-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo · 725.225–729.228초</h3>
+<p>A 61.21% · B 61.21% · hidden_writing_not_preserved · 판서 1장 · 선택 727.727초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo/lecture01-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo-b · 725.225–729.228초</h3>
+<p>A 78.13% · B 99.28% · observed_hidden_writing_recovered · 판서 1장 · 선택 728.728초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo-b/lecture01-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>lecture01 · 구간 2</h2>
+<h3>baseline · 1035.034–1045.043초</h3>
+<p>A 49.47% · B 84.12% · observed_hidden_writing_recovered · 판서 1장 · 선택 1043.543초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/lecture01-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>lecturenet · 1035.034–1045.043초</h3>
+<p>A 49.47% · B 84.05% · observed_hidden_writing_recovered · 판서 1장 · 선택 1043.543초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="lecturenet/lecture01-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe · 1035.034–1045.043초</h3>
+<p>A 48.70% · B 48.70% · hidden_writing_not_preserved · 판서 1장 · 선택 1043.042초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe/lecture01-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe-b · 1035.034–1045.043초</h3>
+<p>A 49.47% · B 81.57% · observed_hidden_writing_recovered · 판서 1장 · 선택 1043.543초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe-b/lecture01-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg · 1035.034–1045.043초</h3>
+<p>A 49.47% · B 49.47% · hidden_writing_not_preserved · 판서 1장 · 선택 1043.543초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg/lecture01-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 1035.034–1045.043초</h3>
+<p>A 49.47% · B 87.77% · observed_hidden_writing_recovered · 판서 1장 · 선택 1043.543초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/lecture01-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo · 1035.034–1045.043초</h3>
+<p>A 49.47% · B 49.47% · hidden_writing_not_preserved · 판서 1장 · 선택 1043.543초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo/lecture01-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo-b · 1035.034–1045.043초</h3>
+<p>A 49.47% · B 81.70% · observed_hidden_writing_recovered · 판서 1장 · 선택 1043.543초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo-b/lecture01-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>lecture01 · 구간 3</h2>
+<h3>baseline · 591.091–598.097초</h3>
+<p>A 69.10% · B 97.48% · observed_hidden_writing_recovered · 판서 1장 · 선택 591.091초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/lecture01-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>lecturenet · 591.091–598.097초</h3>
+<p>A 77.28% · B 98.75% · observed_hidden_writing_recovered · 판서 1장 · 선택 597.597초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="lecturenet/lecture01-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe · 591.091–598.097초</h3>
+<p>A 60.71% · B 60.71% · hidden_writing_not_preserved · 판서 1장 · 선택 596.596초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe/lecture01-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe-b · 591.091–598.097초</h3>
+<p>A 69.10% · B 97.71% · observed_hidden_writing_recovered · 판서 1장 · 선택 591.091초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe-b/lecture01-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg · 591.091–598.097초</h3>
+<p>A 60.71% · B 60.71% · hidden_writing_not_preserved · 판서 1장 · 선택 596.596초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg/lecture01-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 591.091–598.097초</h3>
+<p>A 69.10% · B 98.31% · observed_hidden_writing_recovered · 판서 1장 · 선택 591.091초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/lecture01-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo · 591.091–598.097초</h3>
+<p>A 60.71% · B 60.71% · hidden_writing_not_preserved · 판서 1장 · 선택 596.596초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo/lecture01-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo-b · 591.091–598.097초</h3>
+<p>A 69.10% · B 97.86% · observed_hidden_writing_recovered · 판서 1장 · 선택 591.091초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo-b/lecture01-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>lecture01 · 구간 4</h2>
+<h3>baseline · 330.830–340.840초</h3>
+<p>A 82.76% · B 99.97% · observed_hidden_writing_recovered · 판서 1장 · 선택 340.340초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/lecture01-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>lecturenet · 330.830–340.840초</h3>
+<p>A 82.76% · B 99.13% · observed_hidden_writing_recovered · 판서 1장 · 선택 340.340초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="lecturenet/lecture01-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe · 330.830–340.840초</h3>
+<p>A 71.15% · B 96.45% · observed_hidden_writing_recovered · 판서 1장 · 선택 333.834초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe/lecture01-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe-b · 330.830–340.840초</h3>
+<p>A 82.76% · B 99.86% · observed_hidden_writing_recovered · 판서 1장 · 선택 340.340초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe-b/lecture01-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg · 330.830–340.840초</h3>
+<p>A 71.15% · B 97.40% · observed_hidden_writing_recovered · 판서 1장 · 선택 333.834초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg/lecture01-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 330.830–340.840초</h3>
+<p>A 82.76% · B 99.05% · observed_hidden_writing_recovered · 판서 1장 · 선택 340.340초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/lecture01-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo · 330.830–340.840초</h3>
+<p>A 71.15% · B 96.40% · observed_hidden_writing_recovered · 판서 1장 · 선택 333.834초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo/lecture01-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo-b · 330.830–340.840초</h3>
+<p>A 82.76% · B 99.98% · observed_hidden_writing_recovered · 판서 1장 · 선택 340.340초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo-b/lecture01-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>lecture02 · 구간 1</h2>
+<h3>baseline · 1880.879–1885.883초</h3>
+<p>A 71.06% · B 93.04% · observed_hidden_writing_recovered · 판서 1장 · 선택 1883.882초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/lecture02-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>lecturenet · 1880.879–1885.883초</h3>
+<p>A 90.94% · B 98.73% · observed_hidden_writing_recovered · 판서 1장 · 선택 1880.879초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="lecturenet/lecture02-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe · 1880.879–1885.883초</h3>
+<p>A 71.06% · B 71.06% · hidden_writing_not_preserved · 판서 1장 · 선택 1883.882초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe/lecture02-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe-b · 1880.879–1885.883초</h3>
+<p>A 71.06% · B 94.75% · observed_hidden_writing_recovered · 판서 1장 · 선택 1883.882초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe-b/lecture02-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg · 1880.879–1885.883초</h3>
+<p>A 71.06% · B 92.26% · observed_hidden_writing_recovered · 판서 1장 · 선택 1883.882초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg/lecture02-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 1880.879–1885.883초</h3>
+<p>A 71.06% · B 94.77% · observed_hidden_writing_recovered · 판서 1장 · 선택 1883.882초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/lecture02-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo · 1880.879–1885.883초</h3>
+<p>A 71.06% · B 91.98% · observed_hidden_writing_recovered · 판서 1장 · 선택 1883.882초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo/lecture02-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo-b · 1880.879–1885.883초</h3>
+<p>A 71.06% · B 94.50% · observed_hidden_writing_recovered · 판서 1장 · 선택 1883.882초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo-b/lecture02-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>lecture02 · 구간 2</h2>
+<h3>baseline · 1885.884–1891.889초</h3>
+<p>A 66.67% · B 94.10% · observed_hidden_writing_recovered · 판서 1장 · 선택 1889.888초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/lecture02-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>lecturenet · 1885.884–1891.889초</h3>
+<p>A 66.67% · B 99.58% · observed_hidden_writing_recovered · 판서 1장 · 선택 1889.888초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="lecturenet/lecture02-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe · 1885.884–1891.889초</h3>
+<p>A 66.67% · B 66.67% · hidden_writing_not_preserved · 판서 1장 · 선택 1889.888초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe/lecture02-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe-b · 1885.884–1891.889초</h3>
+<p>A 66.67% · B 93.80% · observed_hidden_writing_recovered · 판서 1장 · 선택 1889.888초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe-b/lecture02-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg · 1885.884–1891.889초</h3>
+<p>A 66.67% · B 66.67% · hidden_writing_not_preserved · 판서 1장 · 선택 1889.888초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg/lecture02-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 1885.884–1891.889초</h3>
+<p>A 66.67% · B 94.08% · observed_hidden_writing_recovered · 판서 1장 · 선택 1889.888초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/lecture02-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo · 1885.884–1891.889초</h3>
+<p>A 66.67% · B 66.67% · hidden_writing_not_preserved · 판서 1장 · 선택 1889.888초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo/lecture02-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo-b · 1885.884–1891.889초</h3>
+<p>A 66.67% · B 94.10% · observed_hidden_writing_recovered · 판서 1장 · 선택 1889.888초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo-b/lecture02-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>lecture02 · 구간 3</h2>
+<h3>baseline · 2158.156–2162.160초</h3>
+<p>A 67.19% · B 67.12% · observed_hidden_writing_recovered · 판서 1장 · 선택 2160.659초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/lecture02-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>lecturenet · 2158.156–2162.160초</h3>
+<p>A 67.19% · B 67.14% · observed_hidden_writing_recovered · 판서 1장 · 선택 2160.659초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="lecturenet/lecture02-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe · 2158.156–2162.160초</h3>
+<p>A 67.19% · B 67.19% · no_safe_hidden_writing_gain · 판서 1장 · 선택 2160.659초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe/lecture02-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe-b · 2158.156–2162.160초</h3>
+<p>A 67.19% · B 67.19% · no_safe_hidden_writing_gain · 판서 1장 · 선택 2160.659초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe-b/lecture02-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg · 2158.156–2162.160초</h3>
+<p>A 67.19% · B 67.19% · no_safe_hidden_writing_gain · 판서 1장 · 선택 2160.659초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg/lecture02-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 2158.156–2162.160초</h3>
+<p>A 67.19% · B 67.19% · no_safe_hidden_writing_gain · 판서 1장 · 선택 2160.659초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/lecture02-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo · 2158.156–2162.160초</h3>
+<p>A 67.19% · B 67.19% · no_safe_hidden_writing_gain · 판서 1장 · 선택 2160.659초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo/lecture02-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo-b · 2158.156–2162.160초</h3>
+<p>A 67.19% · B 67.19% · no_safe_hidden_writing_gain · 판서 1장 · 선택 2160.659초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo-b/lecture02-02/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>lecture02 · 구간 4</h2>
+<h3>baseline · 433.933–437.937초</h3>
+<p>A 67.79% · B 92.46% · observed_hidden_writing_recovered · 판서 1장 · 선택 436.436초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/lecture02-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>lecturenet · 433.933–437.937초</h3>
+<p>A 69.83% · B 99.79% · observed_hidden_writing_recovered · 판서 1장 · 선택 437.437초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="lecturenet/lecture02-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe · 433.933–437.937초</h3>
+<p>A 67.79% · B 67.79% · hidden_writing_not_preserved · 판서 1장 · 선택 436.436초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe/lecture02-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mediapipe-b · 433.933–437.937초</h3>
+<p>A 67.79% · B 91.79% · observed_hidden_writing_recovered · 판서 1장 · 선택 436.436초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mediapipe-b/lecture02-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg · 433.933–437.937초</h3>
+<p>A 67.79% · B 67.79% · hidden_writing_not_preserved · 판서 1장 · 선택 436.436초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg/lecture02-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 433.933–437.937초</h3>
+<p>A 67.79% · B 92.37% · observed_hidden_writing_recovered · 판서 1장 · 선택 436.436초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/lecture02-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo · 433.933–437.937초</h3>
+<p>A 67.79% · B 67.79% · hidden_writing_not_preserved · 판서 1장 · 선택 436.436초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo/lecture02-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>yolo-b · 433.933–437.937초</h3>
+<p>A 67.79% · B 92.19% · observed_hidden_writing_recovered · 판서 1장 · 선택 436.436초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="yolo-b/lecture02-03/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+</html>

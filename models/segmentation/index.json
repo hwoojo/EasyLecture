@@ -1,0 +1,39 @@
+{
+  "models": {
+    "selfie_multiclass_256x256": {
+      "filename": "selfie_multiclass_256x256.tflite",
+      "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite",
+      "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+      "license": "Apache-2.0",
+      "labels": [
+        "background",
+        "hair",
+        "body-skin",
+        "face-skin",
+        "clothes",
+        "others"
+      ]
+    },
+    "pphumanseg_2023mar": {
+      "filename": "human_segmentation_pphumanseg_2023mar.onnx",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/human_segmentation_pphumanseg/human_segmentation_pphumanseg_2023mar.onnx",
+      "sha256": "552d8a984054e59b5d773d24b9b12022b22046ceb2bbc4c9aaeaceb36a9ddf24",
+      "license": "Apache-2.0"
+    },
+    "yolo26n_seg": {
+      "filename": "yolo26n-seg.pt",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt",
+      "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+      "license": "AGPL-3.0 or Enterprise",
+      "classes_used": [
+        "person"
+      ]
+    },
+    "lecturenet_v34": {
+      "filename": "lecturenet_v34.dat",
+      "url": "https://www.dropbox.com/scl/fi/j4odjoft6sz6foe7c8qao/LectureNet_model_BIN_V34_final.dat?rlkey=903f7hronoc7ao360ykxbakwb&dl=1",
+      "sha256": "d3721339db6cc2d2de2a29816bfcaca38f2d4c4bc8a1eb75a7402a194604b144",
+      "upstream_code_revision": "245d58a20393166addacb9ece75326ef3455b16f"
+    }
+  }
+}

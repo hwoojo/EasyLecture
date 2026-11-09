@@ -2,7 +2,24 @@
 
 강의 영상을 분석해 판서가 완성되는 흐름을 기록하고, 각 결과를 원본 영상과 확인하는 로컬 웹 앱입니다. 누적 판서를 구간별로 정리하고(A), 같은 판서 상태의 여러 관측에서 가려진 부분을 보완하며(B), 판서 이미지에서 문자를 인식합니다(C). A/B와 OCR은 CPU에서 로컬로 실행합니다.
 
-현재 버전은 **V1 = A + B + C(OCR)**입니다. 음성 전사와 자막 입력도 선택 기능으로 제공하며, 수식의 LaTeX 변환과 강의 노트 작성은 아직 포함하지 않습니다. 기능과 실험 결과는 아래 문서에서 확인할 수 있습니다.
+현재 버전은 **V1.1**입니다. A/B/C(OCR)와 선택 기능으로 음성 전사 및 자막 입력을 제공합니다.
+
+## V1.1 변경 내역 · 심층 모드 추가
+
+강의 등록에서 **빠른 모드 · OpenCV** 또는 **심층 모드 · LectureNet**을 선택할 수 있습니다. 기본값은 빠른 모드입니다. 심층 모드는 공개 FCN-LectureNet V34로 필기 획을 감지해 A의 대표 원본 선택과 B의 관측 기반 복원에 사용합니다. 처리 시간은 영상 해상도와 프레임 수에 따라 늘어납니다.
+
+심층 모드를 사용하려면 저장소의 가상환경에서 모델을 한 번 준비합니다. 아래 CPU PyTorch 설치 명령은 Linux/WSL용입니다. macOS에서는 `.[deep]` 설치가 PyTorch도 설치합니다.
+
+```bash
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e '.[deep]'
+lecture2doc lecturenet-model
+lecture2doc process lecture.mp4 --out data/my-lecture-deep --analysis-mode deep --ocr off
+```
+
+웹에서는 실행 환경을 설치한 뒤 강의 등록 화면에서 **LectureNet 모델 다운로드**를 눌러 가중치를 받을 수 있습니다. 다운로드가 끝나면 심층 모드를 선택해 강의를 등록하세요. 내 강의 목록과 상세 화면에서 처리에 사용한 모드를 확인할 수 있습니다.
+
+가중치는 `models/segmentation/lecturenet_v34.dat`에 저장됩니다. `LECTURE2DOC_LECTURENET_MODEL`로 파일 위치를 바꿀 수 있습니다. [외부 영상 비교](docs/EXTERNAL_BOARD_COMPARISON.md)
 
 ## A/B/C
 
@@ -129,6 +146,8 @@ OCR과 음성 전사는 각각 `.[ocr]`, `.[stt]` 선택 의존성입니다. 고
 - [아키텍처와 데이터 계약](docs/ARCHITECTURE.md)
 - [개발 범위와 로드맵](docs/ROADMAP.md)
 - [A/B 개선 보고서와 최신 결과](docs/AB_REFINEMENT.md)
+- [판서 세그멘테이션 조사와 첫 실험 목표](docs/SEGMENTATION_SURVEY.md)
+- [공개 체크포인트 실행 비교](docs/SEGMENTATION_COMPARISON.md)
 - [V1 OCR 구현과 실행 결과](docs/V1_OCR.md)
 - [검증 기록과 남은 한계](docs/VALIDATION.md)
 - [AccessMath 재현 및 비교](docs/ACCESSMATH.md)

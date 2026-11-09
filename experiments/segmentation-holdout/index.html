@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<title>AccessMath 세그멘테이션 비교</title>
+<style>body{max-width:1280px;margin:2rem auto;padding:0 1rem;font:16px system-ui}
+img{width:100%;height:auto}table{border-collapse:collapse}td,th{padding:.4rem;border:1px solid #aaa}
+section{margin-bottom:2rem}</style>
+<h1>AccessMath 세그멘테이션 비교</h1>
+<p>동일한 실제 가림 구간에서 다시 생성한 A/B를 구간 밖 참고 원본으로 평가했습니다.</p>
+<table><tr><th>실행<th>A R / P / F1<th>B R / P / F1<th>평균 모델 시간 (ms)
+<tr><td>baseline<td>98.69% / 93.33% / 95.89%<td>98.88% / 97.57% / 98.22%<td>—
+<tr><td>pphumanseg-b<td>98.69% / 93.33% / 95.89%<td>98.87% / 97.23% / 98.04%<td>20.5
+</table>
+<section><h2>unseen-lecture06 · 구간 1</h2>
+<h3>baseline · 422.422–427.426초</h3>
+<p>A 97.71% · B 97.71% · hidden_writing_not_preserved · 판서 1장 · 선택 426.926초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/unseen-lecture06-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 422.422–427.426초</h3>
+<p>A 97.71% · B 97.71% · hidden_writing_not_preserved · 판서 1장 · 선택 426.926초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/unseen-lecture06-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>unseen-lecture06 · 구간 2</h2>
+<h3>baseline · 619.119–627.626초</h3>
+<p>A 94.07% · B 98.73% · observed_hidden_writing_recovered · 판서 1장 · 선택 627.126초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="baseline/unseen-lecture06-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>pphumanseg-b · 619.119–627.626초</h3>
+<p>A 94.07% · B 98.37% · observed_hidden_writing_recovered · 판서 1장 · 선택 627.126초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="pphumanseg-b/unseen-lecture06-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+</html>

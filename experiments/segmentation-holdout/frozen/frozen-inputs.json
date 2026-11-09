@@ -1,0 +1,60 @@
+{
+  "ground_truth_used": false,
+  "record": "experiments/ab-refinement/unseen-lecture06",
+  "policy": "Continuous >=4s intervals, every sampled frame occludes >=2% of central terminal writing; stable co-visible content; at least 12 recoverable ink pixels. Ranked before restoration.",
+  "proposals": [
+    {
+      "parent_page_id": "p00002",
+      "frame_ids": [
+        "f000844",
+        "f000845",
+        "f000846",
+        "f000847",
+        "f000848",
+        "f000849",
+        "f000850",
+        "f000851",
+        "f000852",
+        "f000853"
+      ],
+      "start": 422.422,
+      "end": 427.4265,
+      "qualification_hidden_pixels": 934,
+      "qualification_recoverable_pixels": 934,
+      "score": 934,
+      "reference_frame_id": "f000856",
+      "parent_target": "page-decisions/bbcac2872e8a/p00002.target.png",
+      "parent_board": "page-decisions/bbcac2872e8a/p00002.board.png"
+    },
+    {
+      "parent_page_id": "p00003",
+      "frame_ids": [
+        "f001237",
+        "f001238",
+        "f001239",
+        "f001240",
+        "f001241",
+        "f001242",
+        "f001243",
+        "f001244",
+        "f001245",
+        "f001246",
+        "f001247",
+        "f001248",
+        "f001249",
+        "f001250",
+        "f001251",
+        "f001252",
+        "f001253"
+      ],
+      "start": 619.1185,
+      "end": 627.6265,
+      "qualification_hidden_pixels": 445,
+      "qualification_recoverable_pixels": 445,
+      "score": 445,
+      "reference_frame_id": "f001279",
+      "parent_target": "page-decisions/bbcac2872e8a/p00003.target.png",
+      "parent_board": "page-decisions/bbcac2872e8a/p00003.board.png"
+    }
+  ]
+}

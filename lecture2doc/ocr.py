@@ -252,6 +252,7 @@ def annotate_record(record, config=None, output=None, progress=None, force=False
         root = target
     result = recognize_pages(root, manifest, config, progress, force)
     result["annotation_elapsed_seconds"] = round(time.monotonic()-started, 3)
-    manifest.update(ocr=result, product_version="V1")
+    manifest.update(ocr=result)
+    manifest.setdefault("product_version", "V1")
     write(root / "manifest.json", manifest)
     return manifest

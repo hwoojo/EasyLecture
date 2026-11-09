@@ -76,7 +76,7 @@ def main():
         parser.exit(1, f"{args.port} 포트에 다른 설정 또는 이전 서버가 실행 중입니다. 기존 실행 창에서 Ctrl+C로 종료한 뒤 serve.sh를 다시 실행하세요.\n")
     os.environ["LECTURE2DOC_SERVE_DATA"] = str(data)
     os.environ["LECTURE2DOC_SERVE_RECORD"] = str(record) if record else ""
-    print(f"Lecture2Doc · V1\n주소: {url}\n코드 변경 자동 반영 · 종료: Ctrl+C", flush=True)
+    print(f"Lecture2Doc · V1.1\n주소: {url}\n코드 변경 자동 반영 · 종료: Ctrl+C", flush=True)
     if not args.no_browser:
         def open_when_ready():
             for _ in range(100):

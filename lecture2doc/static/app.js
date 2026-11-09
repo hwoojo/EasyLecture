@@ -6,6 +6,7 @@ const selectedBoards=new Set();
 const boardNumber=(s,i)=>s.display_number??i+1;
 const editOptions=(method,body)=>({method,headers:{'X-Lecture2Doc':'1','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
 let libraryLoading=false,libraryRefreshRequested=false,hasActiveJobs=false,lastJobsKey=null,lastTrashKey=null;
+const analysisModeLabel=mode=>({deep:'심층 모드 · LectureNet',fast:'빠른 모드 · OpenCV'})[mode]||'분석 모드 미기록';
 const statusLabels={queued:'대기 중',running:'처리 중',complete:'완료',failed:'실패',interrupted:'중단됨'};
 function syncElapsed(label,status){
  if(Number.isFinite(status.elapsed_seconds)){
@@ -32,12 +33,31 @@ const fmt=t=>`${Math.floor(t/3600)?Math.floor(t/3600)+':':''}${String(Math.floor
 const text=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e};
 const file=p=>`/api/jobs/${currentId}/files/${p.split('/').map(encodeURIComponent).join('/')}`;
 async function api(path,options){const r=await fetch(path,options);if(!r.ok){let x=await r.json().catch(()=>({detail:r.statusText}));throw new Error(typeof x.detail==='string'?x.detail:JSON.stringify(x.detail))}return r.json()}
+const modelButton=$('download-lecturenet'), modelStatus=$('lecturenet-status');
+function showLectureNetStatus(state){
+ modelButton.hidden=state.installed;
+ modelButton.disabled=state.downloading;
+ const runtimeHint=state.runtime_ready?'':" · 심층 모드 실행 환경 설치: python -m pip install -e '.[deep]'";
+ modelStatus.textContent=state.downloading?'LectureNet 다운로드 중…':
+  (state.installed?'LectureNet 모델 다운로드 완료':'LectureNet 모델 필요 · 약 63MB')+runtimeHint;
+ if(state.downloading)setTimeout(refreshLectureNetStatus,1500);
+}
+async function refreshLectureNetStatus(){
+ try{showLectureNetStatus(await api('/api/models/lecturenet'))}
+ catch(err){modelStatus.textContent=err.message;modelButton.hidden=false;modelButton.disabled=false}
+}
+modelButton.onclick=async()=>{
+ modelButton.disabled=true;modelStatus.textContent='LectureNet 다운로드 중…';
+ try{showLectureNetStatus(await api('/api/models/lecturenet',editOptions('POST')))}
+ catch(err){modelStatus.textContent=err.message;modelButton.disabled=false}
+};
+refreshLectureNetStatus();
 async function library(force=false){if(libraryLoading){if(force)libraryRefreshRequested=true;return}libraryLoading=true;try{
- const jobs=await api('/api/jobs');hasActiveJobs=jobs.some(j=>['running','queued'].includes(j.status));const jobsKey=JSON.stringify(jobs.map(j=>[j.id,j.name,j.status,j.message,j.can_delete]));if(jobsKey!==lastJobsKey){lastJobsKey=jobsKey;$('count').textContent=jobs.length;$('jobs').replaceChildren();
+ const jobs=await api('/api/jobs');hasActiveJobs=jobs.some(j=>['running','queued'].includes(j.status));const jobsKey=JSON.stringify(jobs.map(j=>[j.id,j.name,j.status,j.message,j.can_delete,j.analysis_mode]));if(jobsKey!==lastJobsKey){lastJobsKey=jobsKey;$('count').textContent=jobs.length;$('jobs').replaceChildren();
  if(!jobs.length)$('jobs').append(text('p','등록한 강의가 없습니다. 첫 강의를 추가해보세요.','hint'));
  for(const job of jobs){
   const row=text('div','','job'),info=text('div',''),actions=text('div','','job-actions');row.dataset.jobId=job.id;
-  info.append(text('p',job.name||`강의 ${job.id.slice(0,6)}`),text('small',job.message===(statusLabels[job.status]||job.status)?job.message:`${statusLabels[job.status]||job.status} · ${job.message}`),elapsedLabel(job));row.append(info);
+  info.append(text('p',job.name||`강의 ${job.id.slice(0,6)}`),text('small',job.message===(statusLabels[job.status]||job.status)?job.message:`${statusLabels[job.status]||job.status} · ${job.message}`),elapsedLabel(job));info.append(text('div',analysisModeLabel(job.analysis_mode),'hint'));row.append(info);
   if(job.status==='complete'){const b=text('button','기록 열기 →');b.onclick=()=>openJob(job.id);actions.append(b)}
   const remove=text('button','삭제','danger');remove.setAttribute('aria-label',`${job.name||'강의'} 삭제`);remove.disabled=job.can_delete===false;remove.onclick=()=>deleteLecture(job.id);actions.append(remove);row.append(actions);$('jobs').append(row);
  }
@@ -62,7 +82,7 @@ async function deleteLecture(id){try{
  notice('강의를 삭제했습니다. 휴지통에서 복원할 수 있습니다.');await library(true);
  }catch(e){notice(e.message)}}
 $('upload').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;showProcessingStatus({status:'running',message:'영상 업로드 중…',elapsed_seconds:0});try{const form=new FormData(e.target);if(!form.get('subtitles').size)form.delete('subtitles');const job=await api('/api/jobs',{method:'POST',headers:{'X-Lecture2Doc':'1'},body:form});showProcessingStatus({status:'queued',message:'처리 대기',elapsed_seconds:0});poll=setInterval(async()=>{try{const s=await api(`/api/jobs/${job.id}`);showProcessingStatus(s);await library(true);if(s.status==='complete'||s.status==='failed'){clearInterval(poll);b.disabled=false;if(s.status==='complete')await openJob(job.id)}}catch(err){clearInterval(poll);b.disabled=false;$('upload-status').textContent=err.message}},1800)}catch(err){$('upload-status').textContent=err.message;b.disabled=false}};
-async function openJob(id){try{currentId=id;manifest=await api(`/api/jobs/${id}/manifest`);$('library').hidden=true;$('workspace').hidden=false;$('title').textContent=manifest.source.name;$('global-flags').textContent=manifest.quality_flags.filter(x=>!['fixed_camera_and_board_roi_require_review','sampling_can_miss_short_lived_writing','persistence_can_miss_short_lived_writing'].includes(x)).map(x=>labels[x]||x).join(' · ');$('video').src=file(manifest.playback);$('video-error').textContent='';$('source-download').href=file(manifest.source.path);$('manifest-download').href=`/api/jobs/${id}/manifest`;$('manifest-download').download='manifest.json';$('state-count').textContent=records().length;$('mode').querySelector('[value=restored]').textContent=manifest.board_pages?'B · 누적 판서 복원':'B · 기존 중간 상태 복원';$('mode').value=pageBAvailable()?'restored':'source';$('mode').querySelector('[value=restored]').disabled=!!manifest.board_pages&&!pageBAvailable();if(!manifest.board_pages)$('global-flags').textContent+=' · 이전 형식: 중간 관측 상태 목록입니다. 누적 판서는 재분석 후 표시됩니다.';$('global-flags').hidden=!$('global-flags').textContent;$('search').value='';selectedBoards.clear();renderDeletedBoards();renderStates();selectState(0);history.replaceState(null,'',`#${id}`)}catch(e){$('upload-status').textContent=e.message}}
+async function openJob(id){try{currentId=id;manifest=await api(`/api/jobs/${id}/manifest`);$('library').hidden=true;$('workspace').hidden=false;$('title').textContent=manifest.source.name;$('analysis-mode-label').textContent=analysisModeLabel(manifest.analysis_mode);$('global-flags').textContent=manifest.quality_flags.filter(x=>!['fixed_camera_and_board_roi_require_review','sampling_can_miss_short_lived_writing','persistence_can_miss_short_lived_writing'].includes(x)).map(x=>labels[x]||x).join(' · ');$('video').src=file(manifest.playback);$('video-error').textContent='';$('source-download').href=file(manifest.source.path);$('manifest-download').href=`/api/jobs/${id}/manifest`;$('manifest-download').download='manifest.json';$('state-count').textContent=records().length;$('mode').querySelector('[value=restored]').textContent=manifest.board_pages?'B · 누적 판서 복원':'B · 기존 중간 상태 복원';$('mode').value=pageBAvailable()?'restored':'source';$('mode').querySelector('[value=restored]').disabled=!!manifest.board_pages&&!pageBAvailable();if(!manifest.board_pages)$('global-flags').textContent+=' · 이전 형식: 중간 관측 상태 목록입니다. 누적 판서는 재분석 후 표시됩니다.';$('global-flags').hidden=!$('global-flags').textContent;$('search').value='';selectedBoards.clear();renderDeletedBoards();renderStates();selectState(0);history.replaceState(null,'',`#${id}`)}catch(e){$('upload-status').textContent=e.message}}
 function updateBoardSelection(){
  $('selected-count').textContent=selectedBoards.size?`${selectedBoards.size}개 선택`:'';
  $('delete-selected-boards').disabled=selectedBoards.size===0;

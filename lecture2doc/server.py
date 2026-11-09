@@ -8,7 +8,7 @@ import re
 import secrets
 import shutil
 import time
-from threading import RLock
+from threading import Lock, RLock
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .pipeline import process
-from .storage import key, read, write
+from .storage import digest, key, read, write
 from .vision import Config
 
 
@@ -55,6 +55,7 @@ def create_app(data_dir=None, record_dir=None):
     app.state.futures = {}
     app.state.run_clocks = {}
     completed_times = {}
+    model_download_lock = Lock()
     revision = code_revision()
     imported = Path(record_dir).resolve() if record_dir else None
     imported_id = "000000000000000000000001"
@@ -118,7 +119,7 @@ def create_app(data_dir=None, record_dir=None):
             item["elapsed_seconds"] = round(time.monotonic()-clock, 3)
         if item["status"] == "queued" and item.get("queued_at"):
             item["elapsed_seconds"] = round(max(0, time.time()-item["queued_at"]), 3)
-        if item["status"] == "complete" and "elapsed_seconds" not in item:
+        if item["status"] == "complete" and ("elapsed_seconds" not in item or "analysis_mode" not in item):
             # Older workers still finish normally during a graceful reload.
             path = root / job_id / "manifest.json"
             if path.is_file():
@@ -126,10 +127,11 @@ def create_app(data_dir=None, record_dir=None):
                 if completed_times.get(job_id, (None,))[0] != stamp:
                     result = read(path)
                     elapsed = result.get("elapsed_seconds") if result.get("elapsed_scope") else None
-                    completed_times[job_id] = (stamp, elapsed)
-                elapsed = completed_times[job_id][1]
+                    completed_times[job_id] = (stamp, elapsed, result.get("analysis_mode"))
+                _, elapsed, mode = completed_times[job_id]
+                item.setdefault("analysis_mode", mode)
                 if elapsed is not None:
-                    item["elapsed_seconds"] = elapsed
+                    item.setdefault("elapsed_seconds", elapsed)
         return item
 
     def board_key(m, field, board):
@@ -162,13 +164,13 @@ def create_app(data_dir=None, record_dir=None):
             m["reconstructed_boards"] = [r for r in m.get("reconstructed_boards", []) if r["board_state_id"] in ids]
         return m
 
-    def run(job_id, video, config, subs, model, language, download, playback, title, ocr_language):
+    def run(job_id, video, config, subs, model, language, download, playback, title, ocr_language, analysis_mode):
         folder = root / job_id
         started = time.time()
         app.state.run_clocks[job_id] = time.monotonic()
         queued = read(folder / "status.json").get("queued_at", started)
         def update(message, status="running"):
-            value = dict(id=job_id, status=status, message=message, queued_at=queued,
+            value = dict(id=job_id, status=status, message=message, queued_at=queued, analysis_mode=analysis_mode,
                          started_at=started, updated_at=time.time(),
                          elapsed_seconds=round(time.monotonic()-app.state.run_clocks[job_id], 3))
             if status != "running":
@@ -177,7 +179,8 @@ def create_app(data_dir=None, record_dir=None):
         try:
             update("처리 시작")
             result = process(video, folder, config, subs, model or None, language or None,
-                    download, playback, progress=update, source_name=title, ocr_language=ocr_language or None)
+                    download, playback, progress=update, source_name=title, ocr_language=ocr_language or None,
+                    analysis_mode=analysis_mode)
             message = "A/B 완료 · OCR 처리 실패" if result.get("ocr", {}).get("status") == "failed" else "완료"
             update(message, "complete")
         except Exception as exc:
@@ -189,8 +192,9 @@ def create_app(data_dir=None, record_dir=None):
         edits = library_edits()
         deleted = edits["deleted"]
         if imported and library_key(imported_id) not in deleted and library_key(imported_id) not in edits["purged_imports"]:
+            result = read(imported / "manifest.json")
             items.append(dict(id=imported_id, status="complete", message="CLI 분석 결과",
-                              name=read(imported / "manifest.json")["source"]["name"], can_delete=True))
+                              name=result["source"]["name"], analysis_mode=result.get("analysis_mode"), can_delete=True))
         for p in sorted(root.glob("*/status.json"), key=lambda p: p.stat().st_mtime, reverse=True):
             if not re.fullmatch(r"[a-f0-9]{24}", p.parent.name) or library_key(p.parent.name) in deleted:
                 continue
@@ -298,14 +302,50 @@ def create_app(data_dir=None, record_dir=None):
     def restore_boards(job_id: str, selection: BoardSelection):
         return edit_boards(job_id, selection, False)
 
+    @app.get("/api/models/lecturenet")
+    def lecturenet_status():
+        from importlib.util import find_spec
+        from .lecturenet import CHECKPOINT_SHA256, checkpoint_path
+
+        downloading = model_download_lock.locked()
+        path = checkpoint_path()
+        try:
+            installed = not downloading and digest(path) == CHECKPOINT_SHA256
+        except OSError:
+            installed = False
+        return dict(installed=installed, downloading=downloading,
+                    runtime_ready=find_spec("torch") is not None and find_spec("PIL") is not None)
+
+    @app.post("/api/models/lecturenet")
+    def download_lecturenet():
+        from .lecturenet import prepare_checkpoint
+
+        if not model_download_lock.acquire(blocking=False):
+            raise HTTPException(409, "LectureNet 모델을 이미 다운로드 중입니다.")
+        try:
+            prepare_checkpoint()
+        except (OSError, ValueError) as exc:
+            raise HTTPException(502, f"LectureNet 모델 다운로드 실패: {exc}") from exc
+        finally:
+            model_download_lock.release()
+        return lecturenet_status()
+
     @app.post("/api/jobs", status_code=202)
     async def upload(video: UploadFile = File(...), subtitles: UploadFile | None = File(None),
                      sample_seconds: float = Form(.5), roi: str = Form("0,0,1,1"),
                      board: str = Form("auto"), model: str = Form(""), language: str = Form(""),
                      reconstruction: bool = Form(True), allow_download: bool = Form(False), make_playback: bool = Form(False),
-                     ocr_language: str = Form("")):
+                     ocr_language: str = Form(""), analysis_mode: str = Form("fast")):
         if ocr_language not in ("", "en", "ko"):
             raise HTTPException(422, "OCR 언어를 확인하세요")
+        if analysis_mode not in ("fast", "deep"):
+            raise HTTPException(422, "판서 분석 모드를 확인하세요")
+        if analysis_mode == "deep":
+            from .lecturenet import require_checkpoint
+            try:
+                require_checkpoint()
+            except (FileNotFoundError, RuntimeError) as exc:
+                raise HTTPException(422, str(exc)) from exc
         try:
             config = Config(reconstruction=reconstruction, sample_seconds=sample_seconds, board=board, roi=tuple(float(v) for v in roi.split(","))).validate()
         except (ValueError, TypeError) as exc:
@@ -334,9 +374,10 @@ def create_app(data_dir=None, record_dir=None):
         subpath = folder / ("subtitles"+subext) if subtitles else None
         if subtitles:
             await save(subtitles, subpath, 20*1024**2)
-        write(folder / "status.json", dict(id=job_id, status="queued", message="처리 대기", queued_at=time.time(), elapsed_seconds=0))
+        write(folder / "status.json", dict(id=job_id, status="queued", message="처리 대기", analysis_mode=analysis_mode,
+                                           queued_at=time.time(), elapsed_seconds=0))
         app.state.futures[job_id] = pool.submit(run, job_id, path, config, subpath, model, language,
-                                                allow_download, make_playback, video.filename, ocr_language)
+                                                allow_download, make_playback, video.filename, ocr_language, analysis_mode)
         return dict(id=job_id)
 
     @app.get("/api/jobs/{job_id}")

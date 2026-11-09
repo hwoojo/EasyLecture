@@ -8,14 +8,42 @@ from .reconstruct import reconstruct, scene_context
 from .storage import digest, key, stage, write
 from .transcript import transcribe
 from .vision import Config, analyze
-from .pages import build_pages
+from .pages import build_pages, observations
 from .page_restore import restore_pages
 
 
 def process(video, root, config=None, subtitles=None, model=None, language=None,
-            allow_download=False, make_playback=False, progress=None, source_name=None, rerun=(), ocr_language=None):
+            allow_download=False, make_playback=False, progress=None, source_name=None, rerun=(), ocr_language=None,
+            analysis_mode="fast"):
     root, video = Path(root).resolve(), Path(video).resolve()
     config = (config or Config()).validate()
+    if analysis_mode not in ("fast", "deep"):
+        raise ValueError("판서 분석 모드를 확인하세요")
+    ink_signature = None
+    observation_options = {}
+    if analysis_mode == "deep":
+        from importlib.metadata import version
+        import cv2
+        from . import lecturenet
+        from .vision import crop
+
+        checkpoint = lecturenet.require_checkpoint()
+        checkpoint_hash = digest(checkpoint)
+        if checkpoint_hash != lecturenet.CHECKPOINT_SHA256:
+            raise ValueError("LectureNet 모델을 다시 준비하세요: lecture2doc lecturenet-model")
+        ink_signature = dict(name="FCN-LectureNet V34", sha256=checkpoint_hash,
+                             adapter_sha256=digest(Path(lecturenet.__file__)),
+                             torch_version=version("torch"), device="cpu")
+        engine = None
+
+        def observe_ink(image, shape):
+            nonlocal engine
+            if engine is None:
+                engine = lecturenet.LectureNet(checkpoint, device="cpu")
+            mask = crop(engine(image).astype("uint8"), config.roi)
+            return cv2.resize(mask, shape[::-1], interpolation=cv2.INTER_NEAREST).astype(bool)
+
+        observation_options = dict(ink_observation=observe_ink, ink_signature=ink_signature)
     root.mkdir(parents=True, exist_ok=True)
     def report(message):
         if progress:
@@ -78,8 +106,10 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             for i, f in enumerate(frames)])
     states = copy.deepcopy(analyzed["states"])
     report("누적 판서 구간과 완성 원본 선정")
-    page_analysis = run_stage(root, "pages", [fingerprint, analysis_config],
-        lambda folder: build_pages(root, folder, frames, config, meta["duration"], analyzed["metrics"], report),
+    mode_key = [ink_signature] if ink_signature is not None else []
+    page_analysis = run_stage(root, "pages", [fingerprint, analysis_config, *mode_key],
+        lambda folder: build_pages(root, folder, frames, config, meta["duration"], analyzed["metrics"], report,
+                                   **observation_options),
         force="pages" in rerun)
     pages = copy.deepcopy(page_analysis["pages"])
     report("음성 전사 / 자막 입력")
@@ -121,8 +151,22 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
     reconstructions = run_stage(root, "reconstruction", [fingerprint, config.json(), analyzed["states"]], restore,
                             force="reconstruction" in rerun)
     report("누적 판서 B 복원")
-    page_reconstructions=run_stage(root,"page-restoration",[fingerprint,config.json(),pages,page_analysis.get('policy'),analyzed['states']],
-        lambda folder: restore_pages(root,folder,pages,frames,config,page_analysis.get('policy'),states,report),
+    def restore_accumulated(folder):
+        options = {}
+        if ink_signature is not None and config.reconstruction and pages:
+            import numpy as np
+
+            data = observations(root, folder, frames, config, **observation_options)
+            indices = {frame["id"]: index for index, frame in enumerate(frames)}
+
+            def cached_ink(frame_id, _image, shape):
+                return np.unpackbits(data["ink"][indices[frame_id]], count=shape[0] * shape[1]).reshape(shape).astype(bool)
+
+            options["ink_observation"] = cached_ink
+        return restore_pages(root,folder,pages,frames,config,page_analysis.get('policy'),states,report, **options)
+
+    page_reconstructions=run_stage(root,"page-restoration",[fingerprint,config.json(),pages,page_analysis.get('policy'),analyzed['states'], *mode_key],
+        restore_accumulated,
         force='page-restoration' in rerun)
     playback_path = source.name
     if make_playback or not media.browser_compatible(meta, source.suffix):
@@ -135,7 +179,8 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             playback_path = run_stage(root, "playback", fingerprint, convert, force="playback" in rerun)["path"]
         except Exception:
             flags.append("playback_conversion_failed_original_available")
-    result = dict(schema_version=1, source=dict(name=title, path=source.name, sha256=fingerprint, **meta),
+    result = dict(schema_version=1, product_version="V1.1", analysis_mode=analysis_mode,
+                  ink_model=ink_signature, source=dict(name=title, path=source.name, sha256=fingerprint, **meta),
                   playback=playback_path, config=config.json(), source_frames=frames,
                   primary_output="board_pages", page_reconstruction_status="complete" if config.reconstruction else "disabled",
                   page_reconstructions=page_reconstructions,
@@ -158,7 +203,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             result["ocr"] = dict(status="failed", language=ocr_language, pages=[], message=f"{type(exc).__name__}: {exc}")
         timings["ocr"] = dict(elapsed_seconds=round(time.monotonic()-ocr_started, 3),
                               status=result["ocr"]["status"], cache_hits=result["ocr"].get("cache_hits", 0))
-    result.update(product_version="V1", timings=timings, elapsed_seconds=round(time.monotonic()-started, 3),
+    result.update(timings=timings, elapsed_seconds=round(time.monotonic()-started, 3),
                   elapsed_scope="video_input_through_ocr_excluding_final_manifest_write")
     write(root / "manifest.json", result)
     report("완료")

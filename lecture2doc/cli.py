@@ -37,7 +37,17 @@ def main():
     run.add_argument("--ocr", choices=["en", "ko", "off"], default="en", help="C OCR 언어; off는 A/B만 실행")
     run.add_argument("--rerun", choices=["decode", "analysis", "pages", "transcript", "reconstruction", "page-restoration", "playback", "ocr"],
                      action="append", default=[], help="지정 단계를 새 캐시 폴더에서 재실행 (반복 지정 가능)")
+    sub.add_parser("lecturenet-model", help="심층 모드의 공개 LectureNet V34 모델 준비")
+    run.add_argument("--analysis-mode", choices=["fast", "deep"], default="fast",
+                     help="판서 분석 방식 (fast: OpenCV, deep: LectureNet)")
     args = parser.parse_args()
+    if args.command == "lecturenet-model":
+        from .lecturenet import prepare_checkpoint
+        try:
+            print(f"LectureNet 모델 준비 완료 · {prepare_checkpoint()}")
+        except Exception as exc:
+            parser.exit(1, f"LectureNet 모델 준비 실패: {exc}\n")
+        return
     if args.command in ("ocr-models", "ocr"):
         from .ocr import OCRConfig, annotate_record, prepare_models
         try:
@@ -62,7 +72,8 @@ def main():
     try:
         m = process(args.video, args.out, config, args.subtitles, args.model, args.language,
                     args.allow_download, args.make_playback, progress=print, rerun=args.rerun,
-                    ocr_language=None if args.ocr == "off" else args.ocr)
+                    ocr_language=None if args.ocr == "off" else args.ocr,
+                    analysis_mode=args.analysis_mode)
     except Exception as exc:
         parser.exit(1, f"처리 실패: {exc}\n")
     print(f"{args.out.resolve() / 'manifest.json'}\n누적 판서 {len(m['board_pages'])}개 (내부 관측 상태 {len(m['board_states'])}개) · 전사 {m['transcript']['status']}")
