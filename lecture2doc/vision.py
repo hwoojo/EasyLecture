@@ -240,7 +240,7 @@ def rank_candidates(candidates, observations, shape):
     return ranked
 
 
-def analyze(root, frames, config, duration):
+def analyze(root, frames, config, duration, *, capture_observation=None):
     """Persistent observed stroke changes form state boundaries, with pre-change preservation.
 
     Occluded pixels never vote for erasure. Unconfirmed transitions still get their own
@@ -284,6 +284,8 @@ def analyze(root, frames, config, duration):
         ink, foreground, kind = measured["ink"], measured["foreground"], measured["board"]
         shape = ink.shape
         observations[f["id"]] = (np.packbits(ink), np.packbits(foreground))
+        if capture_observation is not None:
+            capture_observation(i, *observations[f["id"]], measured["ink_sharpness"], shape)
         cut, distribution = cut_score(previous, image) if previous is not None else (0., 0.)
         moving, camera = camera_evidence(previous, image, previous_foreground, foreground) if previous is not None else (False, dict(phase=[0,0,1], verified=True, reason="initial"))
         motion = float((np.max(np.abs(image.astype(float)-previous), axis=2) > 20).mean()) if previous is not None else 0.

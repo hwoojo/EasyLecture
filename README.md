@@ -142,6 +142,7 @@ OCR과 음성 전사는 각각 `.[ocr]`, `.[stt]` 선택 의존성입니다. 고
 
 ## 문서
 
+- [프로젝트 현황, 실험 기록, 다음 작업](docs/PROJECT_STATUS.md)
 - [사용 안내와 CLI 옵션](docs/USER_GUIDE.md)
 - [아키텍처와 데이터 계약](docs/ARCHITECTURE.md)
 - [개발 범위와 로드맵](docs/ROADMAP.md)
@@ -151,7 +152,7 @@ OCR과 음성 전사는 각각 `.[ocr]`, `.[stt]` 선택 의존성입니다. 고
 - [V1 OCR 구현과 실행 결과](docs/V1_OCR.md)
 - [검증 기록과 남은 한계](docs/VALIDATION.md)
 - [AccessMath 재현 및 비교](docs/ACCESSMATH.md)
-- [문서·실험 인덱스](docs/)
+- [첫 처리 최적화와 전후 측정](docs/FIRST_RUN_OPTIMIZATION.md)
 - [제3자 구성 요소와 라이선스](THIRD_PARTY.md)
 
 ## 라이선스
@@ -159,3 +160,13 @@ OCR과 음성 전사는 각각 `.[ocr]`, `.[stt]` 선택 의존성입니다. 고
 프로젝트 자체의 라이선스는 아직 지정되지 않았습니다. 제3자 라이브러리와 모델의 출처·라이선스는 [THIRD_PARTY.md](THIRD_PARTY.md)에 정리되어 있습니다.
 
 ![Lecture2Doc 웹 뷰어](docs/viewer-desktop.png)
+
+## Jetson 시연 서버
+
+Tailscale·SSH로 로컬 코드를 배포하고 ngrok HTTPS 주소로 팀원에게 공유할 수 있습니다. [설정과 배포·상태·로그 조회 안내](docs/JETSON_DEPLOY.md)를 참고하세요.
+
+```bash
+./scripts/deploy-jetson.sh deploy jetson
+./scripts/deploy-jetson.sh status jetson
+./scripts/deploy-jetson.sh logs jetson
+```

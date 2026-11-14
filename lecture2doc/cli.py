@@ -33,6 +33,7 @@ def main():
     run.add_argument("--board", choices=["auto", "blackboard", "whiteboard"], default="auto")
     run.add_argument("--no-reconstruct", action="store_true", help="B를 생략하고 A 원본만 제공")
     run.add_argument("--reconstruct", action="store_true", help="누적 판서 B 복원 (기본값)")
+    run.add_argument("--diagnostic-reconstruction", action="store_true", help="내부 중간 판서도 진단용으로 복원")
     run.add_argument("--make-playback", action="store_true", help="H.264/AAC 브라우저 재생 사본 생성")
     run.add_argument("--ocr", choices=["en", "ko", "off"], default="en", help="C OCR 언어; off는 A/B만 실행")
     run.add_argument("--rerun", choices=["decode", "analysis", "pages", "transcript", "reconstruction", "page-restoration", "playback", "ocr"],
@@ -73,7 +74,7 @@ def main():
         m = process(args.video, args.out, config, args.subtitles, args.model, args.language,
                     args.allow_download, args.make_playback, progress=print, rerun=args.rerun,
                     ocr_language=None if args.ocr == "off" else args.ocr,
-                    analysis_mode=args.analysis_mode)
+                    analysis_mode=args.analysis_mode, diagnostic_reconstruction=args.diagnostic_reconstruction)
     except Exception as exc:
         parser.exit(1, f"처리 실패: {exc}\n")
     print(f"{args.out.resolve() / 'manifest.json'}\n누적 판서 {len(m['board_pages'])}개 (내부 관측 상태 {len(m['board_states'])}개) · 전사 {m['transcript']['status']}")

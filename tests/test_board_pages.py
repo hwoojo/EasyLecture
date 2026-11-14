@@ -68,6 +68,40 @@ def test_small_verified_camera_move_does_not_create_a_page():
     assert np.array_equal(before,data['ink'])
 
 
+def test_scroll_requires_matching_writing_in_the_overlap():
+    _,_,board=writing()
+    matrix=np.float32([[1,0,0],[0,1,-12]])
+    shifted=cv2.warpAffine(board.astype('uint8'),matrix,(200,100)).astype(bool)
+    frames=[dict(id=str(i),time=i*.5) for i in range(24)]
+    metrics=[dict(id='12',event='camera_motion',camera=dict(verified=True,transform=matrix.tolist()))]
+    def compare(after):
+        data=dict(ink=np.array([np.packbits(x) for x in [board]*12+[after]*12]),
+                  mask=np.zeros((24,2500),np.uint8),sharp=np.ones(24),shape=board.shape)
+        return group_pages(frames,data,Config(),12,metrics)
+    same=compare(shifted)
+    assert len(same['pages'])==1
+    assert same['events'][0]['verified_writing_overlap']
+    changed=compare(np.roll(shifted,7,axis=0))
+    assert len(changed['pages'])==2
+    assert changed['events'][0]['kind']=='camera_or_scene_change'
+
+
+def test_source_detail_distinguishes_ink_detector_dropout_from_real_loss():
+    base=np.zeros((120,240),bool)
+    base[25:27,20:210]=True
+    board=base.copy();board[70:74,125:131]=True
+    frames=[dict(id=str(i),time=i*.5) for i in range(44)]
+    inks=[board]*24+[base]*20
+    data=dict(ink=np.array([np.packbits(x) for x in inks]),
+              mask=np.zeros((44,3600),np.uint8),sharp=np.ones(44),shape=base.shape)
+    kept=group_pages(frames,data,Config(),22,source_detail=lambda i:board.astype('float32')*18)
+    erased=group_pages(frames,data,Config(),22,source_detail=lambda i:inks[i].astype('float32')*18)
+    assert len(kept['pages'])==1
+    assert any(e['kind']=='source_strokes_still_visible' for e in kept['events'])
+    assert len(erased['pages'])==2
+    assert erased['pages'][0]['end']==12
+
+
 def test_real_video_pipeline_accumulates_progress_and_retains_erasures(tmp_path):
     from lecture2doc.pipeline import process
     # Three separate finished boards, each held long enough to be observed.

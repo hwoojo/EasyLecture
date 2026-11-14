@@ -4,6 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from datetime import datetime, timezone
 import hashlib
+import base64
+import binascii
+import os
 import re
 import secrets
 import shutil
@@ -50,13 +53,23 @@ def create_app(data_dir=None, record_dir=None):
         yield
         pool.shutdown(wait=True)
     app = FastAPI(title="Lecture2Doc", docs_url=None, redoc_url=None, lifespan=lifespan)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]", "testserver"])
+    allowed_hosts = ["localhost", "127.0.0.1", "[::1]", "testserver"]
+    extra_hosts = [h.strip() for h in os.environ.get("LECTURE2DOC_ALLOWED_HOSTS", "").split(",") if h.strip()]
+    if any(not re.fullmatch(r"[A-Za-z0-9.-]+", h) or h.startswith(".") for h in extra_hosts):
+        raise ValueError("LECTURE2DOC_ALLOWED_HOSTS에는 정확한 호스트 이름만 지정하세요")
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts + extra_hosts)
+    auth_user = os.environ.get("LECTURE2DOC_AUTH_USER", "")
+    auth_password = os.environ.get("LECTURE2DOC_AUTH_PASSWORD", "")
+    if bool(auth_user) != bool(auth_password):
+        raise ValueError("인증 사용자와 비밀번호를 함께 설정하세요")
     app.state.pool = pool
     app.state.futures = {}
     app.state.run_clocks = {}
     completed_times = {}
     model_download_lock = Lock()
     revision = code_revision()
+    deployment_file = project_root / "deployment.json"
+    deployment = read(deployment_file) if deployment_file.is_file() else None
     imported = Path(record_dir).resolve() if record_dir else None
     imported_id = "000000000000000000000001"
     edit_lock = RLock()
@@ -74,6 +87,21 @@ def create_app(data_dir=None, record_dir=None):
 
     @app.middleware("http")
     async def local_requests(request, call_next):
+        if auth_password:
+            from fastapi.responses import JSONResponse
+            try:
+                scheme, token = request.headers.get("authorization", "").split(" ", 1)
+                supplied = base64.b64decode(token, validate=True).decode("utf-8")
+                username, password = supplied.split(":", 1)
+                valid = (scheme.lower() == "basic"
+                         and secrets.compare_digest(username.encode(), auth_user.encode())
+                         and secrets.compare_digest(password.encode(), auth_password.encode()))
+            except (ValueError, UnicodeError, binascii.Error):
+                valid = False
+            if not valid:
+                return JSONResponse({"detail": "인증이 필요합니다"}, status_code=401,
+                                    headers={"WWW-Authenticate": 'Basic realm="Lecture2Doc", charset="UTF-8"',
+                                             "Cache-Control": "no-store"})
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("origin")
             if request.headers.get("x-lecture2doc") != "1" or (origin and urlsplit(origin).netloc != request.headers.get("host")):
@@ -90,7 +118,8 @@ def create_app(data_dir=None, record_dir=None):
     @app.get("/api/app")
     def app_info():
         return dict(app="lecture2doc", project=str(Path(__file__).resolve().parent.parent),
-                    data=str(root), record=str(imported) if imported else None, code_revision=revision)
+                    data=str(root), record=str(imported) if imported else None, code_revision=revision,
+                    deployment=deployment)
 
     def job_dir(job_id, include_deleted=False):
         if not re.fullmatch(r"[a-f0-9]{24}", job_id):
@@ -180,7 +209,7 @@ def create_app(data_dir=None, record_dir=None):
             update("처리 시작")
             result = process(video, folder, config, subs, model or None, language or None,
                     download, playback, progress=update, source_name=title, ocr_language=ocr_language or None,
-                    analysis_mode=analysis_mode)
+                    analysis_mode=analysis_mode, diagnostic_reconstruction=False)
             message = "A/B 완료 · OCR 처리 실패" if result.get("ocr", {}).get("status") == "failed" else "완료"
             update(message, "complete")
         except Exception as exc:

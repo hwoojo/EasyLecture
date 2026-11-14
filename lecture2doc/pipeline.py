@@ -8,13 +8,13 @@ from .reconstruct import reconstruct, scene_context
 from .storage import digest, key, stage, write
 from .transcript import transcribe
 from .vision import Config, analyze
-from .pages import build_pages, observations
+from .pages import build_pages, capture_opencv_observations, observations
 from .page_restore import restore_pages
 
 
 def process(video, root, config=None, subtitles=None, model=None, language=None,
             allow_download=False, make_playback=False, progress=None, source_name=None, rerun=(), ocr_language=None,
-            analysis_mode="fast"):
+            analysis_mode="fast", diagnostic_reconstruction=True):
     root, video = Path(root).resolve(), Path(video).resolve()
     config = (config or Config()).validate()
     if analysis_mode not in ("fast", "deep"):
@@ -95,7 +95,9 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
     analysis_config.pop("tile_size")
     try:
         analyzed = run_stage(root, "analysis", [fingerprint, analysis_config],
-                         lambda folder: analyze(root, frames, config, meta["duration"]), force="analysis" in rerun)
+                         lambda folder: analyze(root, frames, config, meta["duration"],
+                             capture_observation=capture_opencv_observations(root, frames, config)),
+                         force="analysis" in rerun)
     except Exception as exc:
         visual_error = f"{type(exc).__name__}: {exc}"
         flags.append("board_analysis_failed_original_frames_retained")
@@ -126,7 +128,6 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
     for s in states + pages:
         s["transcript_ids"] = [t["id"] for t in transcript["segments"] if t["end"] > s["start"] and t["start"] < s["end"]]
     by_id = {f["id"]: f for f in frames}
-    report("판서 복원")
     def restore(folder):
         results = []
         contexts = scene_context(root, folder, states, by_id, config) if config.reconstruction else {}
@@ -148,8 +149,13 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             if number % 25 == 0 or number == len(states):
                 report(f"판서 복원 {number}/{len(states)}")
         return results
-    reconstructions = run_stage(root, "reconstruction", [fingerprint, config.json(), analyzed["states"]], restore,
-                            force="reconstruction" in rerun)
+    if diagnostic_reconstruction or "reconstruction" in rerun:
+        report("중간 판서 진단용 복원")
+        reconstructions = run_stage(root, "reconstruction", [fingerprint, config.json(), analyzed["states"]], restore,
+                                    force="reconstruction" in rerun)
+    else:
+        reconstructions = []
+        timings["reconstruction"] = dict(elapsed_seconds=0.0, cache_hit=False, status="skipped")
     report("누적 판서 B 복원")
     def restore_accumulated(folder):
         options = {}

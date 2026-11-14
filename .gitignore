@@ -28,3 +28,7 @@ models/whisper/*
 
 models/segmentation/*
 !models/segmentation/index.json
+
+# Optional local copies of Jetson secrets (examples remain tracked).
+deploy/service.env
+deploy/ngrok.yml

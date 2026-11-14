@@ -5,38 +5,100 @@ from .vision import small, measure_features
 from .storage import write, read, key
 import os
 
-PAGE_VERSION = '2026-11-02.pages-17'
+PAGE_VERSION = '2026-11-09.pages-18'
+OPENCV_CHUNK_SIZE = 128
+
+
+def observation_cache(root, frames, config, ink_signature=None):
+    inputs = [frames,config.board,config.analysis_width,config.roi]
+    if ink_signature is not None:
+        inputs.append(ink_signature)
+    return root / 'cache' / 'page-observations' / key(inputs, 'page-measurements-3')
+
+
+def save_observation_chunk(path, ink, mask, sharp, shape):
+    from tempfile import NamedTemporaryFile
+
+    with NamedTemporaryFile(dir=path.parent, suffix='.npz', delete=False) as temp:
+        temporary_path = temp.name
+    try:
+        np.savez_compressed(temporary_path, ink=ink, mask=mask, sharp=sharp, shape=shape)
+        os.replace(temporary_path, path)
+    finally:
+        if os.path.exists(temporary_path):
+            os.unlink(temporary_path)
+
+
+def capture_opencv_observations(root, frames, config):
+    """Write observations already computed by the change analysis."""
+    folder = observation_cache(root, frames, config)
+    folder.mkdir(parents=True, exist_ok=True)
+    inks, masks, sharp = [], [], []
+    path = None
+
+    def capture(index, ink, mask, sharpness, shape):
+        nonlocal path
+        if index % OPENCV_CHUNK_SIZE == 0:
+            candidate = folder / f'features-{index:06d}.npz'
+            path = None if candidate.exists() else candidate
+        if path is None:
+            return
+        inks.append(ink)
+        masks.append(mask)
+        sharp.append(sharpness)
+        if len(inks) == OPENCV_CHUNK_SIZE or index + 1 == len(frames):
+            save_observation_chunk(path, inks, masks, sharp, shape)
+            inks.clear()
+            masks.clear()
+            sharp.clear()
+
+    return capture
 
 
 def observations(root, folder, frames, config, progress=None, *, ink_observation=None, ink_signature=None):
     """Checkpoint packed measurements, independently of page decision thresholds."""
-    inputs = [frames,config.board,config.analysis_width,config.roi]
-    if ink_signature is not None:
-        inputs.append(ink_signature)
-    folder = root / 'cache' / 'page-observations' / key(inputs, 'page-measurements-3')
+    folder = observation_cache(root, frames, config, ink_signature)
     folder.mkdir(parents=True, exist_ok=True)
     chunks = []
-    chunk_size = 16 if ink_observation is not None else 128
+    chunk_size = 16 if ink_observation is not None else OPENCV_CHUNK_SIZE
+    base_folder = observation_cache(root, frames, config) if ink_observation is not None else None
+    base_start, base = None, None
     for start in range(0, len(frames), chunk_size):
         path = folder / f'features-{start:06d}.npz'
         if not path.exists():
             inks, masks, sharp = [], [], []
+            if base_folder is not None:
+                first = start - start % OPENCV_CHUNK_SIZE
+                if base_start != first:
+                    base_start, base = first, None
+                    base_path = base_folder / f'features-{first:06d}.npz'
+                    if base_path.exists():
+                        with np.load(base_path) as cached:
+                            base = {k: cached[k] for k in ('mask', 'sharp', 'shape')}
             for index, f in enumerate(frames[start:start+chunk_size], start + 1):
                 image = cv2.imread(str(root / f['image']))
                 if image is None:
                     raise ValueError(f"Unreadable source {f['id']}")
-                m = measure_features(small(image, config), config.board)
+                if base is None:
+                    measured = measure_features(small(image, config), config.board)
+                    shape = measured['ink'].shape
+                    mask = np.packbits(measured['foreground'])
+                    sharpness = measured['ink_sharpness']
+                else:
+                    offset = index - 1 - base_start
+                    shape = tuple(base['shape'])
+                    mask = base['mask'][offset]
+                    sharpness = base['sharp'][offset]
                 if ink_observation is not None:
                     if progress:
                         progress(f"심층 모드 · LectureNet 판서 관측 {index}/{len(frames)}")
-                    m['ink'] = ink_observation(image, m['ink'].shape)
-                inks.append(np.packbits(m['ink']))
-                masks.append(np.packbits(m['foreground']))
-                sharp.append(m['ink_sharpness'])
-                shape = m['ink'].shape
-            temp=path.with_suffix('.tmp.npz')
-            np.savez_compressed(temp, ink=inks, mask=masks, sharp=sharp, shape=shape)
-            os.replace(temp,path)
+                    ink = ink_observation(image, shape)
+                else:
+                    ink = measured['ink']
+                inks.append(np.packbits(ink))
+                masks.append(mask)
+                sharp.append(sharpness)
+            save_observation_chunk(path, inks, masks, sharp, shape)
         with np.load(path) as data:
             chunks.append({k: data[k].copy() for k in data.files})
         if progress:
@@ -87,7 +149,35 @@ def localized_loss_region(removed,reference):
     return None
 
 
-def group_pages(frames, data, config, duration, metrics=(), diagnostic=None):
+def overlapping_writing(before, after, before_mask, after_mask, transform):
+    """Require shared, spatially distributed writing for a larger translation."""
+    h,w=before.shape
+    def warp(image,border=0):
+        return cv2.warpAffine(image.astype('uint8'),transform,(w,h),
+                              flags=cv2.INTER_NEAREST,borderValue=border).astype(bool)
+    before=before&~before_mask
+    after=after&~after_mask
+    valid=~warp(np.zeros_like(before),1)
+    shifted=warp(before)
+    # Matching the overlap alone is insufficient when a scroll moves real
+    # content offscreen: an original from either side may then be incomplete.
+    if shifted.sum()<before.sum()*.85 or (after&valid).sum()<after.sum()*.85:
+        return False
+    common=~(warp(before_mask,1)|after_mask)
+    old=shifted&common
+    new=after&common
+    if min(old.sum(),new.sum())<100:
+        return False
+    ys,xs=np.where(old)
+    if np.ptp(xs)<w*.2 or np.ptp(ys)<h*.15:
+        return False
+    kernel=np.ones((3,3),np.uint8)
+    def coverage(a,b):
+        return (a & cv2.dilate(b.astype('uint8'),kernel).astype(bool)).sum()/a.sum()
+    return bool(min(coverage(old,new),coverage(new,old))>=.85)
+
+
+def group_pages(frames, data, config, duration, metrics=(), diagnostic=None, source_detail=None):
     """Accumulate additions; split only on sustained, visible loss of old writing.
 
     Missing pixels underneath foreground never vote for erasure. Deletion sweeps
@@ -108,8 +198,13 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None):
         matrix=camera.get('transform')
         if metric.get('event')=='camera_motion' and camera.get('verified') and matrix:
             mat=np.asarray(matrix,dtype='float32')
-            if (abs(mat[0,2])<shape[1]*.05 and abs(mat[1,2])<shape[0]*.05
-                and abs(camera.get('scale',1)-1)<.03 and abs(camera.get('rotation_degrees',0))<2):
+            small_shift=abs(mat[0,2])<shape[1]*.05 and abs(mat[1,2])<shape[0]*.05
+            supported_shift=(not small_shift and i>0
+                and abs(mat[0,2])<shape[1]*.2 and abs(mat[1,2])<shape[0]*.2
+                and overlapping_writing(unpack('ink',i-1),unpack('ink',i),
+                                        unpack('mask',i-1),unpack('mask',i),mat))
+            if ((small_shift or supported_shift) and abs(camera.get('scale',1)-1)<.03
+                and abs(camera.get('rotation_degrees',0))<2):
                 for j in range(epoch_start,i):
                     for kind in ('ink','mask'):
                         warped=cv2.warpAffine(unpack(kind,j).astype('uint8'),mat,(shape[1],shape[0]),
@@ -118,6 +213,7 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None):
                 alignment_steps.append((epoch_start,i,mat))
                 aligned_ids.add(f['id'])
                 alignment_events.append(dict(time=f['time'],kind='analysis_camera_alignment',transform=matrix,
+                                             verified_writing_overlap=supported_shift,
                                              output_pixels_unchanged=True))
         if metric.get('event') in ('camera_motion','scene_cut') and f['id'] not in aligned_ids:
             epoch_start=i
@@ -158,6 +254,36 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None):
         mask=cv2.dilate(raw_unpack('mask',i).astype('uint8'),np.ones((7,7),np.uint8)).astype(bool)
         return (value & ~mask & ~fixtures) if kind=='ink' else (mask & ~fixtures)
     times = np.array([f['time'] for f in frames])
+    def aligned_detail(index):
+        detail=source_detail(index)
+        for epoch,step_index,step in alignment_steps:
+            if epoch<=index<step_index:
+                detail=cv2.warpAffine(detail,step,(shape[1],shape[0]))
+        return detail
+
+    def retained_source_strokes(candidate, onset, end):
+        if source_detail is None:
+            return False
+        previous=[j for j in range(max(start,onset-4),onset)]
+        if not previous:
+            return False
+        region=candidate['mask']
+        # Compare local contrast at the reported loss pixels, not overall
+        # patch similarity (unaffected neighbouring letters would dominate).
+        anchor=np.median([aligned_detail(j)[region] for j in previous],axis=0)
+        strong=np.abs(anchor)>=5
+        if strong.sum()<max(5,region.sum()*.35):
+            return False
+        votes=[]
+        for j in sorted({max(onset,end-2),end}):
+            visible=~unpack('mask',j)[region]
+            check=strong&visible
+            if check.sum()<strong.sum()*.75:
+                continue
+            current=aligned_detail(j)[region][check]
+            base=anchor[check]
+            votes.append(float((current*base>=base**2*.55).mean()))
+        return len(votes)==2 and min(votes)>=.70
     # Counts express elapsed observation time, including with non-default sampling.
     confirm = max(2, int(np.ceil(3.0/config.sample_seconds)))
     absence = max(3, int(np.ceil(2.0/config.sample_seconds)))
@@ -324,7 +450,12 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None):
             recent=int(timestamps.max(initial=-1))
             quiet=float(times[first]-times[recent]) if recent>=0 else float('inf')
             if quiet>=6:
-                local=candidate;local['quiet_seconds']=quiet if np.isfinite(quiet) else None;break
+                if not retained_source_strokes(candidate,first,i):
+                    local=candidate;local['quiet_seconds']=quiet if np.isfinite(quiet) else None;break
+                events.append(dict(time=float(times[i]),onset=float(times[first]),
+                                   kind='source_strokes_still_visible',box=candidate['box'],pixels=candidate['pixels']))
+                eligible_local &= ~candidate['mask']
+                continue
             marker=(first//confirm,x0//8,y0//8,x1//8,y1//8)
             if marker not in logged_corrections:
                 events.append(dict(time=float(times[i]),onset=float(times[first]),kind='in_progress_correction',box=candidate['box'],pixels=candidate['pixels'],quiet_seconds=quiet))
@@ -337,11 +468,16 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None):
             if local is not None:
                 onset=max(start+1,int(pending_onsets[local['mask']].min()))
                 target_before=history.get(onset,pending_target)
-            if not erasing:
+            # Confirmation trails the first lost stroke. A second part of the
+            # same wipe can start before settling even if confirmed afterwards.
+            continuation=times[onset]-last_loss<4
+            if not erasing and not continuation:
                 emitted=emit(onset,target_before,'confirmed_erasure_or_revision')
                 if emitted:
                     start=onset
                 erasing=True
+            elif continuation:
+                events.append(dict(time=float(times[i]),onset=float(times[onset]),kind='erasure_sweep_continuation'))
             events.append(dict(time=float(times[i]),onset=float(times[onset]),kind='visible_writing_loss',
                                removed_pixels=pending_loss,reference_pixels=int(old.sum()),local_loss={k:v for k,v in local.items() if k!='mask'} if local else None))
             last_loss=float(times[i]);pending_loss=0;pending_target=None;pending_removed[:]=False;pending_onsets[:]=-1
@@ -371,8 +507,15 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None):
 
 
 def build_pages(root,folder,frames,config,duration,metrics,progress=None, **observation_options):
+    from functools import lru_cache
+
+    @lru_cache(maxsize=24)
+    def source_detail(i):
+        gray=cv2.cvtColor(small(cv2.imread(str(root / frames[i]['image'])),config),cv2.COLOR_BGR2GRAY).astype('float32')
+        return gray-cv2.GaussianBlur(gray,(0,0),2)
+
     data=observations(root,folder,frames,config,progress, **observation_options)
-    result=group_pages(frames,data,config,duration,metrics,folder) if data else dict(pages=[],events=[])
+    result=group_pages(frames,data,config,duration,metrics,folder,source_detail) if data else dict(pages=[],events=[])
     for page in result['pages']:
         for field,suffix in [('terminal_ink_mask','.target.png'),('analysis_board_mask','.board.png'),('terminal_absence_evidence','.evidence.npz')]:
             page[field]=(folder/(page['id']+suffix)).relative_to(root).as_posix()

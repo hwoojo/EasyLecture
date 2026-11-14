@@ -3,13 +3,12 @@ import argparse,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from lecture2doc.storage import read,write,digest
-from lecture2doc.pages import observations,group_pages
+from lecture2doc.pages import build_pages
 from lecture2doc.vision import Config
 p=argparse.ArgumentParser();p.add_argument('record',type=Path);a=p.parse_args();r=a.record
-m=read(r/'manifest.json');folder=next((r/'cache/pages').iterdir());c=Config(**m['config'])
-data=observations(r,folder,m['source_frames'],c)
+m=read(r/'manifest.json');c=Config(**m['config'])
 rev=r/'page-decisions'/digest(Path('lecture2doc/pages.py'))[:12];rev.mkdir(parents=True,exist_ok=True)
-result=group_pages(m['source_frames'],data,c,m['source']['duration'],m['analysis_metrics'],rev)
+result=build_pages(r,rev,m['source_frames'],c,m['source']['duration'],m['analysis_metrics'])
 write(rev/'result.json',result)
 m.update(primary_output='board_pages',page_reconstruction_status='not_run',board_pages=result['pages'],page_events=result['events'],page_policy=result['policy'],page_diagnostics=str(rev.relative_to(r)))
 for page in m['board_pages']:

@@ -71,8 +71,14 @@ lecture2doc process lecture.mkv --out data/my-lecture \
 lecture2doc process lecture.mp4 --out data/my-lecture \
   --rerun pages --rerun page-restoration
 
+# 평가용으로 내부 중간 판서도 복원
+lecture2doc process lecture.mp4 --out data/my-lecture \
+  --diagnostic-reconstruction
+
 lecture2doc serve --record data/my-lecture
 ```
+
+웹과 CLI는 기본으로 최종 누적 판서를 복원합니다. 내부 중간 판서까지 비교하는 실험은 CLI에서 `--diagnostic-reconstruction`을 켭니다.
 
 ### C OCR
 
