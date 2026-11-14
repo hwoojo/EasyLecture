@@ -1,0 +1,12 @@
+# Copy to ~/.config/lecture2doc/ngrok.yml on Jetson and fill in both values.
+version: 3
+agent:
+  authtoken: YOUR_NGROK_AUTHTOKEN
+  web_addr: 127.0.0.1:4040
+  log: stdout
+  log_format: json
+endpoints:
+  - name: lecture2doc
+    url: https://your-demo.ngrok-free.app
+    upstream:
+      url: http://127.0.0.1:8765

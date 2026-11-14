@@ -1,0 +1,74 @@
+{
+  "baseline": [
+    {
+      "time": 607.6737333333334,
+      "A_time": 613.018,
+      "nearest_time": 607.5125,
+      "metrics": {
+        "A": {
+          "precision": 0.9354671148117027,
+          "recall": 0.9941216021515704,
+          "f1": 0.9639028864143359,
+          "gt_pixels": 52055,
+          "predicted_pixels": 65455,
+          "gt_components_area_ge_10": 155,
+          "component_coverage_at_80pct": 0.9870967741935484
+        },
+        "B": {
+          "precision": 0.9354671148117027,
+          "recall": 0.9941216021515704,
+          "f1": 0.9639028864143359,
+          "gt_pixels": 52055,
+          "predicted_pixels": 65455,
+          "gt_components_area_ge_10": 155,
+          "component_coverage_at_80pct": 0.9870967741935484
+        },
+        "nearest": {
+          "precision": 0.9358431586774101,
+          "recall": 0.9956776486408606,
+          "f1": 0.9648336297471947,
+          "gt_pixels": 52055,
+          "predicted_pixels": 65901,
+          "gt_components_area_ge_10": 155,
+          "component_coverage_at_80pct": 0.9935483870967742
+        }
+      }
+    }
+  ],
+  "current": [
+    {
+      "time": 607.6737333333334,
+      "A_time": 613.018,
+      "nearest_time": 607.5125,
+      "metrics": {
+        "A": {
+          "precision": 0.9354671148117027,
+          "recall": 0.9941216021515704,
+          "f1": 0.9639028864143359,
+          "gt_pixels": 52055,
+          "predicted_pixels": 65455,
+          "gt_components_area_ge_10": 155,
+          "component_coverage_at_80pct": 0.9870967741935484
+        },
+        "B": {
+          "precision": 0.9354671148117027,
+          "recall": 0.9941216021515704,
+          "f1": 0.9639028864143359,
+          "gt_pixels": 52055,
+          "predicted_pixels": 65455,
+          "gt_components_area_ge_10": 155,
+          "component_coverage_at_80pct": 0.9870967741935484
+        },
+        "nearest": {
+          "precision": 0.9358431586774101,
+          "recall": 0.9956776486408606,
+          "f1": 0.9648336297471947,
+          "gt_pixels": 52055,
+          "predicted_pixels": 65901,
+          "gt_components_area_ge_10": 155,
+          "component_coverage_at_80pct": 0.9935483870967742
+        }
+      }
+    }
+  ]
+}

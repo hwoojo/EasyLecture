@@ -1,0 +1,30 @@
+{
+  "crop_xyxy": [
+    1140,
+    365,
+    1400,
+    850
+  ],
+  "anchor": "f001253",
+  "reference": "f001279",
+  "scores": {
+    "A": {
+      "precision": 0.644560478010443,
+      "recall": 0.9393888656341566,
+      "f1": 0.7645357330400814,
+      "gt_pixels": 11945,
+      "predicted_pixels": 18577,
+      "gt_components_area_ge_10": 52,
+      "component_coverage_at_80pct": 0.9038461538461539
+    },
+    "B": {
+      "precision": 0.7062497043099778,
+      "recall": 0.9909585600669736,
+      "f1": 0.8247239949513953,
+      "gt_pixels": 11945,
+      "predicted_pixels": 21137,
+      "gt_components_area_ge_10": 52,
+      "component_coverage_at_80pct": 0.9423076923076923
+    }
+  }
+}

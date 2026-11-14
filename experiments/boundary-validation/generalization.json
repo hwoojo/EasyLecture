@@ -1,0 +1,104 @@
+{
+  "physics-cont": {
+    "before": [
+      {
+        "start": 1234.0,
+        "end": 1284.44,
+        "selected": 1282.88,
+        "reason": "confirmed_erasure_or_revision"
+      },
+      {
+        "start": 1284.44,
+        "end": 1305.24,
+        "selected": 1303.68,
+        "reason": "confirmed_erasure_or_revision"
+      },
+      {
+        "start": 1305.24,
+        "end": 1324.48,
+        "selected": 1323.44,
+        "reason": "confirmed_erasure_or_revision"
+      },
+      {
+        "start": 1324.48,
+        "end": 1338.52,
+        "selected": 1336.96,
+        "reason": "confirmed_erasure_or_revision"
+      },
+      {
+        "start": 1338.52,
+        "end": 1344.0,
+        "selected": 1342.68,
+        "reason": "end_of_video"
+      }
+    ],
+    "after": [
+      {
+        "start": 1234.0,
+        "end": 1284.44,
+        "selected": 1282.88,
+        "reason": "confirmed_erasure_or_revision"
+      },
+      {
+        "start": 1284.44,
+        "end": 1341.12,
+        "selected": 1339.56,
+        "reason": "confirmed_erasure_or_revision"
+      },
+      {
+        "start": 1341.12,
+        "end": 1344.0,
+        "selected": 1342.68,
+        "reason": "end_of_video"
+      }
+    ]
+  },
+  "digital-control": {
+    "before": [
+      {
+        "start": 900.0,
+        "end": 910.4,
+        "selected": 902.08,
+        "reason": "confirmed_erasure_or_revision"
+      },
+      {
+        "start": 910.4,
+        "end": 933.96,
+        "selected": 933.28,
+        "reason": "end_of_video"
+      }
+    ],
+    "after": [
+      {
+        "start": 900.0,
+        "end": 910.4,
+        "selected": 902.08,
+        "reason": "confirmed_erasure_or_revision"
+      },
+      {
+        "start": 910.4,
+        "end": 933.96,
+        "selected": 933.28,
+        "reason": "end_of_video"
+      }
+    ]
+  },
+  "lecture06": {
+    "before": [
+      {
+        "start": 775.0,
+        "end": 830.00495,
+        "selected": 828.053,
+        "reason": "end_of_video"
+      }
+    ],
+    "after": [
+      {
+        "start": 775.0,
+        "end": 830.00495,
+        "selected": 828.053,
+        "reason": "end_of_video"
+      }
+    ]
+  }
+}
