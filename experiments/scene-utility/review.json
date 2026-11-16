@@ -1,0 +1,96 @@
+{
+  "unit": "one final board page",
+  "review_method": "assistant visual inspection of full selected/output images and 4-second source timeline contact sheets; not independent ground truth",
+  "labels": [
+    {
+      "case": "physics",
+      "page_id": "p00000",
+      "opencv": "visible_writing_preserved",
+      "yolo": "new_visible_writing_masked",
+      "review_note": "선택한 원본의 칠판 중앙 가로 레일과 인접 필기는 읽히지만 YOLO 연결 경로 결과에서는 넓은 회색 띠로 덮인다.",
+      "comparison_image": "physics-comparison.jpg"
+    },
+    {
+      "case": "erase",
+      "page_id": "p00000",
+      "opencv": "visible_writing_preserved",
+      "yolo": "visible_writing_preserved",
+      "review_note": "회색 영역이 테두리·빈 공간에 생겼고 필기 내용의 개선은 확인되지 않았다.",
+      "comparison_image": "erase-comparison.jpg"
+    },
+    {
+      "case": "erase",
+      "page_id": "p00001",
+      "opencv": "visible_writing_preserved",
+      "yolo": "visible_writing_preserved",
+      "review_note": "선택 시점이 동일하며 좌하단·테두리가 회색으로 표시됐다. 읽을 수 있는 수식의 추가 복원은 확인되지 않았다.",
+      "comparison_image": "erase-comparison.jpg"
+    },
+    {
+      "case": "digital",
+      "page_id": "p00000",
+      "opencv": "visible_writing_preserved",
+      "yolo": "visible_writing_preserved",
+      "review_note": "원본에 사람이 없다. 두 출력의 판서 내용은 같다.",
+      "comparison_image": "digital-comparison.jpg"
+    },
+    {
+      "case": "stanford",
+      "page_id": "p00000",
+      "opencv": "unresolved_scene_quality",
+      "yolo": "unresolved_scene_quality",
+      "review_note": "카메라 이동으로 좌측 내용이 화면 경계에 걸린다. 사람·그림자의 회색 표시를 완전 복원으로 인정하지 않았다.",
+      "comparison_image": "stanford-comparison.jpg"
+    },
+    {
+      "case": "stanford",
+      "page_id": "p00001",
+      "opencv": "writing_occluded",
+      "yolo": "writing_unobserved",
+      "review_note": "손이 아래쪽 도식을 가린다. 추가 경로도 해당 도식을 복원하지 못하고 회색으로 남긴다.",
+      "comparison_image": "stanford-comparison.jpg"
+    },
+    {
+      "case": "stanford",
+      "page_id": "p00002",
+      "opencv": "writing_occluded",
+      "yolo": "writing_unobserved",
+      "review_note": "손과 몸이 좌측 화살표·필기를 가린다. 회색 미관측 영역으로 남는다.",
+      "comparison_image": "stanford-comparison.jpg"
+    },
+    {
+      "case": "empty",
+      "page_id": "p00000",
+      "opencv": "false_board_page",
+      "yolo": "false_board_page",
+      "review_note": "판서가 없는 교수 장면이 양쪽에서 페이지로 생성됐다.",
+      "comparison_image": "empty-comparison.jpg"
+    },
+    {
+      "case": "empty",
+      "page_id": "p00001",
+      "opencv": "false_board_page",
+      "yolo": "false_board_page",
+      "review_note": "같은 빈 칠판에서 두 번째 페이지가 생성됐다. 회색 표시 뒤에도 페이지가 유지된다.",
+      "comparison_image": "empty-comparison.jpg"
+    }
+  ],
+  "summary": {
+    "clips": 5,
+    "output_pages_per_mode": 9,
+    "selected_frames_changed": 0,
+    "blank_false_pages_opencv": 2,
+    "blank_false_pages_yolo": 2,
+    "definite_writing_occlusions_opencv": 2,
+    "definite_occluded_scenes_fully_recovered_yolo": 0,
+    "new_visible_writing_damage_scenes": 1,
+    "whole_timeline_miss_rate": null
+  },
+  "diagnosis": {
+    "case": "physics",
+    "selected_frame": "f000038",
+    "yolo_raw_person_fraction": 0.003728298611111111,
+    "opencv_foreground_fraction": 0.23017795138888889,
+    "interpretation": "OpenCV foreground includes board rail; recovery unions it with dilated YOLO mask and renders unresolved union gray. Fractions diagnose the mask path, not scene accuracy."
+  }
+}
