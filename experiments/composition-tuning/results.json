@@ -1,0 +1,144 @@
+{
+  "conditions": {
+    "source": {
+      "name": "source.mp4",
+      "path": "source.mp4",
+      "sha256": "fd8f21cb19447f6caf5d27422988a41b50097ab152d7a6e7d9d838bacd150e4d",
+      "width": 640,
+      "height": 360,
+      "duration": 27.994633333333333,
+      "fps": 29.97002997002997,
+      "codec": "h264",
+      "audio": false,
+      "audio_codec": null
+    },
+    "config": {
+      "sample_seconds": 0.5,
+      "analysis_width": 640,
+      "board": "whiteboard",
+      "roi": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "confirm": 2,
+      "change_pixels": 35,
+      "change_fraction": 0.001,
+      "cut_fraction": 0.65,
+      "tile_size": 32,
+      "reconstruction": true
+    },
+    "model_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+    "device": "local Intel Core Ultra 7 268V CPU",
+    "ultralytics": "8.4.197",
+    "confidence": 0.25,
+    "input_size": 640,
+    "review": "assistant visual inspection; no independent scene labels",
+    "timing": "not compared; partial concurrency with regression tests",
+    "code_sha256": "915b704aebc9412b37107f53ee40ecd8aea54c680a95bc55c513704ed703a121"
+  },
+  "summary": {
+    "stanford_pages": 3,
+    "completely_recovered_before": 0,
+    "completely_recovered_after": 0,
+    "new_readable_writing_confirmed_pages": 1,
+    "review_required_after": 3,
+    "clear_control_pages_preserved": 4
+  },
+  "pages": [
+    {
+      "page_id": "p00000",
+      "before": {
+        "coverage": 0.8887704984575419,
+        "attempted_frames": 9,
+        "aligned_frames": 1,
+        "status": "review_required"
+      },
+      "after": {
+        "coverage": 0.8887704984575419,
+        "attempted_frames": 9,
+        "aligned_frames": 3,
+        "status": "review_required"
+      },
+      "scene_review": "camera transition remains unresolved"
+    },
+    {
+      "page_id": "p00001",
+      "before": {
+        "coverage": 0.7795224058764706,
+        "attempted_frames": 14,
+        "aligned_frames": 3,
+        "status": "review_required"
+      },
+      "after": {
+        "coverage": 0.8260723878135487,
+        "attempted_frames": 14,
+        "aligned_frames": 14,
+        "status": "review_required"
+      },
+      "scene_review": "partial composition; no complete recovery"
+    },
+    {
+      "page_id": "p00002",
+      "before": {
+        "coverage": 0.8291140160823603,
+        "attempted_frames": 4,
+        "aligned_frames": 4,
+        "status": "review_required"
+      },
+      "after": {
+        "coverage": 0.9338965552340376,
+        "attempted_frames": 33,
+        "aligned_frames": 33,
+        "status": "review_required"
+      },
+      "scene_review": "sigma=-1 newly readable; body/arm fragments remain; no complete recovery"
+    }
+  ],
+  "controls": [
+    {
+      "case": "physics",
+      "page": "p00000",
+      "status": "passed",
+      "scene_status": "original",
+      "selected_original_equal": true
+    },
+    {
+      "case": "erase",
+      "page": "p00000",
+      "status": "passed",
+      "scene_status": "original",
+      "selected_original_equal": true
+    },
+    {
+      "case": "erase",
+      "page": "p00001",
+      "status": "passed",
+      "scene_status": "original",
+      "selected_original_equal": true
+    },
+    {
+      "case": "digital",
+      "page": "p00000",
+      "status": "passed",
+      "scene_status": "original",
+      "selected_original_equal": true
+    },
+    {
+      "case": "empty",
+      "page": "p00000",
+      "status": "review_required",
+      "scene_status": "unresolved",
+      "selected_original_equal": true
+    },
+    {
+      "case": "empty",
+      "page": "p00001",
+      "status": "review_required",
+      "scene_status": "unresolved",
+      "selected_original_equal": true
+    }
+  ],
+  "coverage_scope": "fraction of inferred board region observed or supported by composition; diagnostic only, not scene accuracy"
+}

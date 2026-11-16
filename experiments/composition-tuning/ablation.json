@@ -1,0 +1,62 @@
+[
+  {
+    "variant": "registration-pan",
+    "pages": [
+      {
+        "id": "p00000",
+        "coverage": 0.8887704984575419,
+        "scene_status": "unresolved"
+      },
+      {
+        "id": "p00001",
+        "coverage": 0.8133445724846727,
+        "scene_status": "partial"
+      },
+      {
+        "id": "p00002",
+        "coverage": 0.8291140160823603,
+        "scene_status": "partial"
+      }
+    ]
+  },
+  {
+    "variant": "temporal-regions",
+    "pages": [
+      {
+        "id": "p00000",
+        "coverage": 0.8887704984575419,
+        "scene_status": "unresolved"
+      },
+      {
+        "id": "p00001",
+        "coverage": 0.8248367792501532,
+        "scene_status": "partial"
+      },
+      {
+        "id": "p00002",
+        "coverage": 0.9333149147169592,
+        "scene_status": "partial"
+      }
+    ]
+  },
+  {
+    "variant": "temporal-neighborhood",
+    "pages": [
+      {
+        "id": "p00000",
+        "coverage": 0.8887704984575419,
+        "scene_status": "unresolved"
+      },
+      {
+        "id": "p00001",
+        "coverage": 0.8260723878135487,
+        "scene_status": "partial"
+      },
+      {
+        "id": "p00002",
+        "coverage": 0.9338965552340376,
+        "scene_status": "partial"
+      }
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+import pytest
 from easylecture.scene_recovery import recover_scene
 
 
@@ -53,19 +54,20 @@ def test_rejects_different_visible_writing():
     assert result['rejected'][0]['reason']=='different_visible_writing'
 
 
-def test_registration_tracks_board_despite_moving_person():
+@pytest.mark.parametrize("shift", [(3, -2), (38, -8)])
+def test_registration_tracks_board_despite_moving_person(shift):
     from easylecture.scene_recovery import register_candidate
     rng=np.random.default_rng(4)
     base=np.full((300,480,3),230,np.uint8)
     for x,y in rng.integers([30,30],[440,270],size=(120,2)):
         cv2.putText(base,'x',(int(x),int(y)),cv2.FONT_HERSHEY_SIMPLEX,.3,(40,80,40),1)
-    donor=cv2.warpAffine(base,np.float32([[1,0,3],[0,1,-2]]),(480,300),borderValue=(230,230,230))
+    donor=cv2.warpAffine(base,np.float32([[1,0,shift[0]],[0,1,shift[1]]]),(480,300),borderValue=(230,230,230))
     a=np.zeros(base.shape[:2],bool);a[100:290,10:100]=True
     b=np.zeros_like(a);b[100:290,330:450]=True
     base[a]=10;donor[b]=10
     transform=register_candidate(base,donor,a,b)
     assert transform is not None
-    assert np.allclose(transform[:,2],[3,-2],atol=.5)
+    assert np.allclose(transform[:,2],shift,atol=.5)
 
 
 def test_untextured_board_cannot_supply_registration_proof():
@@ -234,3 +236,81 @@ def test_composition_keeps_selected_original_as_separate_artifact(tmp_path, monk
     assert result['scene_recovery_status'] == 'composited'
     assert np.array_equal(cv2.imread(str(tmp_path / result['image'])), truth)
     assert np.array_equal(cv2.imread(str(tmp_path / result['retained_source_image'])), frames[0]['image'])
+
+
+def test_temporal_regions_block_erased_strokes_without_blocking_whole_frame():
+    from easylecture.scene_recovery import temporal_source_validity
+    ink = np.zeros((30, 60), bool)
+    ink[10:20, 10:15] = True
+    ink[10:20, 40:45] = True
+    blank = np.full(ink.shape, -1., np.float32)
+    positive = np.full(ink.shape, -1., np.float32)
+    blank[7:23, 7:18] = 9.
+    valid = temporal_source_validity(ink, 5., blank, positive)
+    assert not valid[10:20, 10:15].any()
+    assert valid[10:20, 40:45].all()
+    assert valid[0, 59]
+
+
+def test_temporal_regions_block_old_blank_over_new_writing():
+    from easylecture.scene_recovery import temporal_source_validity
+    ink = np.zeros((20, 40), bool)
+    blank = np.full(ink.shape, -1., np.float32)
+    positive = np.full(ink.shape, -1., np.float32)
+    positive[5:10, 20:25] = 10.
+    valid = temporal_source_validity(ink, 4., blank, positive)
+    assert not valid[5:10, 20:25].any()
+    assert valid[:, :10].all()
+
+
+def test_terminal_target_prevents_blank_donors_covering_new_strokes():
+    frames, truth = observations([(0, 35), (65, 100), (65, 100)])
+    for frame in frames[1:]:
+        frame['image'][:, :35] = 220
+        frame['ink'][:, :35] = False
+    target = np.zeros(truth.shape[:2], bool)
+    target[45:50, 10:15] = True
+    result = recover_scene(frames, '0', np.ones(truth.shape[:2], bool), terminal_ink=target)
+    assert result['unresolved'][target].all()
+
+
+def test_neighborhood_witness_preserves_stroke_with_one_pixel_alignment_error():
+    frames, truth = observations([(0, 35), (65, 100), (65, 100)])
+    frames[2]['image'] = cv2.warpAffine(frames[2]['image'], np.float32([[1,0,1],[0,1,0]]),
+                                       (100, 60), borderValue=(220,220,220))
+    result = recover_scene(frames, '0', np.ones(truth.shape[:2], bool))
+    assert result['status'] == 'composited'
+    assert np.array_equal(result['image'], truth)
+
+
+def test_page_composition_crosses_barrier_only_in_unchanged_regions(tmp_path, monkeypatch):
+    import easylecture.scene_recovery as recovery
+    from easylecture.vision import Config
+    frames, truth = observations([(0, 35), (65, 100), (65, 100)])
+    for frame in frames[1:]:
+        frame['image'][45:50, 10:15] = 0
+        frame['ink'][45:50, 10:15] = True
+    sources = {}
+    for index, frame in enumerate(frames):
+        cv2.imwrite(str(tmp_path / (str(index) + '.png')), frame['image'])
+        sources[frame['id']] = dict(id=frame['id'], image=str(index)+'.png',
+                                    time=10. if index == 0 else float(index))
+    blank = np.full(truth.shape[:2], -1., np.float32)
+    blank[40:55, 5:20] = 9.
+    np.savez(tmp_path / 'evidence.npz', last_blank_seconds=blank,
+             last_positive_seconds=np.full_like(blank, -1.))
+    cv2.imwrite(str(tmp_path / 'target.png'), (truth[:, :, 0] < 100).astype('uint8') * 255)
+    page = dict(id='p00000', selected_frame_id='0', source_frame_ids=['0', '1', '2'],
+                writing_loss_barriers=[5.], terminal_absence_evidence='evidence.npz',
+                terminal_ink_mask='target.png')
+    folder = tmp_path / 'out'
+    folder.mkdir()
+    masks = iter(frame['person'] for frame in frames)
+    monkeypatch.setattr(recovery, 'register_candidate', lambda *args: np.eye(2, 3, dtype=np.float32))
+    result = recovery.recover_page_scene(tmp_path, folder, page, sources, Config(board='whiteboard'),
+        lambda image: next(masks), feature_observation=lambda fid, image: dict(ink=frames[int(fid)]['ink']))
+    actual = cv2.imread(str(tmp_path / result['image']))
+    assert result['scene_recovery_status'] == 'partial'
+    assert np.array_equal(actual[:, :5], truth[:, :5])
+    assert np.array_equal(actual[45:50, 10:15], frames[0]['image'][45:50, 10:15])
+    assert result['verification_status'] == 'review_required'
