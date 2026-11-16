@@ -58,5 +58,28 @@
         "scene_status": "partial"
       }
     ]
+  },
+  {
+    "variant": "temporal-neighborhood-budget16",
+    "pages": [
+      {
+        "id": "p00000",
+        "coverage": 0.8887704984575419,
+        "attempted_frames": 9,
+        "scene_status": "unresolved"
+      },
+      {
+        "id": "p00001",
+        "coverage": 0.8260723878135487,
+        "attempted_frames": 14,
+        "scene_status": "partial"
+      },
+      {
+        "id": "p00002",
+        "coverage": 0.8915191965605658,
+        "attempted_frames": 14,
+        "scene_status": "partial"
+      }
+    ]
   }
 ]

@@ -146,7 +146,7 @@ def register_candidate(base, donor, base_occlusion, donor_occlusion):
     return transform.astype('float32')
 
 
-def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=48, feature_observation=None):
+def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=16, feature_observation=None):
     """Application adapter: search within the page, register, then compose."""
     from .storage import write
     from .vision import measure_features
