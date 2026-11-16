@@ -432,6 +432,7 @@ def create_app(data_dir=None, record_dir=None):
         restores=m["reconstructed_boards"]+m.get("page_reconstructions",[])
         allowed.update(path for r in restores for path in r.get("diagnostics",[]))
         allowed.update(r["image"] for r in restores)
+        allowed.update(path for r in restores for path in r.get("artifacts", []))
         allowed.update(r["provenance"] for r in restores if r["provenance"])
         for page in m.get("ocr", {}).get("pages", []):
             allowed.update(page.get("artifacts", []))

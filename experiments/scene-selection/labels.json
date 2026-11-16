@@ -1,0 +1,69 @@
+{
+  "unit": "selected final scene",
+  "conditions": "7 selected scenes; no full-timeline miss/duplicate annotations",
+  "labels": [
+    {
+      "record": "experiments/darmstadt-audit/physics-fast",
+      "page_id": "p00000",
+      "frame_id": "f000038",
+      "person_occludes_writing": false,
+      "missing_scene": null,
+      "duplicate_scene": null,
+      "review_method": "assistant visual inspection of selected full frame; no independent adjudication"
+    },
+    {
+      "record": "experiments/darmstadt-audit/erase-fast",
+      "page_id": "p00000",
+      "frame_id": "f000029",
+      "person_occludes_writing": false,
+      "missing_scene": null,
+      "duplicate_scene": null,
+      "review_method": "assistant visual inspection of selected full frame; no independent adjudication"
+    },
+    {
+      "record": "experiments/darmstadt-audit/erase-fast",
+      "page_id": "p00001",
+      "frame_id": "f000075",
+      "person_occludes_writing": false,
+      "missing_scene": null,
+      "duplicate_scene": null,
+      "review_method": "assistant visual inspection of selected full frame; no independent adjudication"
+    },
+    {
+      "record": "experiments/darmstadt-audit/digital-fast",
+      "page_id": "p00000",
+      "frame_id": "f000051",
+      "person_occludes_writing": false,
+      "missing_scene": null,
+      "duplicate_scene": null,
+      "review_method": "assistant visual inspection of selected full frame; no independent adjudication"
+    },
+    {
+      "record": "experiments/darmstadt-audit/digital-fast",
+      "page_id": "p00001",
+      "frame_id": "f000061",
+      "person_occludes_writing": false,
+      "missing_scene": null,
+      "duplicate_scene": null,
+      "review_method": "assistant visual inspection of selected full frame; no independent adjudication"
+    },
+    {
+      "record": "experiments/external-boards/stanford-writing-record",
+      "page_id": "stanford-writing-record-00-p00000",
+      "frame_id": "f000027",
+      "person_occludes_writing": true,
+      "missing_scene": null,
+      "duplicate_scene": null,
+      "review_method": "assistant visual inspection of selected full frame; no independent adjudication"
+    },
+    {
+      "record": "experiments/external-boards/stanford-writing-record",
+      "page_id": "stanford-writing-record-01-p00000",
+      "frame_id": "f000051",
+      "person_occludes_writing": true,
+      "missing_scene": null,
+      "duplicate_scene": null,
+      "review_method": "assistant visual inspection of selected full frame; no independent adjudication"
+    }
+  ]
+}

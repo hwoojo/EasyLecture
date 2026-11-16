@@ -1,0 +1,169 @@
+"""Re-search registered same-state frames, then compose observed board pixels.
+
+The caller must isolate one writing state and register images to the selected
+frame. Person masks include a safety margin. No unobserved pixels are filled.
+"""
+import cv2
+import numpy as np
+
+
+def recover_scene(frames, selected_id, board_mask, *, minimum_overlap=.1,
+                  maximum_ink_disagreement=.08, max_blank_difference=25,
+                  witness_tolerance=18):
+    if len({f['id'] for f in frames}) != len(frames):
+        raise ValueError('Duplicate source IDs')
+    selected=next((f for f in frames if f['id']==selected_id),None)
+    if selected is None: raise ValueError('Selected scene is missing')
+    base=np.asarray(selected['image'])
+    board=np.asarray(board_mask,dtype=bool)
+    if base.ndim!=3 or base.shape[2]!=3 or board.shape!=base.shape[:2] or not board.any():
+        raise ValueError('Invalid board/image geometry')
+    shape=board.shape
+    kernel=np.ones((7,7),np.uint8)
+    near=lambda a:cv2.dilate(a.astype('uint8'),kernel).astype(bool)
+    for f in frames:
+        if np.asarray(f['image']).shape!=base.shape or any(np.asarray(f[k]).shape!=shape for k in ('person','ink','valid')):
+            raise ValueError('All images and masks must be registered to the selected frame')
+    visible=lambda f:board & np.asarray(f['valid'],bool) & ~np.asarray(f['person'],bool)
+    # Repeatedly observed strokes must not be replaced by blank earlier frames.
+    votes=sum((near(np.asarray(f['ink'],bool)) & visible(f)).astype('uint16') for f in frames)
+    expected=votes>=2
+    accepted=[selected];rejected=[]
+    a_visible=visible(selected)
+    for f in frames:
+        if f is selected: continue
+        common=a_visible & visible(f)
+        a_ink=np.asarray(selected['ink'],bool);b_ink=np.asarray(f['ink'],bool)
+        content=common & (a_ink|b_ink)
+        disagreement=common & ((a_ink & ~near(b_ink)) | (b_ink & ~near(a_ink)))
+        blank=common & ~near(a_ink|b_ink)
+        # No overlap means there is no evidence of content or photometric compatibility.
+        reason=None
+        if common.sum()<board.sum()*minimum_overlap or not blank.any():reason='insufficient_common_visible_board'
+        elif disagreement.sum()/max(1,content.sum())>maximum_ink_disagreement:reason='different_visible_writing'
+        elif np.percentile(np.abs(base.astype('float32')-f['image'].astype('float32'))[blank],75)>max_blank_difference:reason='incompatible_lighting_or_alignment'
+        # Compare visible writing with ALL accepted donors: two donors may reveal
+        # an erased/rewritten region hidden in the base frame.
+        if reason is None:
+            for other in accepted[1:]:
+                shared=visible(f)&visible(other)
+                ink_f=np.asarray(f['ink'],bool);ink_o=np.asarray(other['ink'],bool)
+                union=shared&(ink_f|ink_o)
+                changed=shared&((ink_f&~near(ink_o))|(ink_o&~near(ink_f)))
+                if changed.sum()/max(1,union.sum())>maximum_ink_disagreement:
+                    reason='conflicting_donor_writing';break
+        if reason:rejected.append(dict(frame_id=f['id'],reason=reason))
+        else:accepted.append(f)
+    # Seek a single complete observed board before attempting synthesis.
+    clean=[f for f in accepted if np.all(visible(f)[board]) and
+           not np.any(expected & ~near(np.asarray(f['ink'],bool)))]
+    if clean:
+        chosen=selected if any(f is selected for f in clean) else clean[0]
+        return dict(image=chosen['image'].copy(),status='original' if chosen is selected else 'reselected',
+                    selected_frame_id=chosen['id'],source_ids=[chosen['id']],
+                    provenance=np.full(shape,next(i for i,f in enumerate(frames) if f is chosen),np.int32),witnesses=np.full(shape,-1,np.int32),unresolved=np.zeros(shape,bool),rejected=rejected)
+    output=base.copy();unresolved=board & ~a_visible
+    witnesses=np.full(shape,-1,np.int32)
+    provenance=np.full(shape,-1,np.int32);provenance[a_visible]=next(i for i,f in enumerate(frames) if f is selected)
+    for donor in accepted[1:]:
+        available=unresolved&visible(donor)
+        available &= ~expected | near(np.asarray(donor['ink'],bool))
+        # Two distinct observations must agree before a hidden pixel is copied.
+        for witness in accepted:
+            if witness is donor or witness is selected:continue
+            agreement=np.max(np.abs(donor['image'].astype('int16')-witness['image'].astype('int16')),axis=2)<=witness_tolerance
+            take=available&visible(witness)&agreement
+            output[take]=donor['image'][take]
+            provenance[take]=next(i for i,f in enumerate(frames) if f is donor)
+            witnesses[take]=next(i for i,f in enumerate(frames) if f is witness)
+            unresolved[take]=False;available[take]=False
+    copied=(provenance>=0)&~a_visible&board
+    return dict(image=output,status=('partial' if unresolved.any() else 'composited') if copied.any() else 'unresolved',
+                selected_frame_id=selected_id,source_ids=[f['id'] for i,f in enumerate(frames) if np.any(provenance==i)],
+                provenance=provenance,witnesses=witnesses,unresolved=unresolved,rejected=rejected)
+
+
+def register_candidate(base, donor, base_occlusion, donor_occlusion):
+    """Estimate a donor sampling transform from distributed visible board features.
+
+    Returns base-to-donor affine geometry, for WARP_INVERSE_MAP, or None. A
+    moving lecturer must not define the camera transform.
+    """
+    detector=cv2.ORB_create(nfeatures=2500,fastThreshold=4,edgeThreshold=8,patchSize=21)
+    a=cv2.cvtColor(base,cv2.COLOR_BGR2GRAY);b=cv2.cvtColor(donor,cv2.COLOR_BGR2GRAY)
+    ka,da=detector.detectAndCompute(a,(~base_occlusion).astype('uint8')*255)
+    kb,db=detector.detectAndCompute(b,(~donor_occlusion).astype('uint8')*255)
+    if da is None or db is None:return None
+    pairs=cv2.BFMatcher(cv2.NORM_HAMMING).knnMatch(da,db,k=2)
+    matches=[p[0] for p in pairs if len(p)==2 and p[0].distance<.72*p[1].distance]
+    if len(matches)<8:return None
+    pa=np.float32([ka[m.queryIdx].pt for m in matches]);pb=np.float32([kb[m.trainIdx].pt for m in matches])
+    transform,inliers=cv2.estimateAffinePartial2D(pa,pb,method=cv2.RANSAC,ransacReprojThreshold=1.5,maxIters=2000)
+    if transform is None:return None
+    good=inliers.ravel().astype(bool)
+    if good.sum()<8 or good.mean()<.5:return None
+    spread=np.ptp(pa[good],axis=0)/[base.shape[1],base.shape[0]]
+    if spread[0]<.2 or spread[1]<.15:return None
+    scale=float(np.hypot(*transform[:,0]));angle=float(np.degrees(np.arctan2(transform[1,0],transform[0,0])))
+    if abs(scale-1)>.01 or abs(angle)>.5 or np.max(np.abs(transform[:,2]))>8:return None
+    return transform.astype('float32')
+
+
+def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=48):
+    """Application adapter: search within the page, register, then compose."""
+    from .storage import write
+    from .vision import measure_features
+    selected_id=page['selected_frame_id'];selected=frames[selected_id]
+    ids=[fid for fid in page['source_frame_ids'] if fid in frames]
+    barriers=page.get('writing_loss_barriers',[])
+    ids=[fid for fid in ids if not any(min(frames[fid]['time'],selected['time'])<t<=max(frames[fid]['time'],selected['time']) for t in barriers)]
+    ids=sorted(set(ids),key=lambda fid:abs(frames[fid]['time']-selected['time']))
+    if len(ids)>max_candidates:
+        chronological=sorted(ids,key=lambda fid:frames[fid]['time'])
+        ids=list(dict.fromkeys(ids[:max_candidates//2]+[chronological[i] for i in np.linspace(0,len(chronological)-1,max_candidates//2,dtype=int)]))
+    ids=[selected_id]+[fid for fid in ids if fid!=selected_id]
+    packed=[];transforms={};rejected=[]
+    for fid in ids:
+        image=cv2.imread(str(root/frames[fid]['image']))
+        if image is None:raise ValueError(f'Unreadable source {fid}')
+        h,w=image.shape[:2]
+        features=measure_features(image,config.board)
+        person=cv2.dilate(detector(image).astype('uint8'),np.ones((9,9),np.uint8)).astype(bool)|features['foreground']
+        ink=features['ink'];valid=np.ones((h,w),bool)
+        transform=np.eye(2,3,dtype='float32')
+        if packed:
+            if image.shape!=packed[0]['image'].shape:rejected.append(fid);continue
+            transform=register_candidate(packed[0]['image'],image,packed[0]['person'],person)
+            if transform is None:rejected.append(fid);continue
+            image=cv2.warpAffine(image,transform,(w,h),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP)
+            def warp_mask(mask,border=0):
+                return cv2.warpAffine(mask.astype('uint8'),transform,(w,h),flags=cv2.INTER_NEAREST|cv2.WARP_INVERSE_MAP,borderValue=border).astype(bool)
+            person=warp_mask(person,1);ink=warp_mask(ink);valid=warp_mask(valid)
+        packed.append(dict(id=fid,image=image,person=person,ink=ink,valid=valid));transforms[fid]=transform.tolist()
+    h,w=packed[0]['image'].shape[:2];board=np.zeros((h,w),bool)
+    x,y,rw,rh=config.roi;board[int(y*h):int((y+rh)*h),int(x*w):int((x+rw)*w)]=True
+    result=recover_scene(packed,selected_id,board)
+    output=result['image'];unknown=result['unresolved']
+    image_path=folder/(page['id']+'.scene.png')
+    original_path=folder/(page['id']+'.retained.png');cv2.imwrite(str(original_path),output)
+    # Neutral rendering explicitly denotes unknown pixels; it is not a board fill.
+    rendered=output.copy();rendered[unknown]=[210,210,210]
+    cv2.imwrite(str(image_path),rendered)
+    unresolved_path=folder/(page['id']+'.unknown.png');cv2.imwrite(str(unresolved_path),unknown.astype('uint8')*255)
+    maps=folder/(page['id']+'.scene-sources.npz')
+    np.savez_compressed(maps,source=result['provenance'],witness=result['witnesses'])
+    provenance=folder/(page['id']+'.scene-provenance.json')
+    write(provenance,dict(source_index=[f['id'] for f in packed],transforms=transforms,
+        maps=maps.relative_to(root).as_posix(),alignment_rejected=rejected,content_rejected=result['rejected'],
+        rule='same-page observations, no confirmed erasure crossing, two agreeing witnesses for hidden pixels',
+        unobserved_rendering='neutral gray; no generated writing',inpainting=False))
+    status=result['status']
+    return dict(id='pr'+page['id'][1:],board_page_id=page['id'],status='original' if status in ('original','reselected') else 'partial' if status=='unresolved' else status,
+        image=image_path.relative_to(root).as_posix(),source_frame_ids=result['source_ids'],
+        provenance=provenance.relative_to(root).as_posix(),diagnostics=[unresolved_path.relative_to(root).as_posix()],
+        retained_source_image=original_path.relative_to(root).as_posix(),
+        artifacts=[maps.relative_to(root).as_posix(),original_path.relative_to(root).as_posix()],
+        reason='scene_reselected' if status=='reselected' else 'observed_regions_composited' if status=='composited' else 'unobserved_regions_marked' if unknown.any() else 'clear_original_sufficient',
+        scene_recovery_status=status,selected_scene_id=result['selected_frame_id'],
+        quality_flags=['unobserved_regions_marked'] if unknown.any() else [],
+        coverage=float((board&~unknown).sum()/board.sum()),coverage_basis='configured_board_roi_observed_fraction',lost_visible_ink_pixels=0)

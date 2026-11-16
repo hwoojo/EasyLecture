@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<3", "opencv-python-headless>=4.10,<6", "av>=13,<19", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18"]
 
 [project.optional-dependencies]
+person = ["ultralytics==8.4.197"]
 stt = ["faster-whisper>=1.1,<2"]
 deep = ["torch>=2.0,<3", "pillow>=10"]
 ocr = ["rapidocr==3.10.0", "onnxruntime>=1.23,<2"]

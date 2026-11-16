@@ -29,7 +29,7 @@ if [[ "$action" == deploy ]]; then
   release="$(date -u +%Y%m%dT%H%M%SZ)-${commit:0:12}"
   python_bin=${JETSON_PYTHON:-python3.11}
   extras=${JETSON_EXTRAS:-ocr}
-  [[ "$python_bin" =~ ^[a-zA-Z0-9_./-]+$ && "$extras" =~ ^(none|ocr|deep|stt|ocr,deep|ocr,stt|ocr,deep,stt)$ ]] || exit 2
+  [[ "$python_bin" =~ ^[a-zA-Z0-9_./-]+$ && "$extras" =~ ^(none|ocr|deep|stt|ocr,deep|ocr,stt|ocr,deep,stt|person|ocr,person|deep,person|stt,person|ocr,deep,person|ocr,stt,person|deep,stt,person|ocr,deep,stt,person)$ ]] || exit 2
   archive=$(mktemp)
   trap 'rm -f "$archive"' EXIT
   git archive --format=tar.gz HEAD easylecture pyproject.toml deploy models > "$archive"

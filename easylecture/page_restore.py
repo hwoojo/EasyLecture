@@ -399,15 +399,20 @@ def restore_page(root, folder, page, frames, config, policy=None, states=(), con
     return result
 
 
-def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress=None, *, ink_observation=None):
+def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress=None, *, ink_observation=None, scene_detector=None):
     by_id={f['id']:f for f in frames};results=[]
     contexts=scene_context(root,folder,states,by_id,config) if config.reconstruction and states and not all(p.get('analysis_board_mask') for p in pages) else {}
     for i,page in enumerate(pages):
         checkpoint=folder/(page['id']+'.result.json')
         if checkpoint.exists():result=read(checkpoint)
         else:
-            try:result=restore_page(root,folder,page,by_id,config,policy,states,contexts.get(page['scene']),
-                                    ink_observation=ink_observation)
+            try:
+                if scene_detector is not None and config.reconstruction:
+                    from .scene_recovery import recover_page_scene
+                    result=recover_page_scene(root,folder,page,by_id,config,scene_detector)
+                else:
+                    result=restore_page(root,folder,page,by_id,config,policy,states,contexts.get(page['scene']),
+                                        ink_observation=ink_observation)
             except Exception as exc:
                 result=dict(id='pr'+page['id'][1:],board_page_id=page['id'],status='original',
                     image=by_id[page['selected_frame_id']]['image'],source_frame_ids=[page['selected_frame_id']],

@@ -1,4 +1,5 @@
 import copy
+import os
 import shutil
 import time
 from pathlib import Path
@@ -44,6 +45,31 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             return cv2.resize(mask, shape[::-1], interpolation=cv2.INTER_NEAREST).astype(bool)
 
         observation_options = dict(ink_observation=observe_ink, ink_signature=ink_signature)
+    person_model=os.environ.get('EASYLECTURE_PERSON_MODEL')
+    scene_key=[]
+    if person_model and config.reconstruction:
+        scene_key=[dict(person_model_sha256=digest(Path(person_model).expanduser()),
+                        adapter_sha256=digest(Path(__file__).with_name('person_segmentation.py')),
+                        observation_version='person-mask-union-1',
+                        recovery_sha256=digest(Path(__file__).with_name('scene_recovery.py')))]
+    if scene_key:
+        import hashlib
+        import cv2
+        from .vision import crop
+        detector=None
+        person_cache={}
+        def detect_person(image):
+            nonlocal detector
+            signature=hashlib.sha256(image.tobytes()).digest()
+            if signature not in person_cache:
+                if detector is None:
+                    from .person_segmentation import Yolo
+                    detector=Yolo(Path(person_model).expanduser())
+                person_cache[signature]=detector(image)
+            return person_cache[signature]
+        def observe_person(frame_id,image,shape):
+            return cv2.resize(crop(detect_person(image).astype('uint8'),config.roi),shape[::-1],interpolation=cv2.INTER_NEAREST).astype(bool)
+        observation_options.update(person_observation=observe_person,person_signature=scene_key[0])
     root.mkdir(parents=True, exist_ok=True)
     def report(message):
         if progress:
@@ -108,7 +134,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             for i, f in enumerate(frames)])
     states = copy.deepcopy(analyzed["states"])
     report("누적 판서 구간과 완성 원본 선정")
-    mode_key = [ink_signature] if ink_signature is not None else []
+    mode_key = ([ink_signature] if ink_signature is not None else []) + scene_key
     page_analysis = run_stage(root, "pages", [fingerprint, analysis_config, *mode_key],
         lambda folder: build_pages(root, folder, frames, config, meta["duration"], analyzed["metrics"], report,
                                    **observation_options),
@@ -159,6 +185,8 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
     report("누적 판서 B 복원")
     def restore_accumulated(folder):
         options = {}
+        if person_model and config.reconstruction:
+            options['scene_detector']=detect_person
         if ink_signature is not None and config.reconstruction and pages:
             import numpy as np
 
@@ -171,7 +199,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             options["ink_observation"] = cached_ink
         return restore_pages(root,folder,pages,frames,config,page_analysis.get('policy'),states,report, **options)
 
-    page_reconstructions=run_stage(root,"page-restoration",[fingerprint,config.json(),pages,page_analysis.get('policy'),analyzed['states'], *mode_key],
+    page_reconstructions=run_stage(root,"page-restoration",[fingerprint,config.json(),pages,page_analysis.get('policy'),analyzed['states'], *mode_key, *scene_key],
         restore_accumulated,
         force='page-restoration' in rerun)
     playback_path = source.name
@@ -186,7 +214,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
         except Exception:
             flags.append("playback_conversion_failed_original_available")
     result = dict(schema_version=1, product_version="V1.1", analysis_mode=analysis_mode,
-                  ink_model=ink_signature, source=dict(name=title, path=source.name, sha256=fingerprint, **meta),
+                  ink_model=ink_signature, person_model=scene_key[0] if scene_key else None, source=dict(name=title, path=source.name, sha256=fingerprint, **meta),
                   playback=playback_path, config=config.json(), source_frames=frames,
                   primary_output="board_pages", page_reconstruction_status="complete" if config.reconstruction else "disabled",
                   page_reconstructions=page_reconstructions,

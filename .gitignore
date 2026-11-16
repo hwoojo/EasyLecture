@@ -32,3 +32,9 @@ models/segmentation/*
 # Optional local copies of Jetson secrets (examples remain tracked).
 deploy/service.env
 deploy/ngrok.yml
+
+# Docker runtime settings and credentials.
+.env
+.env.*
+!.env.example
+deploy/docker/*.env

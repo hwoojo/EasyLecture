@@ -161,6 +161,10 @@ OCR과 음성 전사는 각각 `.[ocr]`, `.[stt]` 선택 의존성입니다. 고
 
 ![EasyLecture 웹 뷰어](docs/viewer-desktop.png)
 
+## Docker 실행
+
+로컬 개발 후 Jetson에서 컨테이너를 빌드·배포하려면 [Docker 실행과 Jetson 배포](docs/DOCKER_DEPLOY.md)를 참고하세요. CPU 앱·OCR·FFmpeg와 별도 ngrok 구성을 제공하며 GPU 환경은 독립적으로 검증합니다.
+
 ## Jetson 시연 서버
 
 Tailscale·SSH로 로컬 코드를 배포하고 ngrok HTTPS 주소로 팀원에게 공유할 수 있습니다. [설정과 배포·상태·로그 조회 안내](docs/JETSON_DEPLOY.md)를 참고하세요.

@@ -55,13 +55,14 @@ def capture_opencv_observations(root, frames, config):
     return capture
 
 
-def observations(root, folder, frames, config, progress=None, *, ink_observation=None, ink_signature=None):
+def observations(root, folder, frames, config, progress=None, *, ink_observation=None, ink_signature=None, person_observation=None, person_signature=None):
     """Checkpoint packed measurements, independently of page decision thresholds."""
-    folder = observation_cache(root, frames, config, ink_signature)
+    signature=dict(ink=ink_signature,person=person_signature) if person_signature is not None else ink_signature
+    folder = observation_cache(root, frames, config, signature)
     folder.mkdir(parents=True, exist_ok=True)
     chunks = []
-    chunk_size = 16 if ink_observation is not None else OPENCV_CHUNK_SIZE
-    base_folder = observation_cache(root, frames, config) if ink_observation is not None else None
+    chunk_size = 16 if ink_observation is not None or person_observation is not None else OPENCV_CHUNK_SIZE
+    base_folder = observation_cache(root, frames, config) if ink_observation is not None and person_observation is None else None
     base_start, base = None, None
     for start in range(0, len(frames), chunk_size):
         path = folder / f'features-{start:06d}.npz'
@@ -89,12 +90,19 @@ def observations(root, folder, frames, config, progress=None, *, ink_observation
                     shape = tuple(base['shape'])
                     mask = base['mask'][offset]
                     sharpness = base['sharp'][offset]
+                if person_observation is not None:
+                    foreground=person_observation(f['id'],image,shape)
+                    if np.asarray(foreground).shape!=shape:
+                        raise ValueError('Person observation must match analysis geometry')
+                    mask=np.packbits(measured['foreground'] | foreground)
                 if ink_observation is not None:
                     if progress:
                         progress(f"심층 모드 · LectureNet 판서 관측 {index}/{len(frames)}")
                     ink = ink_observation(image, shape)
                 else:
                     ink = measured['ink']
+                if person_observation is not None:
+                    ink=ink & ~foreground
                 inks.append(np.packbits(ink))
                 masks.append(mask)
                 sharp.append(sharpness)
