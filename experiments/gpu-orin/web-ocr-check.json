@@ -1,0 +1,184 @@
+{
+  "job": "cc095274ceaa3817a98e3b26",
+  "release": {
+    "release": "20261116T113651Z-aa8f0d81ebf4",
+    "commit": "aa8f0d81ebf45183f6a9cb6364e777d843e02c02",
+    "archive_sha256": "2af88e33b1911ee61ddfb8424002a64f70d89ab1a81a37566c3ed8840bb8e83e",
+    "prepared_at": "2026-11-16T11:37:43.646889+00:00"
+  },
+  "elapsed_seconds": 4.747,
+  "timings": {
+    "input": {
+      "elapsed_seconds": 0.008,
+      "cache_hit": false
+    },
+    "decode": {
+      "elapsed_seconds": 0.218,
+      "cache_hit": false
+    },
+    "analysis": {
+      "elapsed_seconds": 1.73,
+      "cache_hit": false
+    },
+    "pages": {
+      "elapsed_seconds": 0.577,
+      "cache_hit": false
+    },
+    "transcript": {
+      "elapsed_seconds": 0.0,
+      "status": "skipped"
+    },
+    "reconstruction": {
+      "elapsed_seconds": 0.0,
+      "cache_hit": false,
+      "status": "skipped"
+    },
+    "page-restoration": {
+      "elapsed_seconds": 0.511,
+      "cache_hit": false
+    },
+    "playback": {
+      "elapsed_seconds": 0.399,
+      "cache_hit": false
+    },
+    "ocr": {
+      "elapsed_seconds": 1.292,
+      "status": "complete",
+      "cache_hits": 0
+    }
+  },
+  "runtime_counts": {
+    "gpu_calls": 2,
+    "cpu_shape_fallback_calls": 0
+  },
+  "gpu_identity": {
+    "onnx_sha256": "8c5f147194ecd98cbb244846e2aeca6ccb9595ae90f6ba9594553504dadc045b",
+    "tensorrt": "8.5.2.2",
+    "precision": "fp16-enabled",
+    "gpu": {
+      "compute_capability": "8.7",
+      "cuda_runtime": 11040
+    },
+    "backend": "tensorrt",
+    "device": "cuda:0",
+    "implementation_sha256": "8dc6e44eafc0218e070314e81f5660444287de9b5e0fc2ab156380a0e3d926e9",
+    "ocr_models": {
+      "det": {
+        "onnx_sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "tensorrt": "8.5.2.2",
+        "gpu": {
+          "compute_capability": "8.7",
+          "cuda_runtime": 11040
+        },
+        "precision": "fp32-tf32-disabled",
+        "output_representation": "probability-map",
+        "profile": [
+          [
+            1,
+            3,
+            32,
+            32
+          ],
+          [
+            1,
+            3,
+            736,
+            1280
+          ],
+          [
+            1,
+            3,
+            1600,
+            1600
+          ]
+        ],
+        "engine_sha256": "a7020a747f204a27ad4150a1e5563f5870477225f01d15f9d60b3c75369b4ff0"
+      },
+      "rec-en": {
+        "onnx_sha256": "eef444829dbbe18d7fea59a3f6eb75647518d2b3a9568d27c92e42940204894b",
+        "tensorrt": "8.5.2.2",
+        "gpu": {
+          "compute_capability": "8.7",
+          "cuda_runtime": 11040
+        },
+        "precision": "fp32-tf32-disabled",
+        "output_representation": "ctc-top1",
+        "profile": [
+          [
+            1,
+            3,
+            48,
+            320
+          ],
+          [
+            6,
+            3,
+            48,
+            640
+          ],
+          [
+            6,
+            3,
+            48,
+            2048
+          ]
+        ],
+        "engine_sha256": "7620632b5460b0d18b133d876ae474d0473b4f603b266cf5c282d7bec51a8b94"
+      },
+      "rec-ko": {
+        "onnx_sha256": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+        "tensorrt": "8.5.2.2",
+        "gpu": {
+          "compute_capability": "8.7",
+          "cuda_runtime": 11040
+        },
+        "precision": "fp32-tf32-disabled",
+        "output_representation": "ctc-top1",
+        "profile": [
+          [
+            1,
+            3,
+            48,
+            320
+          ],
+          [
+            6,
+            3,
+            48,
+            640
+          ],
+          [
+            6,
+            3,
+            48,
+            2048
+          ]
+        ],
+        "engine_sha256": "46bee43748bcc4efacda0cb8e03a673f5df73529d0950d6e039f4e80706fee99"
+      }
+    },
+    "engine_sha256": "d27b9c47daa2cde76dd84621908464eb0ae343ef7eb9ae3d0d068fc0a1aa16b5",
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ]
+  },
+  "gpu_metrics": {
+    "inference_count": 3,
+    "ocr_inference_count": 2,
+    "ocr_models": {
+      "det": {
+        "count": 1,
+        "last_gpu_roundtrip_ms": 98.07373199146241
+      },
+      "rec-ko": {
+        "count": 1,
+        "last_gpu_roundtrip_ms": 57.23039200529456
+      }
+    },
+    "last_gpu_roundtrip_ms": 23.615498008439317
+  },
+  "public_manifest_verified": true
+}
