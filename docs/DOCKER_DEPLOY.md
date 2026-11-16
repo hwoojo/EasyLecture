@@ -6,10 +6,10 @@
 
 - `Dockerfile`: CPU 앱·OCR·FFmpeg·ffprobe. Python 3.11.18 베이스 이미지는 multi-platform digest, Python 의존성은 `deploy/docker/requirements-cpu.lock`의 정확한 버전으로 고정합니다.
 - `compose.yaml`: 앱과 선택적 ngrok 컨테이너. 업로드·결과와 모델은 각각 named volume에 저장합니다. ngrok 이미지도 multi-platform digest로 고정합니다.
-- `compose.gpu-check.yaml`: Jetson GPU 이미지 후보를 검사하는 독립 실행 구성입니다. 기본 GPU 이미지는 지정하지 않았으며 앱 서비스를 변경하지 않습니다.
+- `compose.gpu-check.yaml`: Jetson GPU 이미지 후보를 검사하는 독립 실행 구성입니다. 준비된 TensorRT 엔진을 대상 GPU에서 실행합니다.
 - `.dockerignore`: 앱 소스와 필수 빌드 파일만 보냅니다. 영상·모델·실험·`.git`·로컬 인증 파일은 이미지 빌드 컨텍스트에서 제외합니다.
 
-CPU 이미지는 현재 GPU·PyTorch·사람 Segmentation·Whisper 실행 환경을 포함하지 않습니다. `EASYLECTURE_PERSON_MODEL`을 이 이미지에 설정하면 해당 의존성이 없으므로 실행할 수 없습니다. GPU 이미지로 가장해 CPU 이미지를 `runtime: nvidia`로 실행하지 않습니다.
+CPU 앱 이미지는 OCR·OpenCV를 실행합니다. 사람 Segmentation은 `EASYLECTURE_PERSON_URL`을 통해 TensorRT GPU 서비스에 연결할 수 있습니다. 로컬 PyTorch 모델 경로인 `EASYLECTURE_PERSON_MODEL`은 해당 실행 환경을 별도로 설치한 경우에 사용합니다.
 
 호스트에는 Tailscale·SSH·Docker 및 Jetson GPU 드라이버·NVIDIA Container Runtime을 둡니다. 컨테이너는 호스트 드라이버와의 호환성을 대체하지 않습니다. Jetson은 마지막 확인 당시 L4T R35.5.0 / CUDA 11.4였습니다. 현재 ONNX Runtime의 GPU 지원 조합은 별도 검증이 필요합니다: https://onnxruntime.ai/docs/build/eps.html
 
@@ -122,17 +122,11 @@ docker compose --profile public run --rm --no-deps ngrok config check --config=/
 
 GPU 검사 구성의 `/etc/nv_tegra_release`는 Jetson의 호스트 파일이며 재라벨링하지 않습니다. GPU 검사는 해당 파일이 있는 Jetson에서 수행합니다.
 
-## GPU 환경 검사
+## GPU 실행
 
-컨테이너화와 GPU 활성화는 별개입니다. JetPack과 호환되는 이미지 후보를 확인한 뒤 digest로 지정합니다. 앱 요구사항이 Python 3.11 이상이므로 Python 3.8만 들어 있는 JetPack 이미지에 앱을 그대로 설치하지 않습니다. 베이스 이미지의 Python을 임의 교체하면 NVIDIA가 제공한 PyTorch 바인딩도 맞지 않을 수 있습니다.
+Orin NX / JetPack 5.1.3용 TensorRT 사람 Segmentation 서비스를 제공합니다. 앱은 Python 3.11, GPU 서비스는 NVIDIA의 Python 3.8 바인딩을 사용합니다. 실제 CUDA 모델 추론과 CPU/GPU 비교를 확인했습니다.
 
-```bash
-# Jetson에서, 검증할 이미지의 실제 이름과 digest로 치환
-export EASYLECTURE_GPU_IMAGE='registry/verified-jetson-image@sha256:실제_digest'
-docker compose -f compose.gpu-check.yaml run --rm gpu-check
-```
-
-검사는 호스트 L4T 버전, 컨테이너 Python 3.11+, PyTorch CUDA 가용성, 실제 GPU 행렬곱과 convolution을 확인합니다. 네트워크와 기존 앱·ngrok·데이터 볼륨을 사용하지 않습니다. 이 검사를 통과해도 OCR·YOLO 모델의 추론 성공을 뜻하지 않습니다. 다음으로 실제 모델 추론과 같은 영상의 CPU/GPU 결과·시간을 비교한 뒤 앱용 GPU 이미지를 고정해야 합니다. 이 저장소는 아직 검증된 JetPack 5 GPU 앱 이미지를 제공하지 않습니다.
+GPU 서비스 빌드·엔진 준비·앱 연결 명령과 측정 조건은 [Jetson GPU 추론](JETSON_GPU.md)에 기록했습니다. `compose.jetson-gpu.yaml`은 앱에 GPU 서비스를 연결하고, `compose.gpu-check.yaml`은 준비된 엔진을 CUDA에서 실행해 검사합니다. GPU 이미지의 기본값은 `easylecture-person-gpu:jetpack5`이며 `deploy/gpu/Dockerfile`로 Jetson에서 빌드합니다.
 
 ## 운영과 기록
 
@@ -159,6 +153,6 @@ Python과 ngrok 이미지는 digest로 고정했지만 OS 패키지는 빌드 �
 - ngrok 고정 이미지에서 버전 3.39.13과 설정 검증 성공. 최초 `:ro` 마운트는 Fedora SELinux가 거절했으며 `:ro,z`로 수정한 후 설정 읽기가 통과했습니다. 별도 SELinux 정책은 추가하지 않았습니다.
 - Python·ngrok 이미지 manifest의 AMD64/ARM64 지원과 lock 파일의 37개 패키지에 대한 Python 3.11 ARM64 wheel 다운로드 성공
 
-ARM64 wheel 존재 확인은 Jetson에서의 실제 실행을 대신하지 않습니다. Jetson 컨테이너 실행·GPU 실행·실제 ngrok 공개 연결 전환은 이번 검증에 포함하지 않았으며 기존 Jetson 서비스를 변경하지 않았습니다.
+위 목록은 CPU 컨테이너를 로컬에서 확인한 기록입니다. 이후 Jetson TensorRT 서비스의 실제 GPU 실행과 비교 결과는 [Jetson GPU 추론](JETSON_GPU.md)에 기록했습니다.
 
 재현용 업로드 검사: `.venv/bin/python scripts/smoke_docker.py --base-url http://127.0.0.1:18765 --ocr`. 출력된 job ID를 재시작 후 `--job JOB_ID`로 지정하면 영속 결과를 다시 확인할 수 있습니다. 실제 강의의 정확도나 처리 성능 수치로 사용하지 않습니다.

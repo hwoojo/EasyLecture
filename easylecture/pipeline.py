@@ -45,31 +45,40 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             return cv2.resize(mask, shape[::-1], interpolation=cv2.INTER_NEAREST).astype(bool)
 
         observation_options = dict(ink_observation=observe_ink, ink_signature=ink_signature)
-    person_model=os.environ.get('EASYLECTURE_PERSON_MODEL')
-    scene_key=[]
-    if person_model and config.reconstruction:
-        scene_key=[dict(person_model_sha256=digest(Path(person_model).expanduser()),
-                        adapter_sha256=digest(Path(__file__).with_name('person_segmentation.py')),
-                        observation_version='person-mask-union-1',
-                        recovery_sha256=digest(Path(__file__).with_name('scene_recovery.py')))]
-    if scene_key:
+    person_model = os.environ.get('EASYLECTURE_PERSON_MODEL')
+    person_url = os.environ.get('EASYLECTURE_PERSON_URL')
+    scene_key = []
+    detector = None
+    if config.reconstruction and (person_model or person_url):
+        if person_url:
+            from .gpu_client import RemotePerson
+            detector = RemotePerson(person_url)
+            person_identity = dict(remote_person=detector.identity,
+                                   client_sha256=digest(Path(__file__).with_name('gpu_client.py')))
+        else:
+            person_identity = dict(person_model_sha256=digest(Path(person_model).expanduser()),
+                                   adapter_sha256=digest(Path(__file__).with_name('person_segmentation.py')))
+        scene_key = [dict(person_identity, observation_version='person-mask-union-1',
+                          recovery_sha256=digest(Path(__file__).with_name('scene_recovery.py')))]
         import hashlib
         import cv2
         from .vision import crop
-        detector=None
-        person_cache={}
+        person_cache = {}
+
         def detect_person(image):
             nonlocal detector
-            signature=hashlib.sha256(image.tobytes()).digest()
+            signature = hashlib.sha256(image.tobytes()).digest()
             if signature not in person_cache:
                 if detector is None:
                     from .person_segmentation import Yolo
-                    detector=Yolo(Path(person_model).expanduser())
-                person_cache[signature]=detector(image)
+                    detector = Yolo(Path(person_model).expanduser())
+                person_cache[signature] = detector(image)
             return person_cache[signature]
-        def observe_person(frame_id,image,shape):
-            return cv2.resize(crop(detect_person(image).astype('uint8'),config.roi),shape[::-1],interpolation=cv2.INTER_NEAREST).astype(bool)
-        observation_options.update(person_observation=observe_person,person_signature=scene_key[0])
+
+        def observe_person(frame_id, image, shape):
+            return cv2.resize(crop(detect_person(image).astype('uint8'), config.roi),
+                              shape[::-1], interpolation=cv2.INTER_NEAREST).astype(bool)
+        observation_options.update(person_observation=observe_person, person_signature=scene_key[0])
     root.mkdir(parents=True, exist_ok=True)
     def report(message):
         if progress:
@@ -185,7 +194,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
     report("누적 판서 B 복원")
     def restore_accumulated(folder):
         options = {}
-        if person_model and config.reconstruction:
+        if scene_key and config.reconstruction:
             options['scene_detector']=detect_person
         if ink_signature is not None and config.reconstruction and pages:
             import numpy as np
