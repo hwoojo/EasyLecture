@@ -21,3 +21,7 @@ OpenCV 전경 마스크는 2차 검증의 사람 마스크에 합치지 않습�
 Stanford 판서 3개와 빈 칠판 2개는 모두 `review_required`로 분류됐습니다. 재탐색 후 Stanford 2개에서 부분 합성이 수행됐으나 가림이 남아 불완전 상태로 유지했습니다. 나머지 3개는 복사 증거가 부족했습니다. 이 표본에서는 깨끗한 동일 내용 프레임으로 교체한 성공 사례는 없었으며 해당 분기는 회귀 테스트로 확인했습니다. 빈 칠판 페이지의 자동 제외와 판서 내용 의미 검증은 남아 있습니다.
 
 기록은 `experiments/scene-utility-v2/results.json`이며 비교 이미지는 같은 폴더의 `*-comparison.jpg`입니다. 모델·입력 SHA-256·검증 대상 프레임 수·결과 상태를 보존했습니다. 회귀 테스트와 동시에 실행해 이번 재검증의 처리 시간은 성능 비교에 사용하지 않았습니다. 전체 회귀 테스트 112개와 JavaScript 문법 검사가 통과했습니다.
+
+## Jetson 실제 웹 검증
+
+앱 커밋 `4eb41dc`를 Jetson에 배포했습니다. 기존 TensorRT CUDA 사람 검출·OCR 서비스를 사용합니다. 실제 웹 API에 6초 합성 판서를 올린 작업 `42810dd9afee4eb4f348c287`은 가림 검사를 통과했고 한글 OCR도 GPU에서 실행됐습니다. 기존 공개 TIB 프레임 3개로 만든 6초 가림 영상 작업 `28314bc0b412b71d0ace480a`은 두 페이지 모두 `review_required`로 분류됐습니다. 두 작업의 공개 ngrok 결과에서도 같은 검증 상태를 확인했습니다. 기록은 `experiments/scene-utility-v2/secondary-web-check.json`입니다.
