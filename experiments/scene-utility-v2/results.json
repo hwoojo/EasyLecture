@@ -1,0 +1,407 @@
+{
+  "conditions": {
+    "device": "local CPU",
+    "cpu": "Intel Core Ultra 7 268V",
+    "model": "YOLO26n-seg",
+    "ultralytics": "8.4.197",
+    "confidence": 0.25,
+    "imgsz": 640,
+    "sample_seconds": 0.5,
+    "analysis_width": 640,
+    "review": "assistant visual inspection; no independently annotated full timeline",
+    "timing": "not compared; concurrent regression tests ran during evaluation",
+    "code": {
+      "pipeline.py": "1d678186be91c6d32c254061801aed342933392753b7d20f448b7fc9583fbc15",
+      "scene_recovery.py": "57e6daff36d2849d3f0647cb6c7bb1e422cd4805d9e21b1b7837a5773014aa87",
+      "page_restore.py": "1799ab5fab5064e62fa3ee904f1911660f47f93ea5d6625c3ac5adc9950c5f7c"
+    }
+  },
+  "summary": {
+    "pages": 9,
+    "passed": 4,
+    "review_required": 5,
+    "clear_selected_originals_preserved": 4,
+    "unresolved": 3,
+    "partial": 2
+  },
+  "cases": [
+    {
+      "case": "physics",
+      "source": {
+        "name": "source.mp4",
+        "path": "source.mp4",
+        "sha256": "51fd05658cead3fb76f2497af8cb9b19bb7bfb3463caf8e87d094480cce99602",
+        "width": 640,
+        "height": 360,
+        "duration": 34.0,
+        "fps": 25.0,
+        "codec": "h264",
+        "audio": false,
+        "audio_codec": null
+      },
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "blackboard",
+        "roi": [
+          0.02,
+          0.01,
+          0.96,
+          0.89
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "page_count": 1,
+      "opencv_selected_frames": [
+        "f000038"
+      ],
+      "verified_selected_frames": [
+        "f000038"
+      ],
+      "results": [
+        {
+          "page_id": "p00000",
+          "verification_status": "passed",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 0,
+            "selected_passed": true,
+            "attempted_frames": 1,
+            "candidate_limit": 48,
+            "unresolved": false,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "original",
+          "selected_scene_id": "f000038",
+          "source_frame_ids": [
+            "f000038"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "erase",
+      "source": {
+        "name": "source.mp4",
+        "path": "source.mp4",
+        "sha256": "15804ed647037f93dee53f9814342a996d4a3eb6668c407b1d51fb738ca68e8e",
+        "width": 960,
+        "height": 540,
+        "duration": 38.00463333333333,
+        "fps": 29.97002997002997,
+        "codec": "h264",
+        "audio": false,
+        "audio_codec": null
+      },
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "whiteboard",
+        "roi": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "page_count": 2,
+      "opencv_selected_frames": [
+        "f000029",
+        "f000075"
+      ],
+      "verified_selected_frames": [
+        "f000029",
+        "f000075"
+      ],
+      "results": [
+        {
+          "page_id": "p00000",
+          "verification_status": "passed",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 0,
+            "selected_passed": true,
+            "attempted_frames": 1,
+            "candidate_limit": 48,
+            "unresolved": false,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "original",
+          "selected_scene_id": "f000029",
+          "source_frame_ids": [
+            "f000029"
+          ]
+        },
+        {
+          "page_id": "p00001",
+          "verification_status": "passed",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 0,
+            "selected_passed": true,
+            "attempted_frames": 1,
+            "candidate_limit": 48,
+            "unresolved": false,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "original",
+          "selected_scene_id": "f000075",
+          "source_frame_ids": [
+            "f000075"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "digital",
+      "source": {
+        "name": "source.mp4",
+        "path": "source.mp4",
+        "sha256": "a1eb847b3b9f54a439b771cf64ffd04ce0a8d44642bada4445d24c0bf646d806",
+        "width": 640,
+        "height": 362,
+        "duration": 33.96,
+        "fps": 25.0,
+        "codec": "h264",
+        "audio": false,
+        "audio_codec": null
+      },
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "whiteboard",
+        "roi": [
+          0.02,
+          0.08,
+          0.92,
+          0.9
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "page_count": 1,
+      "opencv_selected_frames": [
+        "f000061"
+      ],
+      "verified_selected_frames": [
+        "f000061"
+      ],
+      "results": [
+        {
+          "page_id": "p00000",
+          "verification_status": "passed",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 0,
+            "selected_passed": true,
+            "attempted_frames": 1,
+            "candidate_limit": 48,
+            "unresolved": false,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "original",
+          "selected_scene_id": "f000061",
+          "source_frame_ids": [
+            "f000061"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "stanford",
+      "source": {
+        "name": "source.mp4",
+        "path": "source.mp4",
+        "sha256": "fd8f21cb19447f6caf5d27422988a41b50097ab152d7a6e7d9d838bacd150e4d",
+        "width": 640,
+        "height": 360,
+        "duration": 27.994633333333333,
+        "fps": 29.97002997002997,
+        "codec": "h264",
+        "audio": false,
+        "audio_codec": null
+      },
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "whiteboard",
+        "roi": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "page_count": 3,
+      "opencv_selected_frames": [
+        "f000007",
+        "f000017",
+        "f000052"
+      ],
+      "verified_selected_frames": [
+        "f000007",
+        "f000017",
+        "f000052"
+      ],
+      "results": [
+        {
+          "page_id": "p00000",
+          "verification_status": "review_required",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 21922,
+            "selected_passed": false,
+            "attempted_frames": 9,
+            "candidate_limit": 48,
+            "unresolved": true,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "unresolved",
+          "selected_scene_id": "f000007",
+          "source_frame_ids": [
+            "f000007"
+          ]
+        },
+        {
+          "page_id": "p00001",
+          "verification_status": "review_required",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 45061,
+            "selected_passed": false,
+            "attempted_frames": 14,
+            "candidate_limit": 48,
+            "unresolved": true,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "partial",
+          "selected_scene_id": "f000017",
+          "source_frame_ids": [
+            "f000017",
+            "f000011"
+          ]
+        },
+        {
+          "page_id": "p00002",
+          "verification_status": "review_required",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 42782,
+            "selected_passed": false,
+            "attempted_frames": 4,
+            "candidate_limit": 48,
+            "unresolved": true,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "partial",
+          "selected_scene_id": "f000052",
+          "source_frame_ids": [
+            "f000052",
+            "f000053",
+            "f000054"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "empty",
+      "source": {
+        "name": "stanford-180.mp4",
+        "path": "source.mp4",
+        "sha256": "0533412df61b56609dbae2eeda1dffdc90dc644aa922bd46db1d9895fe9edda1",
+        "width": 640,
+        "height": 360,
+        "duration": 35.00163333333333,
+        "fps": 29.97002997002997,
+        "codec": "h264",
+        "audio": false,
+        "audio_codec": null
+      },
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "whiteboard",
+        "roi": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "page_count": 2,
+      "opencv_selected_frames": [
+        "f000005",
+        "f000061"
+      ],
+      "verified_selected_frames": [
+        "f000005",
+        "f000061"
+      ],
+      "results": [
+        {
+          "page_id": "p00000",
+          "verification_status": "review_required",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 51843,
+            "selected_passed": false,
+            "attempted_frames": 8,
+            "candidate_limit": 48,
+            "unresolved": true,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "unresolved",
+          "selected_scene_id": "f000005",
+          "source_frame_ids": [
+            "f000005"
+          ]
+        },
+        {
+          "page_id": "p00001",
+          "verification_status": "review_required",
+          "verification": {
+            "stage": "after_opencv_selection",
+            "selected_person_board_pixels": 47095,
+            "selected_passed": false,
+            "attempted_frames": 48,
+            "candidate_limit": 48,
+            "unresolved": true,
+            "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+          },
+          "scene_recovery_status": "unresolved",
+          "selected_scene_id": "f000061",
+          "source_frame_ids": [
+            "f000061"
+          ]
+        }
+      ]
+    }
+  ]
+}

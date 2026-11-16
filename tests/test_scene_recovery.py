@@ -86,7 +86,8 @@ def test_application_path_marks_unknown_without_fabricating_writing(tmp_path):
     assert result['status']=='partial'
     assert result['scene_recovery_status']=='unresolved'
     rendered=cv2.imread(str(tmp_path/result['image']))
-    assert np.all(rendered==210)
+    assert np.array_equal(rendered,frames[0]['image'])
+    assert result['verification_status']=='review_required'
     retained=cv2.imread(str(tmp_path/result['retained_source_image']))
     assert np.array_equal(retained,frames[0]['image'])
     assert (tmp_path/result['provenance']).is_file()
@@ -148,3 +149,88 @@ def test_person_observation_reuses_saved_opencv_measurements(tmp_path, monkeypat
     assert reader('f', image)['ink'].shape == image.shape[:2]
     cropped = Config(board='whiteboard', roi=(.1, 0., .9, 1.))
     assert pages.opencv_feature_reader(tmp_path, frames, cropped)('f', image) is None
+
+
+def test_secondary_verification_does_not_mask_opencv_foreground(tmp_path, monkeypatch):
+    from easylecture.scene_recovery import recover_page_scene
+    from easylecture.vision import Config
+    image = np.full((100, 200, 3), 230, np.uint8)
+    cv2.putText(image, 'TEST', (20, 65), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 2)
+    cv2.imwrite(str(tmp_path / 'source.png'), image)
+    folder = tmp_path / 'out'
+    folder.mkdir()
+    source = dict(id='f0', image='source.png', time=0.)
+    page = dict(id='p00000', selected_frame_id='f0', source_frame_ids=['f0'])
+    features = dict(ink=image[:, :, 0] < 100, foreground=np.ones(image.shape[:2], bool))
+    result = recover_page_scene(tmp_path, folder, page, {'f0': source}, Config(),
+        lambda image: np.zeros(image.shape[:2], bool), feature_observation=lambda fid, image: features)
+    assert result['verification_status'] == 'passed'
+    assert result['verification']['attempted_frames'] == 1
+    assert np.array_equal(cv2.imread(str(tmp_path / result['image'])), image)
+
+
+def test_secondary_verification_ignores_people_outside_board(tmp_path):
+    from easylecture.scene_recovery import recover_page_scene
+    from easylecture.vision import Config
+    image = np.full((100, 200, 3), 230, np.uint8)
+    cv2.imwrite(str(tmp_path / 'source.png'), image)
+    mask = np.zeros((100, 200), np.uint8)
+    mask[20:80, 60:180] = 255
+    cv2.imwrite(str(tmp_path / 'board.png'), mask)
+    folder = tmp_path / 'out'
+    folder.mkdir()
+    source = dict(id='f0', image='source.png', time=0.)
+    page = dict(id='p00000', selected_frame_id='f0', source_frame_ids=['f0'], analysis_board_mask='board.png')
+    def detector(image):
+        person = np.zeros(image.shape[:2], bool)
+        person[:, :30] = True
+        return person
+    result = recover_page_scene(tmp_path, folder, page, {'f0': source}, Config(), detector)
+    assert result['verification_status'] == 'passed'
+    assert result['verification']['selected_person_board_pixels'] == 0
+
+
+def test_secondary_verification_stops_after_clear_equivalent_frame(tmp_path, monkeypatch):
+    import easylecture.scene_recovery as recovery
+    from easylecture.vision import Config
+    frames, truth = observations([(0, 35), (0, 0), (0, 0)])
+    sources = {}
+    for index, frame in enumerate(frames):
+        cv2.imwrite(str(tmp_path / (str(index) + '.png')), frame['image'])
+        sources[frame['id']] = dict(id=frame['id'], image=str(index)+'.png', time=float(index))
+    folder = tmp_path / 'out'
+    folder.mkdir()
+    page = dict(id='p00000', selected_frame_id='0', source_frame_ids=['0', '1', '2'])
+    calls = []
+    def detector(image):
+        index = len(calls)
+        calls.append(index)
+        return frames[index]['person']
+    monkeypatch.setattr(recovery, 'register_candidate', lambda *args: np.eye(2, 3, dtype=np.float32))
+    result = recovery.recover_page_scene(tmp_path, folder, page, sources, Config(board='whiteboard'), detector,
+        feature_observation=lambda fid, image: dict(ink=frames[int(fid)]['ink']))
+    assert result['scene_recovery_status'] == 'reselected'
+    assert result['verification_status'] == 'passed'
+    assert result['selected_scene_id'] == '1'
+    assert len(calls) == 2
+    assert np.array_equal(cv2.imread(str(tmp_path / result['image'])), truth)
+
+
+def test_composition_keeps_selected_original_as_separate_artifact(tmp_path, monkeypatch):
+    import easylecture.scene_recovery as recovery
+    from easylecture.vision import Config
+    frames, truth = observations([(0, 35), (65, 100), (65, 100)])
+    sources = {}
+    for index, frame in enumerate(frames):
+        cv2.imwrite(str(tmp_path / (str(index) + '.png')), frame['image'])
+        sources[frame['id']] = dict(id=frame['id'], image=str(index)+'.png', time=float(index))
+    folder = tmp_path / 'out'
+    folder.mkdir()
+    page = dict(id='p00000', selected_frame_id='0', source_frame_ids=['0', '1', '2'])
+    masks = iter(frame['person'] for frame in frames)
+    monkeypatch.setattr(recovery, 'register_candidate', lambda *args: np.eye(2, 3, dtype=np.float32))
+    result = recovery.recover_page_scene(tmp_path, folder, page, sources, Config(board='whiteboard'),
+        lambda image: next(masks), feature_observation=lambda fid, image: dict(ink=frames[int(fid)]['ink']))
+    assert result['scene_recovery_status'] == 'composited'
+    assert np.array_equal(cv2.imread(str(tmp_path / result['image'])), truth)
+    assert np.array_equal(cv2.imread(str(tmp_path / result['retained_source_image'])), frames[0]['image'])

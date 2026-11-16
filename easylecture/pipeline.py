@@ -58,11 +58,9 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
         else:
             person_identity = dict(person_model_sha256=digest(Path(person_model).expanduser()),
                                    adapter_sha256=digest(Path(__file__).with_name('person_segmentation.py')))
-        scene_key = [dict(person_identity, observation_version='person-mask-union-1',
+        scene_key = [dict(person_identity, observation_version='post-selection-person-verification-2',
                           recovery_sha256=digest(Path(__file__).with_name('scene_recovery.py')))]
         import hashlib
-        import cv2
-        from .vision import crop
         person_cache = {}
 
         def detect_person(image):
@@ -75,10 +73,6 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
                 person_cache[signature] = detector(image)
             return person_cache[signature]
 
-        def observe_person(frame_id, image, shape):
-            return cv2.resize(crop(detect_person(image).astype('uint8'), config.roi),
-                              shape[::-1], interpolation=cv2.INTER_NEAREST).astype(bool)
-        observation_options.update(person_observation=observe_person, person_signature=scene_key[0])
     root.mkdir(parents=True, exist_ok=True)
     def report(message):
         if progress:
@@ -143,7 +137,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             for i, f in enumerate(frames)])
     states = copy.deepcopy(analyzed["states"])
     report("누적 판서 구간과 완성 원본 선정")
-    mode_key = ([ink_signature] if ink_signature is not None else []) + scene_key
+    mode_key = [ink_signature] if ink_signature is not None else []
     page_analysis = run_stage(root, "pages", [fingerprint, analysis_config, *mode_key],
         lambda folder: build_pages(root, folder, frames, config, meta["duration"], analyzed["metrics"], report,
                                    **observation_options),
@@ -191,7 +185,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
     else:
         reconstructions = []
         timings["reconstruction"] = dict(elapsed_seconds=0.0, cache_hit=False, status="skipped")
-    report("누적 판서 B 복원")
+    report("판서 후보 AI 검증·재탐색·복원" if scene_key else "누적 판서 복원")
     def restore_accumulated(folder):
         options = {}
         if scene_key and config.reconstruction:

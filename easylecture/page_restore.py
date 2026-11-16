@@ -10,7 +10,7 @@ from .vision import small, measure_features, camera_evidence, surface_foreground
 from .reconstruct import _inconsistent, scene_context
 from .storage import write, read
 
-PAGE_RESTORATION_VERSION = '2026-11-02.page-restoration-19'
+PAGE_RESTORATION_VERSION = '2026-11-16.page-restoration-20'
 
 
 def person_mask(image,measured):
@@ -417,7 +417,7 @@ def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress
             except Exception as exc:
                 result=dict(id='pr'+page['id'][1:],board_page_id=page['id'],status='original',
                     image=by_id[page['selected_frame_id']]['image'],source_frame_ids=[page['selected_frame_id']],
-                    provenance=None,quality_flags=['page_restoration_failed'],reason='page_restoration_failed',error=f'{type(exc).__name__}: {exc}',diagnostics=[],coverage=None)
+                    provenance=None,verification_status='review_required',quality_flags=['page_restoration_failed'],reason='page_restoration_failed',error=f'{type(exc).__name__}: {exc}',diagnostics=[],coverage=None)
             write(checkpoint,result)
         results.append(result)
         if progress:progress(f'누적 판서 복원 {i+1}/{len(pages)} · {result["status"]} · {result["reason"]}')

@@ -173,3 +173,30 @@ def test_whiteboard_rewrite_and_non_destructive_rerun(tmp_path):
     b = process(path, folder, Config(board="whiteboard"), rerun=["decode"])
     assert old.exists()
     assert b["source_frames"][0]["image"] != a["source_frames"][0]["image"]
+
+
+def test_ai_verification_runs_after_opencv_page_selection(fixtures, tmp_path, monkeypatch):
+    import easylecture.pipeline as pipeline
+    import easylecture.person_segmentation as segmentation
+    selected = []
+    checked = []
+    original = pipeline.build_pages
+    def build(*args, **kwargs):
+        assert 'person_observation' not in kwargs
+        result = original(*args, **kwargs)
+        selected.extend(result['pages'])
+        return result
+    def detector(image):
+        assert selected, 'AI ran before OpenCV produced page candidates'
+        checked.append(True)
+        return np.zeros(image.shape[:2], bool)
+    weights = tmp_path / 'model.pt'
+    weights.write_bytes(b'test-model')
+    monkeypatch.delenv('EASYLECTURE_PERSON_URL', raising=False)
+    monkeypatch.setenv('EASYLECTURE_PERSON_MODEL', str(weights))
+    monkeypatch.setattr(pipeline, 'build_pages', build)
+    monkeypatch.setattr(segmentation, 'Yolo', lambda path: detector)
+    result = pipeline.process(fixtures['motion_only'], tmp_path / 'verified',
+                              diagnostic_reconstruction=False)
+    assert checked
+    assert all(item['verification_status'] == 'passed' for item in result['page_reconstructions'])

@@ -123,14 +123,35 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
         ids=list(dict.fromkeys(ids[:max_candidates//2]+[chronological[i] for i in np.linspace(0,len(chronological)-1,max_candidates//2,dtype=int)]))
     ids=[selected_id]+[fid for fid in ids if fid!=selected_id]
     packed=[];transforms={};rejected=[]
+    board = None
+    selected_person_pixels = 0
+    attempted = 0
     for fid in ids:
         image=cv2.imread(str(root/frames[fid]['image']))
         if image is None:raise ValueError(f'Unreadable source {fid}')
         h,w=image.shape[:2]
+        attempted += 1
+        if board is None:
+            board = np.zeros((h, w), bool)
+            x, y, rw, rh = config.roi
+            x0, y0 = int(x*w), int(y*h)
+            x1, y1 = int((x+rw)*w), int((y+rh)*h)
+            board[y0:y1, x0:x1] = True
+            if page.get('analysis_board_mask'):
+                mask = cv2.imread(str(root/page['analysis_board_mask']), cv2.IMREAD_GRAYSCALE)
+                if mask is None:
+                    raise ValueError('Cannot read the inferred board mask')
+                board[y0:y1, x0:x1] = cv2.resize(mask, (x1-x0, y1-y0),
+                    interpolation=cv2.INTER_NEAREST) > 0
+            if not board.any():
+                raise ValueError('The inferred board region is empty')
         features = feature_observation(fid, image) if feature_observation is not None else None
         if features is None:
             features = measure_features(image, config.board)
-        person=cv2.dilate(detector(image).astype('uint8'),np.ones((9,9),np.uint8)).astype(bool)|features['foreground']
+        detected = np.asarray(detector(image), dtype=bool)
+        if detected.shape != image.shape[:2]:
+            raise ValueError('Person mask must match the source frame')
+        person = cv2.dilate(detected.astype('uint8'), np.ones((9,9),np.uint8)).astype(bool)
         ink=features['ink'];valid=np.ones((h,w),bool)
         transform=np.eye(2,3,dtype='float32')
         if packed:
@@ -143,18 +164,18 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
             person=warp_mask(person,1);ink=warp_mask(ink);valid=warp_mask(valid)
         packed.append(dict(id=fid,image=image,person=person,ink=ink,valid=valid));transforms[fid]=transform.tolist()
         if fid == selected_id:
-            from .vision import crop
-            if not crop(person.astype('uint8'), config.roi).any():
+            selected_person_pixels = int((person & board).sum())
+            if not selected_person_pixels:
                 break
-    h,w=packed[0]['image'].shape[:2];board=np.zeros((h,w),bool)
-    x,y,rw,rh=config.roi;board[int(y*h):int((y+rh)*h),int(x*w):int((x+rw)*w)]=True
+        elif not (person & board).any():
+            candidate_result = recover_scene(packed, selected_id, board)
+            if candidate_result['status'] == 'reselected':
+                break
     result=recover_scene(packed,selected_id,board)
     output=result['image'];unknown=result['unresolved']
     image_path=folder/(page['id']+'.scene.png')
-    original_path=folder/(page['id']+'.retained.png');cv2.imwrite(str(original_path),output)
-    # Neutral rendering explicitly denotes unknown pixels; it is not a board fill.
-    rendered=output.copy();rendered[unknown]=[210,210,210]
-    cv2.imwrite(str(image_path),rendered)
+    original_path=folder/(page['id']+'.retained.png');cv2.imwrite(str(original_path),packed[0]['image'])
+    cv2.imwrite(str(image_path), output)
     unresolved_path=folder/(page['id']+'.unknown.png');cv2.imwrite(str(unresolved_path),unknown.astype('uint8')*255)
     maps=folder/(page['id']+'.scene-sources.npz')
     np.savez_compressed(maps,source=result['provenance'],witness=result['witnesses'])
@@ -162,14 +183,19 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
     write(provenance,dict(source_index=[f['id'] for f in packed],transforms=transforms,
         maps=maps.relative_to(root).as_posix(),alignment_rejected=rejected,content_rejected=result['rejected'],
         rule='same-page observations, no confirmed erasure crossing, two agreeing witnesses for hidden pixels',
-        unobserved_rendering='neutral gray; no generated writing',inpainting=False))
+        unobserved_rendering='original pixels retained; unknown mask saved separately',inpainting=False))
     status=result['status']
     return dict(id='pr'+page['id'][1:],board_page_id=page['id'],status='original' if status in ('original','reselected') else 'partial' if status=='unresolved' else status,
         image=image_path.relative_to(root).as_posix(),source_frame_ids=result['source_ids'],
         provenance=provenance.relative_to(root).as_posix(),diagnostics=[unresolved_path.relative_to(root).as_posix()],
         retained_source_image=original_path.relative_to(root).as_posix(),
         artifacts=[maps.relative_to(root).as_posix(),original_path.relative_to(root).as_posix()],
-        reason='scene_reselected' if status=='reselected' else 'observed_regions_composited' if status=='composited' else 'unobserved_regions_marked' if unknown.any() else 'clear_original_sufficient',
+        reason='scene_reselected' if status=='reselected' else 'observed_regions_composited' if status=='composited' else 'person_occlusion_unresolved' if unknown.any() else 'clear_original_sufficient',
         scene_recovery_status=status,selected_scene_id=result['selected_frame_id'],
-        quality_flags=['unobserved_regions_marked'] if unknown.any() else [],
+        verification_status='review_required' if unknown.any() else 'passed',
+        verification=dict(stage='after_opencv_selection', selected_person_board_pixels=selected_person_pixels,
+            selected_passed=selected_person_pixels == 0, attempted_frames=attempted,
+            candidate_limit=max_candidates, unresolved=bool(unknown.any()),
+            rule='person overlap with inferred board region requires equivalent-frame search, then witnessed composition'),
+        quality_flags=['incomplete_board_person_occlusion'] if unknown.any() else [],
         coverage=float((board&~unknown).sum()/board.sum()),coverage_basis='configured_board_roi_observed_fraction',lost_visible_ink_pixels=0)
