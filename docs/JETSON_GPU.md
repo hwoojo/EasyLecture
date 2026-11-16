@@ -75,3 +75,23 @@ python deploy/gpu/verify.py --onnx models/segmentation/yolo26n-seg.onnx \
 `minimum_mask_iou`가 0.98보다 낮거나 모든 테스트 장면에서 사람이 검출되지 않으면 검증이 실패합니다. 이 임계값은 FP32/FP16 경로 간 회귀 검사용이며 모델의 장면 검출 정확도 기준과는 구별합니다.
 
 컨테이너 기반은 NVIDIA의 [L4T TensorRT r8.5.2-runtime](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/l4t-tensorrt)이며 digest `17cd2bcc…c82246`으로 고정했습니다. 엔진 빌드·GPU 추론에 필요한 호스트 NVIDIA Container Runtime을 사용합니다.
+
+## 현재 서빙 적용 기록
+
+앱 코드 커밋 `3595493`을 Jetson 사용자 systemd 서비스에 배포하고 `EASYLECTURE_PERSON_URL=http://127.0.0.1:18090`을 활성화했습니다. GPU 추론은 `easylecture-person-gpu` Docker 컨테이너에서 실행합니다. GPU 엔진과 메타데이터는 현재 장비의 `~/easylecture-gpu/models`, 배포한 GPU 서비스 파일과 ONNX는 `~/easylecture-gpu/runtime`에 있습니다. 서비스는 이 경로를 각각 `/engines`, `/models`에 마운트합니다. Compose 구성은 동일 경로를 이미지·모델·엔진 볼륨으로 재현할 수 있도록 제공합니다.
+
+실제 웹 API에 공개 강의 프레임 3개로 만든 640×360·6초 영상을 등록했습니다. 작업 `0df4fb1365e1a3e99a6ac77e`는 완료됐고 판서 결과 2개, GPU 요청 10회를 확인했습니다. 공개 ngrok URL의 결과에서도 `person_model.remote_person.device=cuda:0`와 TensorRT 엔진 SHA-256이 일치했습니다. 기록은 `experiments/gpu-orin/web-check.json`입니다. 이 영상의 처리 시간 5.566초는 해당 검증 입력의 관측값이며 일반 강의 성능으로 확장하지 않습니다.
+
+GPU 컨테이너를 재시작한 뒤 같은 엔진 SHA-256으로 정상 기동하는 것을 확인했습니다. Docker daemon은 enabled, 컨테이너 restart policy는 `unless-stopped`로 설정했습니다. GPU 서비스 구현 코드의 SHA-256도 반환하므로 후처리 코드 변경 시 앱의 관측 캐시가 갱신됩니다.
+
+현재 배포 경로에서 직접 GPU 검사하려면 다음 명령을 사용할 수 있습니다.
+
+```bash
+docker run --rm --runtime nvidia --network none \
+  -v "$HOME/easylecture-gpu/runtime/gpucheck.py:/opt/check/gpucheck.py:ro" \
+  -v /etc/nv_tegra_release:/opt/check/host-l4t:ro \
+  -v "$HOME/easylecture-gpu/models:/engines:ro" \
+  --entrypoint python3 easylecture-person-gpu:jetpack5 /opt/check/gpucheck.py
+```
+
+관련 로컬 회귀 테스트는 58개가 통과했습니다. 사람 가림·판서 누락·복원의 품질 평가는 GPU 활성화와 별도로 계속 필요합니다.

@@ -1,0 +1,27 @@
+{
+  "job": "0df4fb1365e1a3e99a6ac77e",
+  "status": "complete",
+  "pages": 2,
+  "gpu_requests": 10,
+  "identity": {
+    "onnx_sha256": "8c5f147194ecd98cbb244846e2aeca6ccb9595ae90f6ba9594553504dadc045b",
+    "tensorrt": "8.5.2.2",
+    "precision": "fp16-enabled",
+    "gpu": {
+      "compute_capability": "8.7",
+      "cuda_runtime": 11040
+    },
+    "backend": "tensorrt",
+    "device": "cuda:0",
+    "engine_sha256": "d27b9c47daa2cde76dd84621908464eb0ae343ef7eb9ae3d0d068fc0a1aa16b5",
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ]
+  },
+  "public_result_verified": true,
+  "elapsed_seconds": 5.566,
+  "fixture": "6 second 640x360 clip made from three public TIB Stanford frames"
+}

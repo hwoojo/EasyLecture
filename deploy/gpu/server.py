@@ -36,7 +36,12 @@ def main():
     runtime = TensorRTModel(args.engine)
     for _ in range(5):
         runtime(np.zeros(runtime.buffers[runtime.inputs[0]].shape, np.float32))
+    implementation = hashlib.sha256()
+    for filename in ('server.py', 'person_model.py', 'trt_runtime.py'):
+        implementation.update(filename.encode())
+        implementation.update(Path(__file__).with_name(filename).read_bytes())
     identity = dict(expected, backend='tensorrt', device='cuda:0',
+                    implementation_sha256=implementation.hexdigest(),
                     engine_sha256=sha256(args.engine), input_shape=list(runtime.buffers[runtime.inputs[0]].shape))
     metrics = dict(inference_count=0)
 
