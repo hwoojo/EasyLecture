@@ -8,8 +8,8 @@ import json
 import cv2
 import numpy as np
 
-from lecture2doc import pages
-from lecture2doc.vision import Config, small
+from easylecture import pages
+from easylecture.vision import Config, small
 
 
 def replay(data, frames, config, manifest, source_detail, radius, contrast, corrections=None):

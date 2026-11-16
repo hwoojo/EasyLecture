@@ -60,11 +60,11 @@
 아래는 AccessMath 추가 실행 이전의 재현 안내입니다. 현재는 [AccessMath 1080p의 학습 분할 일부](ACCESSMATH.md)를 실제 실행했습니다. 추가 실제 강의와 공식 테스트 분할 검증이 필요하며 다음 명령으로 같은 실험을 수행할 수 있습니다.
 
 ```bash
-lecture2doc process /path/real-fixed-camera-1080p.mp4 \
+easylecture process /path/real-fixed-camera-1080p.mp4 \
   --out experiments/real-1080p --roi 0.05,0.05,0.9,0.8 \
   --board blackboard --subtitles /path/real.srt --make-playback
 python scripts/evaluate.py --record experiments/real-1080p
-lecture2doc serve --record experiments/real-1080p
+easylecture serve --record experiments/real-1080p
 ```
 
 추가로 인간이 중요한 판서의 등장/완성/삭제 직전 시각, 실제 가림 마스크, 같은 위치 재작성 구간을 표기해 회수율과 잘못된 합성을 평가해야 합니다. AccessMath의 공식 키프레임 정답 일부를 평가했지만, 가림 추정의 일반화, 정지한 교수자, 같은 색 옷, 복잡한 도식, 컬러 판서, 조명 변화, 전체 데이터셋 성능, 한국어 Whisper 정확도는 미검증입니다. C단계 OCR·LaTeX·AI 노트와 PDF는 미구현입니다.

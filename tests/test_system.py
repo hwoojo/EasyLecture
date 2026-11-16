@@ -7,11 +7,11 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from lecture2doc.pipeline import process
-from lecture2doc.server import create_app
-from lecture2doc.storage import read
-from lecture2doc.transcript import load_subtitles
-from lecture2doc.vision import Config
+from easylecture.pipeline import process
+from easylecture.server import create_app
+from easylecture.storage import read
+from easylecture.transcript import load_subtitles
+from easylecture.vision import Config
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from fixtures import FPS, generate, render
@@ -73,7 +73,7 @@ def test_subtitle_preservation(tmp_path):
 
 
 def test_total_runtime_includes_ocr_and_cached_stages(fixtures, tmp_path, monkeypatch):
-    from lecture2doc import ocr
+    from easylecture import ocr
     def delayed_ocr(*args, **kwargs):
         time.sleep(.05)
         return dict(status="complete", pages=[], cache_hits=0)
@@ -94,7 +94,7 @@ def test_server_upload_seek_and_security(fixtures, tmp_path):
         assert client.get("/").status_code == 200
         assert client.post("/api/jobs").status_code == 403
         with fixtures["rewrite"].open("rb") as video:
-            r = client.post("/api/jobs", headers={"X-Lecture2Doc": "1"}, files={"video": ("class.mp4", video, "video/mp4")})
+            r = client.post("/api/jobs", headers={"X-EasyLecture": "1"}, files={"video": ("class.mp4", video, "video/mp4")})
         assert r.status_code == 202
         job = r.json()["id"]
         for _ in range(300):
@@ -126,7 +126,7 @@ def test_observed_pixel_provenance(fixtures, tmp_path):
 
 
 def test_video_failure_does_not_prevent_subtitle_record(fixtures, tmp_path, monkeypatch):
-    from lecture2doc import pipeline
+    from easylecture import pipeline
     def fail(*args, **kwargs):
         raise RuntimeError("injected analysis failure")
     monkeypatch.setattr(pipeline, "analyze", fail)
@@ -141,7 +141,7 @@ def test_video_failure_does_not_prevent_subtitle_record(fixtures, tmp_path, monk
 def test_variable_frame_rate_pts(tmp_path):
     import av
     from fractions import Fraction
-    from lecture2doc.media import extract
+    from easylecture.media import extract
     path = tmp_path / "variable.mp4"
     with av.open(str(path), "w") as c:
         s = c.add_stream("mpeg4", rate=10)

@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 REPOS={'breezedeus/Pix2Text':['README.md','LICENSE','pix2text/text_formula_ocr.py','pix2text/pix_to_text.py','pix2text/latex_ocr.py','setup.py'], 'RapidAI/RapidOCR':['README.md','LICENSE','python/rapidocr/default_models.yaml'], 'OleehyO/TexTeller':['README.md','LICENSE','src/inference.py']}
 def get(url):
- with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Lecture2Doc-OCR-Survey'}),timeout=30) as r:return r.read(2*1024*1024)
+ with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'EasyLecture-OCR-Survey'}),timeout=30) as r:return r.read(2*1024*1024)
 def run(repo,paths):
  c=json.loads(get(f'https://api.github.com/repos/{repo}/commits/HEAD'));sha=c['sha'];row=dict(repo=repo,sha=sha,commit_date=c['commit']['committer']['date'],checked_date='2026-11-02',files=[])
  for p in paths:

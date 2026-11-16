@@ -26,10 +26,10 @@ TIB 원본 영상에서 시작점 1200초 / 1800초부터 약 34초를 잘라 �
 
 ```bash
 for mode in fast deep; do
-  lecture2doc process datasets/darmstadt/33832-1200.mp4 \
+  easylecture process datasets/darmstadt/33832-1200.mp4 \
     --out "experiments/darmstadt-audit/physics-$mode" --analysis-mode "$mode" \
     --board blackboard --roi 0.02,0.01,0.96,0.89 --ocr off
-  lecture2doc process datasets/darmstadt/19652-1800.mp4 \
+  easylecture process datasets/darmstadt/19652-1800.mp4 \
     --out "experiments/darmstadt-audit/digital-$mode" --analysis-mode "$mode" \
     --board whiteboard --roi 0.02,0.08,0.92,0.9 --ocr off
 done
@@ -41,7 +41,7 @@ AccessMath 수정 구간 사본과 비교 명령:
 ffmpeg -ss 474 -i datasets/accessmath/AccessMath_Lecture_02.mp4 -t 38 -an \
   -vf scale=960:-2 -c:v libx264 -preset ultrafast datasets/darmstadt/accessmath02-474.mp4
 for mode in fast deep; do
-  lecture2doc process datasets/darmstadt/accessmath02-474.mp4 \
+  easylecture process datasets/darmstadt/accessmath02-474.mp4 \
     --out "experiments/darmstadt-audit/erase-$mode" --analysis-mode "$mode" \
     --board whiteboard --ocr off
 done

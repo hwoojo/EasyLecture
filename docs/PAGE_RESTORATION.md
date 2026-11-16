@@ -35,7 +35,7 @@
 
 ## 구현 정책
 
-`lecture2doc/page_restore.py`가 새 누적 판서 복원을 담당한다. 기존 중간 상태 복원은 유지하며, 새 결과는 `manifest.page_reconstructions`로 구분한다. `page_reconstruction_status`, `reason`, `quality_flags`로 원본 유지와 합성을 명시한다. 웹은 B를 기본으로 보여주고 A와 전환할 수 있다. 등록 설정에서 A만 실행할 수도 있다.
+`easylecture/page_restore.py`가 새 누적 판서 복원을 담당한다. 기존 중간 상태 복원은 유지하며, 새 결과는 `manifest.page_reconstructions`로 구분한다. `page_reconstruction_status`, `reason`, `quality_flags`로 원본 유지와 합성을 명시한다. 웹은 B를 기본으로 보여주고 A와 전환할 수 있다. 등록 설정에서 A만 실행할 수도 있다.
 
 1. A의 대표 원본에서 판서가 충분히 보이면 그대로 사용한다. 교수자가 판서를 가리지 않고 가장자리에 있다는 이유만으로 지우지 않는다.
 2. A가 누적 관측한 말기 필기 마스크를 **확인된 필기의 양성 근거**로 사용한다. 마스크에 없는 모든 픽셀이 빈 칠판이라는 뜻으로 해석하지 않는다.
@@ -65,15 +65,15 @@
 
 ```bash
 # 새 영상은 기본 A+B, A만 실행하려면 --no-reconstruct
-.venv/bin/lecture2doc process lecture.mp4 --out data/new-record
+.venv/bin/easylecture process lecture.mp4 --out data/new-record
 
 # 보존된 A 결과에 B 실행: 반드시 별도 출력 폴더
 .venv/bin/python scripts/restore_board_pages.py \
   --record experiments/board-pages/lecture01 --out experiments/page-restoration/reproduction
 
 # 실제 영상 결과 / 합성 예제 결과
-.venv/bin/lecture2doc serve --record experiments/page-restoration/release/lecture01 --port 8880
-.venv/bin/lecture2doc serve --record experiments/page-restoration/synthetic-complementary/record --port 8881
+.venv/bin/easylecture serve --record experiments/page-restoration/release/lecture01 --port 8880
+.venv/bin/easylecture serve --record experiments/page-restoration/synthetic-complementary/record --port 8881
 
 # 합성 입력 생성 → 전체 파이프라인 → 별도 평가
 .venv/bin/python scripts/page_restoration_demo.py

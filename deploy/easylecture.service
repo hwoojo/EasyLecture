@@ -1,0 +1,21 @@
+[Unit]
+Description=EasyLecture demo
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/easylecture-service/current
+EnvironmentFile=%h/.config/easylecture/service.env
+Environment=EASYLECTURE_SERVE_DATA=%h/easylecture-service/shared/data
+Environment=EASYLECTURE_OCR_MODELS=%h/easylecture-service/shared/models/ocr
+Environment=EASYLECTURE_WHISPER_MODELS=%h/easylecture-service/shared/models/whisper
+Environment=EASYLECTURE_LECTURENET_MODEL=%h/easylecture-service/shared/models/segmentation/lecturenet_v34.dat
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/easylecture-service/current/.venv/bin/python -m uvicorn easylecture.launcher:application --factory --host 127.0.0.1 --port 8765 --workers 1
+Restart=on-failure
+RestartSec=5
+# Let an already-running video finish rather than forcibly terminating it.
+TimeoutStopSec=infinity
+
+[Install]
+WantedBy=default.target

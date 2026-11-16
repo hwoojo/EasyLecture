@@ -14,7 +14,7 @@ REPOS={
  'zai-org/GLM-OCR':['README.md','LICENSE','pyproject.toml'],
 }
 def get(url):
- req=urllib.request.Request(url,headers={'User-Agent':'Lecture2Doc-OCR-Survey','Accept':'application/vnd.github+json' if 'api.github.com' in url else '*/*'})
+ req=urllib.request.Request(url,headers={'User-Agent':'EasyLecture-OCR-Survey','Accept':'application/vnd.github+json' if 'api.github.com' in url else '*/*'})
  with urllib.request.urlopen(req,timeout=40) as r:
   data=r.read(8*1024*1024+1)
  if len(data)>8*1024*1024:raise ValueError('Unexpected large survey source')

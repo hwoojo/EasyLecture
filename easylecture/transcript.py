@@ -8,7 +8,7 @@ from .storage import digest, read, stage
 
 
 def whisper_models_dir():
-    configured = os.environ.get("LECTURE2DOC_WHISPER_MODELS")
+    configured = os.environ.get("EASYLECTURE_WHISPER_MODELS")
     if configured:
         return Path(configured).expanduser().resolve()
     project_root = Path(__file__).resolve().parent.parent

@@ -2,8 +2,8 @@
 # Runs on Jetson as the SSH user. Uses user services, no root deployment.
 set -euo pipefail
 umask 077
-root="$HOME/lecture2doc-service"
-config="$HOME/.config/lecture2doc"
+root="$HOME/easylecture-service"
+config="$HOME/.config/easylecture"
 action=${1:-status}
 mkdir -p "$root/shared/data" "$root/shared/models" "$config"
 exec 9>"$root/deploy.lock"
@@ -11,10 +11,10 @@ if [[ "$action" == activate || "$action" == rollback ]]; then
   flock -n 9 || { echo 'Another deployment is running.' >&2; exit 1; }
 fi
 if [[ "$action" == logs ]]; then
-  exec journalctl --user -u lecture2doc -u lecture2doc-ngrok -n 80 -f
+  exec journalctl --user -u easylecture -u easylecture-ngrok -n 80 -f
 fi
 if [[ "$action" == status ]]; then
-  systemctl --user is-active lecture2doc lecture2doc-ngrok || true
+  systemctl --user is-active easylecture easylecture-ngrok || true
   echo 'Available releases:'
   ls -1 "$root/releases"
   exec "$root/current/.venv/bin/python" "$root/current/deploy/probe.py" status
@@ -63,27 +63,27 @@ PY
 fi
 [[ -x "$next/.venv/bin/python" ]] || { echo 'Release environment missing.' >&2; exit 1; }
 previous=$(readlink -f "$root/current" || true)
-if systemctl --user is-active --quiet lecture2doc; then
+if systemctl --user is-active --quiet easylecture; then
   "$root/current/.venv/bin/python" "$root/current/deploy/probe.py" idle
 fi
 mkdir -p "$HOME/.config/systemd/user"
-cp "$next/deploy/lecture2doc.service" "$HOME/.config/systemd/user/lecture2doc.service"
-sed "s|/usr/local/bin/ngrok|$ngrok_bin|" "$next/deploy/lecture2doc-ngrok.service" > "$HOME/.config/systemd/user/lecture2doc-ngrok.service"
+cp "$next/deploy/easylecture.service" "$HOME/.config/systemd/user/easylecture.service"
+sed "s|/usr/local/bin/ngrok|$ngrok_bin|" "$next/deploy/easylecture-ngrok.service" > "$HOME/.config/systemd/user/easylecture-ngrok.service"
 systemctl --user daemon-reload
 # Shutdown waits for in-flight requests/jobs; the service does not forcibly kill them.
-systemctl --user stop lecture2doc
+systemctl --user stop easylecture
 ln -sfn "$next" "$root/current"
-systemctl --user enable --now lecture2doc
+systemctl --user enable --now easylecture
 if ! "$next/.venv/bin/python" "$next/deploy/probe.py" ready "$release"; then
-  systemctl --user stop lecture2doc
+  systemctl --user stop easylecture
   if [[ -n "$previous" && -x "$previous/.venv/bin/python" ]]; then
     ln -sfn "$previous" "$root/current"
-    systemctl --user start lecture2doc
+    systemctl --user start easylecture
     echo "Restored previous release: $previous" >&2
   fi
   exit 1
 fi
 printf '%s %s\n' "$(date -u +%FT%TZ)" "$release" >> "$root/deployments.log"
-systemctl --user enable --now lecture2doc-ngrok
-systemctl --user restart lecture2doc-ngrok
+systemctl --user enable --now easylecture-ngrok
+systemctl --user restart easylecture-ngrok
 "$next/.venv/bin/python" "$next/deploy/probe.py" tunnel

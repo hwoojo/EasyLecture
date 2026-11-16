@@ -2,9 +2,9 @@
 import argparse,sys,shutil
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read,write,stage
-from lecture2doc.pages import build_pages
-from lecture2doc.vision import Config
+from easylecture.storage import read,write,stage
+from easylecture.pages import build_pages
+from easylecture.vision import Config
 from accessmath_run import hardlink_or_copy
 p=argparse.ArgumentParser();p.add_argument('--from-record',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
 a=p.parse_args();src=a.from_record.resolve();out=a.out.resolve()

@@ -11,7 +11,7 @@ import urllib.parse
 
 def settings():
     result = {}
-    path = Path.home() / '.config/lecture2doc/service.env'
+    path = Path.home() / '.config/easylecture/service.env'
     for line in path.read_text().splitlines():
         fields = shlex.split(line, comments=True)
         if not fields:
@@ -26,8 +26,8 @@ def settings():
 def get(path, base='http://127.0.0.1:8765'):
     config = settings()
     headers = {'ngrok-skip-browser-warning': '1'}
-    if config.get('LECTURE2DOC_AUTH_PASSWORD'):
-        pair = config.get('LECTURE2DOC_AUTH_USER', '') + ':' + config['LECTURE2DOC_AUTH_PASSWORD']
+    if config.get('EASYLECTURE_AUTH_PASSWORD'):
+        pair = config.get('EASYLECTURE_AUTH_USER', '') + ':' + config['EASYLECTURE_AUTH_PASSWORD']
         headers['Authorization'] = 'Basic ' + base64.b64encode(pair.encode()).decode()
     request = urllib.request.Request(base + path, headers=headers)
     with urllib.request.urlopen(request, timeout=5) as response:
@@ -61,7 +61,7 @@ def main():
                 # Inspector API is loopback-only. This is the actual active URL.
                 with urllib.request.urlopen('http://127.0.0.1:4040/api/tunnels', timeout=3) as response:
                     tunnels = json.load(response)['tunnels']
-                allowed = settings().get('LECTURE2DOC_ALLOWED_HOSTS', '').split(',')
+                allowed = settings().get('EASYLECTURE_ALLOWED_HOSTS', '').split(',')
                 for tunnel in tunnels:
                     url = tunnel['public_url']
                     if url.startswith('https://') and urllib.parse.urlsplit(url).hostname in allowed:

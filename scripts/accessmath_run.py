@@ -9,9 +9,9 @@ import sys
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lecture2doc.pipeline import process
-from lecture2doc.storage import digest, read, write
-from lecture2doc.vision import Config
+from easylecture.pipeline import process
+from easylecture.storage import digest, read, write
+from easylecture.vision import Config
 from accessmath_evaluate import evaluate
 from accessmath_fetch import download, DEFAULT_URL
 
@@ -72,7 +72,7 @@ def main():
         p.error("Missing input; run with --download to fetch official files")
     extract_annotations(archive, a.data / "annotations")
     gt = a.data / "annotations/data/annotations/AccessMath2015_lecture_01"
-    code_hashes = {str(f): digest(f) for f in sorted(Path("lecture2doc").glob("*.py"))}
+    code_hashes = {str(f): digest(f) for f in sorted(Path("easylecture").glob("*.py"))}
     frozen = a.out / "baseline-code.json"
     if frozen.exists() and read(frozen) != code_hashes:
         raise ValueError("Application code differs from frozen baseline; use a new output directory")
@@ -105,7 +105,7 @@ def main():
 <ul><li><a href="evaluation/index.html">기본 자동 칠판 종류 판별 결과</a></li>
 <li><a href="evaluation-whiteboard/index.html">화이트보드 명시 결과</a></li>
 <li><a href="dataset-provenance.json">원본 출처·해시·설정</a></li></ul>
-<p>서버 뷰어: lecture2doc serve --record experiments/accessmath/lecture01_part1_whiteboard</p>''', encoding="utf-8")
+<p>서버 뷰어: easylecture serve --record experiments/accessmath/lecture01_part1_whiteboard</p>''', encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -4,10 +4,10 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]),str(Path(__file__).resolve().parent)]
-from lecture2doc.storage import read,write,digest
-from lecture2doc.vision import Config
-from lecture2doc.page_restore import restore_page
-from lecture2doc.reconstruct import scene_context
+from easylecture.storage import read,write,digest
+from easylecture.vision import Config
+from easylecture.page_restore import restore_page
+from easylecture.reconstruct import scene_context
 from accessmath_run import hardlink_or_copy
 from accessmath_evaluate import predicted_ink,score
 p=argparse.ArgumentParser();p.add_argument('--frozen',type=Path,required=True);p.add_argument('--record',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
@@ -31,6 +31,6 @@ for old in prior['cases']:
  for j,(im,label) in enumerate(zip(images,labels)):
   sheet.paste(Image.fromarray(cv2.cvtColor(cv2.resize(im,(480,270)),cv2.COLOR_BGR2RGB)),(480*j,28));draw.text((480*j+4,5),label,fill='black')
  sheet.save(root/(state['id']+'.jpg'),quality=95);row['comparison']=state['id']+'.jpg';cases.append(row)
- write(root/'challenge.json',dict(frozen_input=str(a.frozen),uses_ground_truth_for_selection=False,source_hashes={str(f):digest(f) for f in (Path('lecture2doc/vision.py'),Path('lecture2doc/page_restore.py'))},cases=cases))
+ write(root/'challenge.json',dict(frozen_input=str(a.frozen),uses_ground_truth_for_selection=False,source_hashes={str(f):digest(f) for f in (Path('easylecture/vision.py'),Path('easylecture/page_restore.py'))},cases=cases))
  print(state['id'],r['status'],r['reason'],row.get('metrics'),flush=True)
 (root/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>固定実映像入力 B比較</title><h1>고정한 실제 가림 입력의 B 전후 비교</h1><p>원본·기준 시각·후보·참고 이미지는 이전 실험과 동일합니다. 공식 GT 점수가 아닙니다.</p>'+''.join(f'<h2>{c["state_id"]}: {c["result"]["status"]} — {c["result"]["reason"]}</h2><img style="max-width:100%" src="{c["comparison"]}"><pre>{c.get("metrics",{})}</pre>' for c in cases))

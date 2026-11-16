@@ -2,13 +2,13 @@ from concurrent.futures import Future
 
 from fastapi.testclient import TestClient
 
-from lecture2doc.server import create_app
-from lecture2doc.storage import read, write
+from easylecture.server import create_app
+from easylecture.storage import read, write
 from pathlib import Path
 
 JOB = "a" * 24
 IMPORTED = "000000000000000000000001"
-HEADERS = {"X-Lecture2Doc": "1"}
+HEADERS = {"X-EasyLecture": "1"}
 
 
 def record(folder):
@@ -162,7 +162,7 @@ def test_purge_rejects_linked_folder(tmp_path):
 
 
 def test_failed_purge_keeps_trash_entry_for_retry(tmp_path, monkeypatch):
-    from lecture2doc import server
+    from easylecture import server
     folder = tmp_path / JOB
     record(folder)
     original = server.shutil.rmtree

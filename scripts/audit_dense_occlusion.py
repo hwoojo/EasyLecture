@@ -6,8 +6,8 @@ import argparse,sys
 from pathlib import Path
 import av,cv2,numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read,write
-from lecture2doc.vision import Config,small,measure_features
+from easylecture.storage import read,write
+from easylecture.vision import Config,small,measure_features
 p=argparse.ArgumentParser();p.add_argument('--intervals',type=Path,required=True);p.add_argument('--record',type=Path,required=True);p.add_argument('--cases',type=int,nargs='+',required=True);a=p.parse_args()
 r=read(a.intervals/'results.json');m=read(a.record/'manifest.json');config=Config(**m['config']);rows=[]
 for number in a.cases:

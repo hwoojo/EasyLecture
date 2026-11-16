@@ -4,8 +4,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from lecture2doc.vision import Config, camera_evidence, measure_features, rank_candidates, small
-from lecture2doc.reconstruct import _inconsistent
+from easylecture.vision import Config, camera_evidence, measure_features, rank_candidates, small
+from easylecture.reconstruct import _inconsistent
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from fixtures import board

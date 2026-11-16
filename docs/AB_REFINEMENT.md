@@ -92,5 +92,5 @@ Lecture 02는 공식 testing 소속이지만 이미 개발 진단에 사용했�
   --record experiments/ab-refinement/a-lecture01 --out experiments/my-interval-B
 .venv/bin/python scripts/ab_refinement_review.py
 .venv/bin/python -m pytest -q
-.venv/bin/lecture2doc serve --record experiments/ab-refinement/accepted/lecture01 --port 8885
+.venv/bin/easylecture serve --record experiments/ab-refinement/accepted/lecture01 --port 8885
 ```

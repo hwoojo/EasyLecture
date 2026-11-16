@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from lecture2doc.storage import digest
+from easylecture.storage import digest
 
 
 def record(root):

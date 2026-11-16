@@ -30,7 +30,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
         checkpoint = lecturenet.require_checkpoint()
         checkpoint_hash = digest(checkpoint)
         if checkpoint_hash != lecturenet.CHECKPOINT_SHA256:
-            raise ValueError("LectureNet 모델을 다시 준비하세요: lecture2doc lecturenet-model")
+            raise ValueError("LectureNet 모델을 다시 준비하세요: easylecture lecturenet-model")
         ink_signature = dict(name="FCN-LectureNet V34", sha256=checkpoint_hash,
                              adapter_sha256=digest(Path(lecturenet.__file__)),
                              torch_version=version("torch"), device="cpu")

@@ -10,10 +10,10 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lecture2doc.pages import build_pages, group_pages
-from lecture2doc.page_restore import restore_page
-from lecture2doc.storage import digest, read, write
-from lecture2doc.vision import Config, crop, measure_features, small
+from easylecture.pages import build_pages, group_pages
+from easylecture.page_restore import restore_page
+from easylecture.storage import digest, read, write
+from easylecture.vision import Config, crop, measure_features, small
 from accessmath_evaluate import predicted_ink, score
 from accessmath_run import hardlink_or_copy
 

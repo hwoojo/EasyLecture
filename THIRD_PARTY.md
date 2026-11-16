@@ -1,6 +1,6 @@
 # Sources and licenses
 
-The application includes a LectureNet inference adapter for the optional deep mode. Its upstream MIT notice is in `lecture2doc/lecturenet.py`.
+The application includes a LectureNet inference adapter for the optional deep mode. Its upstream MIT notice is in `easylecture/lecturenet.py`.
 
 Research source snapshots are fetched from these MIT-licensed projects, at the revisions documented in `docs/RESEARCH.md` and `research/benchmark.json`. Their LICENSE files are stored alongside local snapshots and fetched by `research/benchmark_upstream.py --fetch`:
 

@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lecture2doc"
+name = "easylecture"
 version = "1.1.0"
 description = "Local evidence-linked lecture board recorder"
 requires-python = ">=3.11"
@@ -17,13 +17,13 @@ test = ["pytest>=8", "httpx>=0.27", "pillow>=10"]
 research = ["scikit-image>=0.24", "scenedetect>=0.6.4,<0.7"]
 
 [project.scripts]
-lecture2doc = "lecture2doc.cli:main"
+easylecture = "easylecture.cli:main"
 
 [tool.setuptools.package-data]
-lecture2doc = ["static/*"]
+easylecture = ["static/*"]
 
 [tool.setuptools.packages.find]
-include = ["lecture2doc*"]
+include = ["easylecture*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

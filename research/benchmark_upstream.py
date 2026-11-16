@@ -21,7 +21,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import write
+from easylecture.storage import write
 
 SOURCES = {
     "hwanyong/analysis-video": ("c0fc97080d3febd35f938e39a26fac25e31ef35f", ["LICENSE", "packages/core/src/analysis_video/detect/events.py", "packages/core/src/analysis_video/detect/signals.py", "packages/core/src/analysis_video/align.py"]),

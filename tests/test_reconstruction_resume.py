@@ -4,8 +4,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from lecture2doc import pipeline
-from lecture2doc import pages, vision
+from easylecture import pipeline
+from easylecture import pages, vision
 
 
 def test_resume_uses_completed_boards(tmp_path,monkeypatch):

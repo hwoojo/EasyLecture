@@ -35,7 +35,7 @@ A의 출력 단위를 수정했다. **영상당 한 장이 아니라, 필기 누
 
 기존 `vision.analyze()`는 확인된 추가·삭제 픽셀이 임계값을 넘을 때마다 상태를 닫았다. 이 상태를 웹 목록에 그대로 표시해 필기 중간 단계가 각각 최종 판서가 됐다. 전체 구간의 빈도 기반 대표 선정은 늦게 추가된 필기와 최종 완성도를 직접 반영하지 못했다.
 
-`lecture2doc/pages.py`에 기존 관측·가림 추정 위에서 동작하는 누적 판서 단계를 추가했다. 기존 분석·복원과 원본 디코드 계약은 유지했다.
+`easylecture/pages.py`에 기존 관측·가림 추정 위에서 동작하는 누적 판서 단계를 추가했다. 기존 분석·복원과 원본 디코드 계약은 유지했다.
 
 - 필기 추가는 누적한다. 기본 0.5초 샘플링에서 가림 없는 필기 관측 6회로 확인하며, 가려진 동안의 확인 기록은 유지한다. 가림을 삭제 증거로 사용하지 않는다.
 - 보였던 글자가 가림 없이 2초 상당 연속 사라지는지 확인한다. 4초 창에서 사라진 고유 픽셀이 60개 또는 누적 필기의 8% 이상이면 삭제·수정을 검토한다. 작은 소실을 수십 초 동안 무한히 합산하지 않는다.
@@ -83,13 +83,13 @@ A의 출력 단위를 수정했다. **영상당 한 장이 아니라, 필기 누
   --out experiments/board-pages/lecture01-reproduction
 
 # 새 영상: 기본 A, 기존 B는 --reconstruct를 지정할 때만 진단용 계산
-.venv/bin/lecture2doc process lecture.mp4 --out data/new-record
+.venv/bin/easylecture process lecture.mp4 --out data/new-record
 
 # 합성 관측 진단 (실제 영상 평가와 별도)
 .venv/bin/python scripts/board_pages_synthetic.py
 
 # 기록 열기
-.venv/bin/lecture2doc serve --record experiments/board-pages/lecture01 --port 8879
+.venv/bin/easylecture serve --record experiments/board-pages/lecture01 --port 8879
 
 # 평가 (GT는 이 단계에서만 읽음)
 .venv/bin/python scripts/evaluate_board_pages.py \

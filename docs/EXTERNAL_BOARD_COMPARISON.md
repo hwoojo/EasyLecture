@@ -52,4 +52,4 @@ python scripts/compare_segmentation.py --record experiments/real/record --frozen
 
 입력 사본 준비는 [기존 MIT 재현 스크립트](../scripts/real_example.sh), 체크포인트 준비는 [세그멘테이션 비교](SEGMENTATION_COMPARISON.md)를 참고한다.
 
-Stanford 소스는 TIB 미디어 15011의 공개 스트림에서 받았다. 빈 구간용 사본은 180초부터 35초, 판서용 사본은 2400초부터 28초를 640×360으로 저장했다. 판서용 사본의 SHA-256은 `fd8f21cb19447f6caf5d27422988a41b50097ab152d7a6e7d9d838bacd150e4d`이다. `lecture2doc.media.extract`로 각 사본을 0.5초 간격으로 디코드했다. 동일한 기록 폴더와 `stanford-empty-frozen.json` 또는 `stanford-writing-frozen.json`을 위 명령의 `--record`, `--frozen`으로 지정해 비교할 수 있다.
+Stanford 소스는 TIB 미디어 15011의 공개 스트림에서 받았다. 빈 구간용 사본은 180초부터 35초, 판서용 사본은 2400초부터 28초를 640×360으로 저장했다. 판서용 사본의 SHA-256은 `fd8f21cb19447f6caf5d27422988a41b50097ab152d7a6e7d9d838bacd150e4d`이다. `easylecture.media.extract`로 각 사본을 0.5초 간격으로 디코드했다. 동일한 기록 폴더와 `stanford-empty-frozen.json` 또는 `stanford-writing-frozen.json`을 위 명령의 `--record`, `--frozen`으로 지정해 비교할 수 있다.

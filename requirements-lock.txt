@@ -11,7 +11,7 @@ anyio==4.15.1
     #   starlette
 av==18.1.0
     # via
-    #   lecture2doc (pyproject.toml)
+    #   easylecture (pyproject.toml)
     #   faster-whisper
 certifi==2026.10.23
     # via
@@ -24,9 +24,9 @@ click==8.5.0
 ctranslate2==4.8.4
     # via faster-whisper
 fastapi==0.162.0
-    # via lecture2doc (pyproject.toml)
+    # via easylecture (pyproject.toml)
 faster-whisper==1.2.1
-    # via lecture2doc (pyproject.toml)
+    # via easylecture (pyproject.toml)
 filelock==4.2.6
     # via huggingface-hub
 flatbuffers==25.12.19
@@ -45,7 +45,7 @@ httpcore==1.0.9
 httpcore2==2.16.0
     # via httpx2
 httpx==0.28.1
-    # via lecture2doc (pyproject.toml)
+    # via easylecture (pyproject.toml)
 httpx2==2.16.0
     # via huggingface-hub
 huggingface-hub==2.4.0
@@ -61,14 +61,14 @@ iniconfig==2.3.1
     # via pytest
 numpy==2.4.6
     # via
-    #   lecture2doc (pyproject.toml)
+    #   easylecture (pyproject.toml)
     #   ctranslate2
     #   onnxruntime
     #   opencv-python-headless
 onnxruntime==1.31.1
     # via faster-whisper
 opencv-python-headless==5.0.0.93
-    # via lecture2doc (pyproject.toml)
+    # via easylecture (pyproject.toml)
 opentelemetry-api==1.45.2
     # via fastapi
 packaging==26.3
@@ -77,7 +77,7 @@ packaging==26.3
     #   onnxruntime
     #   pytest
 pillow==13.0.0
-    # via lecture2doc (pyproject.toml)
+    # via easylecture (pyproject.toml)
 pluggy==1.7.0
     # via pytest
 protobuf==7.36.2
@@ -89,9 +89,9 @@ pydantic-core==2.50.2
 pygments==2.21.0
     # via pytest
 pytest==9.2.0
-    # via lecture2doc (pyproject.toml)
+    # via easylecture (pyproject.toml)
 python-multipart==0.0.33
-    # via lecture2doc (pyproject.toml)
+    # via easylecture (pyproject.toml)
 pyyaml==6.0.3
     # via
     #   ctranslate2
@@ -124,4 +124,4 @@ typing-inspection==0.4.4
     #   fastapi
     #   pydantic
 uvicorn==0.54.0
-    # via lecture2doc (pyproject.toml)
+    # via easylecture (pyproject.toml)

@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read,write,digest
+from easylecture.storage import read,write,digest
 from accessmath_evaluate import annotations,predicted_ink,score
 p=argparse.ArgumentParser();p.add_argument('--record',type=Path,required=True);p.add_argument('--gt',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--split',choices=['training','testing'],required=True);p.add_argument('--previous',type=Path);a=p.parse_args()
 m=read(a.record/'manifest.json');keys,_=annotations(a.gt);frames={f['id']:f for f in m['source_frames']};out=a.out;out.mkdir(parents=True,exist_ok=True)

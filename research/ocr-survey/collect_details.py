@@ -6,7 +6,7 @@ index=json.loads((ROOT/'source-index.json').read_text())
 EXTRA={'opendatalab/UniMERNet':['unimernet/models/unimernet/__init__.py','unimernet/models/unimernet/encoder_decoder.py','unimernet/models/unimernet/processor.py'], 'BFlameSwift/Uni-MuMER':['scripts/vllm_infer.py','scripts/eval_metrics_calculator.py'], 'datalab-to/surya':['surya/inference/backends/llamacpp.py','surya/inference/parsers.py','surya/inference/prompts.py']}
 MODELS=['microsoft/trocr-base-handwritten','PaddlePaddle/PP-OCRv6_small_rec','PaddlePaddle/korean_PP-OCRv5_mobile_rec','PaddlePaddle/PP-FormulaNet_plus-M','wanderkid/unimernet_small','phxember/Uni-MuMER-Qwen3-VL-2B','PaddlePaddle/PaddleOCR-VL-1.6','zai-org/GLM-OCR','lightonai/LightOnOCR-2-1B','lightonai/LightOnOCR-3-4B','Qwen/Qwen3-VL-2B-Instruct']
 def get(url):
- req=urllib.request.Request(url,headers={'User-Agent':'Lecture2Doc-OCR-Survey'})
+ req=urllib.request.Request(url,headers={'User-Agent':'EasyLecture-OCR-Survey'})
  with urllib.request.urlopen(req,timeout=40) as r:data=r.read(2*1024*1024+1)
  if len(data)>2*1024*1024:raise ValueError('Unexpected size')
  return data

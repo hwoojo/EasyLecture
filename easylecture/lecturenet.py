@@ -55,13 +55,13 @@ CHECKPOINT_SHA256 = "d3721339db6cc2d2de2a29816bfcaca38f2d4c4bc8a1eb75a7402a19460
 
 
 def checkpoint_path():
-    return Path(os.environ.get("LECTURE2DOC_LECTURENET_MODEL") or DEFAULT_CHECKPOINT).expanduser().resolve()
+    return Path(os.environ.get("EASYLECTURE_LECTURENET_MODEL") or DEFAULT_CHECKPOINT).expanduser().resolve()
 
 
 def require_checkpoint():
     path = checkpoint_path()
     if not path.is_file():
-        raise FileNotFoundError("심층 모드 모델을 준비하세요: lecture2doc lecturenet-model")
+        raise FileNotFoundError("심층 모드 모델을 준비하세요: easylecture lecturenet-model")
     if find_spec("torch") is None or find_spec("PIL") is None:
         raise RuntimeError("심층 모드 의존성을 설치하세요: python -m pip install -e '.[deep]'")
     return path

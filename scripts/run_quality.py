@@ -7,9 +7,9 @@ import sys
 import types
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lecture2doc import pipeline
-from lecture2doc.storage import digest, read, write
-from lecture2doc.vision import Config
+from easylecture import pipeline
+from easylecture.storage import digest, read, write
+from easylecture.vision import Config
 from accessmath_run import hardlink_or_copy
 
 
@@ -42,7 +42,7 @@ def main():
         pipeline.analyze=old_vision.analyze
         pipeline.scene_context=lambda *a,**k:{}
         pipeline.reconstruct=lambda root,folder,state,frames,config,context=None:old_reconstruct.reconstruct(root,folder,state,frames,config)
-    code=(args.archive if args.baseline else Path('lecture2doc'))
+    code=(args.archive if args.baseline else Path('easylecture'))
     write(args.out/'algorithm.json',dict(variant='archived_baseline' if args.baseline else 'revised',
         sources={str(f):digest(f) for f in code.glob('*.py')},uses_ground_truth=False))
     result=pipeline.process(video,args.out,Config(board=args.board),progress=lambda s:print(s,flush=True))

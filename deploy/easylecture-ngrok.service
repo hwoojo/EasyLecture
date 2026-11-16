@@ -1,0 +1,13 @@
+[Unit]
+Description=EasyLecture ngrok demo URL
+After=network-online.target easylecture.service
+Wants=easylecture.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ngrok start easylecture --config %h/.config/easylecture/ngrok.yml
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

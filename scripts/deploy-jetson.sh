@@ -21,7 +21,7 @@ fi
 [[ "$target" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.@-]*$ ]] || { echo 'Specify an SSH alias or user@host.' >&2; exit 2; }
 if [[ "$action" == deploy ]]; then
   # Deployment identifies an exact commit; do not silently omit local changes.
-  if [[ -n "$(git status --porcelain -- lecture2doc pyproject.toml deploy models scripts/deploy-jetson.sh)" ]]; then
+  if [[ -n "$(git status --porcelain -- easylecture pyproject.toml deploy models scripts/deploy-jetson.sh)" ]]; then
     echo 'Commit application/deployment changes before deploying.' >&2
     exit 1
   fi
@@ -32,14 +32,14 @@ if [[ "$action" == deploy ]]; then
   [[ "$python_bin" =~ ^[a-zA-Z0-9_./-]+$ && "$extras" =~ ^(none|ocr|deep|stt|ocr,deep|ocr,stt|ocr,deep,stt)$ ]] || exit 2
   archive=$(mktemp)
   trap 'rm -f "$archive"' EXIT
-  git archive --format=tar.gz HEAD lecture2doc pyproject.toml deploy models > "$archive"
+  git archive --format=tar.gz HEAD easylecture pyproject.toml deploy models > "$archive"
   checksum=$(sha256sum "$archive" | cut -d' ' -f1)
-  ssh "$target" "set -e; umask 077; mkdir -p lecture2doc-service/releases; mkdir lecture2doc-service/releases/$release; tar -xzf - -C lecture2doc-service/releases/$release" < "$archive"
-  ssh "$target" "bash lecture2doc-service/releases/$release/deploy/remote.sh activate $release $python_bin $extras $commit $checksum"
+  ssh "$target" "set -e; umask 077; mkdir -p easylecture-service/releases; mkdir easylecture-service/releases/$release; tar -xzf - -C easylecture-service/releases/$release" < "$archive"
+  ssh "$target" "bash easylecture-service/releases/$release/deploy/remote.sh activate $release $python_bin $extras $commit $checksum"
 elif [[ "$action" == rollback ]]; then
   release=${3:-}
   [[ "$release" =~ ^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{12}$ ]] || { echo 'Specify a release from status.' >&2; exit 2; }
-  ssh "$target" "bash lecture2doc-service/current/deploy/remote.sh rollback $release"
+  ssh "$target" "bash easylecture-service/current/deploy/remote.sh rollback $release"
 else
-  ssh "$target" "bash lecture2doc-service/current/deploy/remote.sh $action"
+  ssh "$target" "bash easylecture-service/current/deploy/remote.sh $action"
 fi

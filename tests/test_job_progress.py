@@ -3,8 +3,8 @@ import time
 
 from fastapi.testclient import TestClient
 
-from lecture2doc import server
-from lecture2doc.storage import write
+from easylecture import server
+from easylecture.storage import write
 
 
 def test_elapsed_time_advances_between_stage_updates_and_freezes_on_finish(tmp_path, monkeypatch):
@@ -17,7 +17,7 @@ def test_elapsed_time_advances_between_stage_updates_and_freezes_on_finish(tmp_p
     monkeypatch.setattr(server, "process", process)
     with TestClient(server.create_app(tmp_path)) as client:
         try:
-            r = client.post('/api/jobs', headers={'X-Lecture2Doc': '1'}, files={'video': ('test.mp4', b'fixture', 'video/mp4')})
+            r = client.post('/api/jobs', headers={'X-EasyLecture': '1'}, files={'video': ('test.mp4', b'fixture', 'video/mp4')})
             identity = r.json()['id']
             assert started.wait(2)
             first = client.get(f'/api/jobs/{identity}').json()

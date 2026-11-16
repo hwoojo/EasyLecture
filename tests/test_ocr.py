@@ -6,9 +6,9 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from lecture2doc.ocr import OCRConfig, RapidEngine, annotate_record, recognize_pages
-from lecture2doc.server import create_app
-from lecture2doc.storage import digest, read, write
+from easylecture.ocr import OCRConfig, RapidEngine, annotate_record, recognize_pages
+from easylecture.server import create_app
+from easylecture.storage import digest, read, write
 
 
 class Engine:
@@ -87,7 +87,7 @@ def test_artifacts_allowed_but_unlisted_file_blocked(tmp_path):
 
 
 def test_snapshot_preserves_baseline(tmp_path, monkeypatch):
-    from lecture2doc import ocr
+    from easylecture import ocr
     root = tmp_path / "before"
     record(root)
     original = (root / "manifest.json").read_bytes()

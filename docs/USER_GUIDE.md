@@ -1,4 +1,4 @@
-# Lecture2Doc · V1
+# EasyLecture · V1
 
 이 문서는 이전 루트 README의 사용법·기능 설명을 옮겨 보존한 상세 안내입니다. 새 팀원용 개요와 저장소 구조는 [루트 README](../README.md)를 먼저 참고하세요.
 
@@ -28,18 +28,18 @@ Python 3.11 이상과 `ffmpeg`/`ffprobe`가 필요합니다. H.264 사본 생성
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[ocr]'
-lecture2doc ocr-models --language en
-lecture2doc serve
+easylecture ocr-models --language en
+easylecture serve
 ```
 
-[http://127.0.0.1:8765](http://127.0.0.1:8765)에서 영상을 등록합니다. 기존 SRT/VTT/JSON 자막을 넣거나 분석 설정에서 Whisper 모델을 지정할 수 있습니다. 한글 OCR 모델은 `lecture2doc ocr-models --language ko`로 준비합니다. 음성 전사가 필요하면 `python -m pip install -e '.[stt]'`를 추가로 실행한 뒤 첫 다운로드를 허용합니다. 모델 파일은 각자 저장소의 `models/`에 쌓이며 이후에는 네트워크 없이 사용합니다. 로컬 CTranslate2 모델 폴더도 지정할 수 있습니다.
+[http://127.0.0.1:8765](http://127.0.0.1:8765)에서 영상을 등록합니다. 기존 SRT/VTT/JSON 자막을 넣거나 분석 설정에서 Whisper 모델을 지정할 수 있습니다. 한글 OCR 모델은 `easylecture ocr-models --language ko`로 준비합니다. 음성 전사가 필요하면 `python -m pip install -e '.[stt]'`를 추가로 실행한 뒤 첫 다운로드를 허용합니다. 모델 파일은 각자 저장소의 `models/`에 쌓이며 이후에는 네트워크 없이 사용합니다. 로컬 CTranslate2 모델 폴더도 지정할 수 있습니다.
 
-Whisper 모델은 첫 실행에서 내려받을 수 있습니다. 예를 들어 `lecture2doc process lecture.mp4 --out data/my-lecture --model base --language ko --allow-download`는 모델을 `models/whisper/base/`에 저장합니다. 웹 화면에서도 전사 설정에서 모델을 지정하고 첫 다운로드를 허용할 수 있습니다. 다른 저장 위치는 `LECTURE2DOC_WHISPER_MODELS`로 바꿀 수 있습니다.
+Whisper 모델은 첫 실행에서 내려받을 수 있습니다. 예를 들어 `easylecture process lecture.mp4 --out data/my-lecture --model base --language ko --allow-download`는 모델을 `models/whisper/base/`에 저장합니다. 웹 화면에서도 전사 설정에서 모델을 지정하고 첫 다운로드를 허용할 수 있습니다. 다른 저장 위치는 `EASYLECTURE_WHISPER_MODELS`로 바꿀 수 있습니다.
 
 CLI로 만든 기록을 웹에서 열려면 기록 폴더를 지정합니다:
 
 ```bash
-lecture2doc serve --record data/my-lecture --port 8886
+easylecture serve --record data/my-lecture --port 8886
 ```
 
 웹에서 `기록 열기`를 누르면 누적 판서와 선정 근거 원본을 확인할 수 있습니다. CLI 분석 결과도 `serve --record 결과폴더`로 엽니다. `--data`는 새 웹 업로드가 저장되는 폴더입니다.
@@ -52,30 +52,30 @@ V1.1부터 판서 분석은 기본 `--analysis-mode fast`(OpenCV)이며, `--anal
 
 ```bash
 # 자막을 사용한 CPU 누적 판서 기록
-lecture2doc process lecture.mp4 --out data/my-lecture \
+easylecture process lecture.mp4 --out data/my-lecture \
   --subtitles lecture.srt --board blackboard --roi 0.05,0.05,0.9,0.8
 
 # CPU int8 음성 전사: 최초 공개 모델 다운로드만 네트워크 사용
-lecture2doc process lecture.mp4 --out data/my-lecture \
+easylecture process lecture.mp4 --out data/my-lecture \
   --model small --language ko --allow-download
 
 # 미리 준비한 모델을 사용한 오프라인 실행
-lecture2doc process lecture.mp4 --out data/my-lecture \
+easylecture process lecture.mp4 --out data/my-lecture \
   --model /absolute/path/ctranslate2-whisper-small --language ko
 
 # 원본 키프레임만 제공 / 브라우저용 H.264·AAC 사본
-lecture2doc process lecture.mkv --out data/my-lecture \
+easylecture process lecture.mkv --out data/my-lecture \
   --no-reconstruct --make-playback
 
 # 지정 단계만 새 캐시 폴더에서 다시 실행; 기존 근거 파일은 유지
-lecture2doc process lecture.mp4 --out data/my-lecture \
+easylecture process lecture.mp4 --out data/my-lecture \
   --rerun pages --rerun page-restoration
 
 # 평가용으로 내부 중간 판서도 복원
-lecture2doc process lecture.mp4 --out data/my-lecture \
+easylecture process lecture.mp4 --out data/my-lecture \
   --diagnostic-reconstruction
 
-lecture2doc serve --record data/my-lecture
+easylecture serve --record data/my-lecture
 ```
 
 웹과 CLI는 기본으로 최종 누적 판서를 복원합니다. 내부 중간 판서까지 비교하는 실험은 CLI에서 `--diagnostic-reconstruction`을 켭니다.
@@ -84,20 +84,20 @@ lecture2doc serve --record data/my-lecture
 
 ```bash
 # 기존 A/B를 보존하고 OCR 결과를 새 기록에 추가
-lecture2doc ocr experiments/ab-refinement/accepted/lecture01 \
+easylecture ocr experiments/ab-refinement/accepted/lecture01 \
   --out experiments/v1/new-lecture01 --language en
 
 # 한글·영문 OCR을 포함한 새 영상 처리
-lecture2doc process lecture.mp4 --out data/my-v1 --ocr ko
+easylecture process lecture.mp4 --out data/my-v1 --ocr ko
 
 # 기존 V1의 OCR 재실행 / 전처리 비교
-lecture2doc ocr data/my-v1 --language ko --rerun
-lecture2doc ocr data/my-v1 --language ko --preprocessing adaptive
+easylecture ocr data/my-v1 --language ko --rerun
+easylecture ocr data/my-v1 --language ko --preprocessing adaptive
 ```
 
 각 실행의 전체 시간과 단계별 캐시 사용 여부는 `manifest.json`의 `elapsed_seconds`, `timings`에 기록합니다. 기존 기록에 OCR만 추가하면 이번 시간은 `ocr.elapsed_seconds`로 따로 남깁니다. [실제 실행 시간](V1_OCR.md)을 참고하세요.
 
-OCR은 `.[ocr]` 선택 설치와 `lecture2doc ocr-models --language en` 또는 `--language ko` 모델 다운로드가 필요합니다. 기본 모델 위치는 `models/ocr`, 다른 위치는 `LECTURE2DOC_OCR_MODELS`로 지정합니다. CLI 새 영상 처리는 기본 영문 OCR이며 `--ocr off`로 생략합니다. 웹 등록에서 언어를 선택할 수 있습니다. OCR 실패 시 A/B 결과와 오류 메시지를 보존합니다.
+OCR은 `.[ocr]` 선택 설치와 `easylecture ocr-models --language en` 또는 `--language ko` 모델 다운로드가 필요합니다. 기본 모델 위치는 `models/ocr`, 다른 위치는 `EASYLECTURE_OCR_MODELS`로 지정합니다. CLI 새 영상 처리는 기본 영문 OCR이며 `--ocr off`로 생략합니다. 웹 등록에서 언어를 선택할 수 있습니다. OCR 실패 시 A/B 결과와 오류 메시지를 보존합니다.
 
 B 결과가 있으면 B를, 없으면 A를 읽습니다. 텍스트를 눌러 고치는 기능·통합 검색은 D에서 다룹니다. OCR에 수식이 문자열로 나타날 수 있지만 LaTeX로 변환하지 않습니다.
 

@@ -4,9 +4,9 @@ import json
 import platform
 import time
 import resource
-from lecture2doc.pipeline import process
-from lecture2doc.vision import Config
-from lecture2doc.storage import write
+from easylecture.pipeline import process
+from easylecture.vision import Config
+from easylecture.storage import write
 
 base = Path(__file__).resolve().parent
 out = base/'lecture01-cold'

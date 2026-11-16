@@ -3,8 +3,8 @@ from concurrent.futures import Future
 from pathlib import Path
 import time
 import uvicorn
-from lecture2doc.server import create_app
-from lecture2doc.storage import write
+from easylecture.server import create_app
+from easylecture.storage import write
 
 root=Path('experiments/ui-editing/plain-preview')
 running='e'*24

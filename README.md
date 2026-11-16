@@ -1,4 +1,4 @@
-# Lecture2Doc
+# EasyLecture
 
 강의 영상을 분석해 판서가 완성되는 흐름을 기록하고, 각 결과를 원본 영상과 확인하는 로컬 웹 앱입니다. 누적 판서를 구간별로 정리하고(A), 같은 판서 상태의 여러 관측에서 가려진 부분을 보완하며(B), 판서 이미지에서 문자를 인식합니다(C). A/B와 OCR은 CPU에서 로컬로 실행합니다.
 
@@ -13,13 +13,13 @@
 ```bash
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e '.[deep]'
-lecture2doc lecturenet-model
-lecture2doc process lecture.mp4 --out data/my-lecture-deep --analysis-mode deep --ocr off
+easylecture lecturenet-model
+easylecture process lecture.mp4 --out data/my-lecture-deep --analysis-mode deep --ocr off
 ```
 
 웹에서는 실행 환경을 설치한 뒤 강의 등록 화면에서 **LectureNet 모델 다운로드**를 눌러 가중치를 받을 수 있습니다. 다운로드가 끝나면 심층 모드를 선택해 강의를 등록하세요. 내 강의 목록과 상세 화면에서 처리에 사용한 모드를 확인할 수 있습니다.
 
-가중치는 `models/segmentation/lecturenet_v34.dat`에 저장됩니다. `LECTURE2DOC_LECTURENET_MODEL`로 파일 위치를 바꿀 수 있습니다. [외부 영상 비교](docs/EXTERNAL_BOARD_COMPARISON.md)
+가중치는 `models/segmentation/lecturenet_v34.dat`에 저장됩니다. `EASYLECTURE_LECTURENET_MODEL`로 파일 위치를 바꿀 수 있습니다. [외부 영상 비교](docs/EXTERNAL_BOARD_COMPARISON.md)
 
 ## A/B/C
 
@@ -45,11 +45,11 @@ lecture2doc process lecture.mp4 --out data/my-lecture-deep --analysis-mode deep 
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[ocr]'
-lecture2doc ocr-models --language en
+easylecture ocr-models --language en
 ./serve.sh
 ```
 
-OCR 모델 준비 명령은 네트워크에서 파일을 내려받아 `models/ocr/`에 저장합니다. `lecture2doc ocr-models --language ko`를 추가로 실행하면 한글 모델도 준비됩니다. 앱은 `http://127.0.0.1:8765`에서 열립니다. `./serve.sh --port 8888`로 포트를 바꿀 수 있고, `./serve.sh --no-browser`는 브라우저를 자동으로 열지 않습니다. 서버 종료는 실행한 터미널에서 `Ctrl+C`입니다.
+OCR 모델 준비 명령은 네트워크에서 파일을 내려받아 `models/ocr/`에 저장합니다. `easylecture ocr-models --language ko`를 추가로 실행하면 한글 모델도 준비됩니다. 앱은 `http://127.0.0.1:8765`에서 열립니다. `./serve.sh --port 8888`로 포트를 바꿀 수 있고, `./serve.sh --no-browser`는 브라우저를 자동으로 열지 않습니다. 서버 종료는 실행한 터미널에서 `Ctrl+C`입니다.
 
 `ffmpeg`와 `ffprobe`는 운영체제 패키지 관리자로 설치합니다. MP4V·MKV 등 브라우저에서 재생하기 어려운 영상은 H.264/AAC 사본을 만들 수 있습니다. 이때 FFmpeg 빌드에 `libx264`와 AAC 인코더가 필요합니다.
 
@@ -61,14 +61,14 @@ OCR 모델 준비 명령은 네트워크에서 파일을 내려받아 `models/oc
 
 ```bash
 # 자막을 사용한 판서 기록
-lecture2doc process lecture.mp4 --out data/my-lecture \
+easylecture process lecture.mp4 --out data/my-lecture \
   --subtitles lecture.srt --board auto
 
 # 기존 기록에 OCR 추가
-lecture2doc ocr data/my-lecture --language en
+easylecture ocr data/my-lecture --language en
 
 # 기존 분석 결과를 웹에서 열기
-lecture2doc serve --record data/my-lecture
+easylecture serve --record data/my-lecture
 ```
 
 영상 처리에는 기본적으로 0.5초 관측 간격을 사용합니다. 더 촘촘한 관측은 `--sample-seconds 0.25`, 칠판 영역 지정은 `--roi x,y,w,h`(영상 크기에 대한 0~1 비율), A/B 외에 C를 생략하려면 `--ocr off`를 사용할 수 있습니다. 전체 명령 옵션과 결과 파일 구조는 [사용 안내](docs/USER_GUIDE.md)를 참고하세요.
@@ -82,11 +82,11 @@ lecture2doc serve --record data/my-lecture
 영문 또는 한글·영문 모델을 직접 준비합니다. 모델은 저장소의 `models/ocr/`에 저장됩니다.
 
 ```bash
-lecture2doc ocr-models --language en
-lecture2doc ocr-models --language ko
+easylecture ocr-models --language en
+easylecture ocr-models --language ko
 ```
 
-둘 중 필요한 언어만 내려받으면 됩니다. 내려받은 모델은 로컬에서 사용하며, 저장 위치를 바꾸려면 `LECTURE2DOC_OCR_MODELS`를 설정합니다.
+둘 중 필요한 언어만 내려받으면 됩니다. 내려받은 모델은 로컬에서 사용하며, 저장 위치를 바꾸려면 `EASYLECTURE_OCR_MODELS`를 설정합니다.
 
 ### Whisper 음성 전사
 
@@ -94,16 +94,16 @@ lecture2doc ocr-models --language ko
 
 ```bash
 python -m pip install -e '.[stt]'
-lecture2doc process lecture.mp4 --out data/my-lecture \
+easylecture process lecture.mp4 --out data/my-lecture \
   --model base --language ko --allow-download
 ```
 
-이 예시는 `models/whisper/base/`에 모델을 받습니다. 웹 화면에서는 전사 설정에서 모델 이름을 입력하고 첫 다운로드를 허용하세요. 이후에는 저장된 모델을 오프라인으로 사용할 수 있습니다. 저장 위치는 `LECTURE2DOC_WHISPER_MODELS`로 지정합니다. OCR 위치는 `LECTURE2DOC_OCR_MODELS`로 바꿀 수 있습니다.
+이 예시는 `models/whisper/base/`에 모델을 받습니다. 웹 화면에서는 전사 설정에서 모델 이름을 입력하고 첫 다운로드를 허용하세요. 이후에는 저장된 모델을 오프라인으로 사용할 수 있습니다. 저장 위치는 `EASYLECTURE_WHISPER_MODELS`로 지정합니다. OCR 위치는 `EASYLECTURE_OCR_MODELS`로 바꿀 수 있습니다.
 
 ## 구조
 
 ```text
-lecture2doc/       영상 분석, A/B/C 처리, 로컬 웹 서버와 화면
+easylecture/       영상 분석, A/B/C 처리, 로컬 웹 서버와 화면
 scripts/           평가·진단·실험 실행 도구
 tests/             단위 및 시스템 테스트
 docs/              사용 안내, 아키텍처, 설계·평가 보고서
@@ -123,13 +123,13 @@ data/              로컬 업로드·처리 결과(Git 제외)
 
 핵심 코드:
 
-- `lecture2doc/pipeline.py`: 단계 연결, 캐시, 진행 상태
-- `lecture2doc/pages.py`: 누적 판서 구간과 대표 원본 선택(A)
-- `lecture2doc/page_restore.py`: 같은 판서 상태에서의 부분 복원(B)
-- `lecture2doc/ocr.py`: OCR 모델, 텍스트 영역, 원본 crop(C)
-- `lecture2doc/transcript.py`: 자막과 선택적 Whisper 전사
-- `lecture2doc/server.py`, `lecture2doc/static/`: 로컬 API와 웹 UI
-- `lecture2doc/launcher.py`, `serve.sh`: 저장소 위치를 기준으로 앱 실행
+- `easylecture/pipeline.py`: 단계 연결, 캐시, 진행 상태
+- `easylecture/pages.py`: 누적 판서 구간과 대표 원본 선택(A)
+- `easylecture/page_restore.py`: 같은 판서 상태에서의 부분 복원(B)
+- `easylecture/ocr.py`: OCR 모델, 텍스트 영역, 원본 crop(C)
+- `easylecture/transcript.py`: 자막과 선택적 Whisper 전사
+- `easylecture/server.py`, `easylecture/static/`: 로컬 API와 웹 UI
+- `easylecture/launcher.py`, `serve.sh`: 저장소 위치를 기준으로 앱 실행
 
 ## 개발
 
@@ -159,7 +159,7 @@ OCR과 음성 전사는 각각 `.[ocr]`, `.[stt]` 선택 의존성입니다. 고
 
 프로젝트 자체의 라이선스는 아직 지정되지 않았습니다. 제3자 라이브러리와 모델의 출처·라이선스는 [THIRD_PARTY.md](THIRD_PARTY.md)에 정리되어 있습니다.
 
-![Lecture2Doc 웹 뷰어](docs/viewer-desktop.png)
+![EasyLecture 웹 뷰어](docs/viewer-desktop.png)
 
 ## Jetson 시연 서버
 

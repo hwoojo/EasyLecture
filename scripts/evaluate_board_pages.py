@@ -4,7 +4,7 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read,write,digest
+from easylecture.storage import read,write,digest
 from accessmath_evaluate import annotations,predicted_ink,score
 
 

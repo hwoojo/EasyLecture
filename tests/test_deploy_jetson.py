@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def deployment_repo(tmp_path):
     repo = tmp_path / 'repo'
     repo.mkdir()
-    for name in ['scripts', 'lecture2doc', 'deploy', 'models', 'data']:
+    for name in ['scripts', 'easylecture', 'deploy', 'models', 'data']:
         (repo / name).mkdir()
     shutil.copy(ROOT / 'scripts/deploy-jetson.sh', repo / 'scripts/deploy-jetson.sh')
-    for name in ['lecture2doc/server.py', 'deploy/remote.sh', 'models/index.json', 'pyproject.toml']:
+    for name in ['easylecture/server.py', 'deploy/remote.sh', 'models/index.json', 'pyproject.toml']:
         (repo / name).write_text('sample')
     (repo / 'data/private-video.mp4').write_text('must not ship')
     subprocess.run(['git', 'init', '-q', str(repo)], check=True)
@@ -60,14 +60,14 @@ def test_deploy_archive_identity_and_no_data(deployment_repo):
     assert calls[1][-1].endswith(f'python3.11 ocr {commit} {checksum}')
     with tarfile.open(archive) as bundle:
         names = bundle.getnames()
-    assert 'lecture2doc/server.py' in names
+    assert 'easylecture/server.py' in names
     assert 'deploy/remote.sh' in names
     assert not any(name.startswith('data/') or '.git' in name for name in names)
 
 
 def test_dirty_or_untracked_code_stops_before_ssh(deployment_repo):
     repo, env = deployment_repo
-    (repo / 'lecture2doc/new.py').write_text('uncommitted')
+    (repo / 'easylecture/new.py').write_text('uncommitted')
     result = run(repo, env, 'deploy', 'jetson')
     assert result.returncode != 0
     assert 'Commit' in result.stderr

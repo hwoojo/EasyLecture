@@ -47,19 +47,19 @@ def create_app(data_dir=None, record_dir=None):
     project_root = Path(__file__).resolve().parent.parent
     root = Path(data_dir).expanduser().resolve() if data_dir is not None else project_root / "data"
     root.mkdir(parents=True, exist_ok=True)
-    pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="lecture2doc")
+    pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="easylecture")
     @asynccontextmanager
     async def lifespan(app):
         yield
         pool.shutdown(wait=True)
-    app = FastAPI(title="Lecture2Doc", docs_url=None, redoc_url=None, lifespan=lifespan)
+    app = FastAPI(title="EasyLecture", docs_url=None, redoc_url=None, lifespan=lifespan)
     allowed_hosts = ["localhost", "127.0.0.1", "[::1]", "testserver"]
-    extra_hosts = [h.strip() for h in os.environ.get("LECTURE2DOC_ALLOWED_HOSTS", "").split(",") if h.strip()]
+    extra_hosts = [h.strip() for h in os.environ.get("EASYLECTURE_ALLOWED_HOSTS", "").split(",") if h.strip()]
     if any(not re.fullmatch(r"[A-Za-z0-9.-]+", h) or h.startswith(".") for h in extra_hosts):
-        raise ValueError("LECTURE2DOC_ALLOWED_HOSTS에는 정확한 호스트 이름만 지정하세요")
+        raise ValueError("EASYLECTURE_ALLOWED_HOSTS에는 정확한 호스트 이름만 지정하세요")
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts + extra_hosts)
-    auth_user = os.environ.get("LECTURE2DOC_AUTH_USER", "")
-    auth_password = os.environ.get("LECTURE2DOC_AUTH_PASSWORD", "")
+    auth_user = os.environ.get("EASYLECTURE_AUTH_USER", "")
+    auth_password = os.environ.get("EASYLECTURE_AUTH_PASSWORD", "")
     if bool(auth_user) != bool(auth_password):
         raise ValueError("인증 사용자와 비밀번호를 함께 설정하세요")
     app.state.pool = pool
@@ -100,11 +100,11 @@ def create_app(data_dir=None, record_dir=None):
                 valid = False
             if not valid:
                 return JSONResponse({"detail": "인증이 필요합니다"}, status_code=401,
-                                    headers={"WWW-Authenticate": 'Basic realm="Lecture2Doc", charset="UTF-8"',
+                                    headers={"WWW-Authenticate": 'Basic realm="EasyLecture", charset="UTF-8"',
                                              "Cache-Control": "no-store"})
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("origin")
-            if request.headers.get("x-lecture2doc") != "1" or (origin and urlsplit(origin).netloc != request.headers.get("host")):
+            if request.headers.get("x-easylecture") != "1" or (origin and urlsplit(origin).netloc != request.headers.get("host")):
                 from fastapi.responses import JSONResponse
                 return JSONResponse({"detail": "동일 출처 앱 요청만 허용됩니다"}, status_code=403)
         response = await call_next(request)
@@ -117,7 +117,7 @@ def create_app(data_dir=None, record_dir=None):
 
     @app.get("/api/app")
     def app_info():
-        return dict(app="lecture2doc", project=str(Path(__file__).resolve().parent.parent),
+        return dict(app="easylecture", project=str(Path(__file__).resolve().parent.parent),
                     data=str(root), record=str(imported) if imported else None, code_revision=revision,
                     deployment=deployment)
 

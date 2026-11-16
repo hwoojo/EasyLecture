@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
-from lecture2doc.pages import group_pages
-from lecture2doc.vision import Config
+from easylecture.pages import group_pages
+from easylecture.vision import Config
 
 
 def run(inks,masks=None):
@@ -103,7 +103,7 @@ def test_source_detail_distinguishes_ink_detector_dropout_from_real_loss():
 
 
 def test_real_video_pipeline_accumulates_progress_and_retains_erasures(tmp_path):
-    from lecture2doc.pipeline import process
+    from easylecture.pipeline import process
     # Three separate finished boards, each held long enough to be observed.
     images=[]
     for topic,count in enumerate((3,2,1)):

@@ -39,7 +39,7 @@ Jetson OS의 기본 Python이 3.11 미만이면 먼저 별도 Python을 준비�
 
 ## 첫 배포
 
-배포 스크립트는 **커밋된 코드만** 전송합니다. `lecture2doc/`, `pyproject.toml`, `deploy/`, 배포 스크립트에 미커밋 변경이 있으면 중단합니다. 검토한 변경을 커밋한 후 로컬에서 실행합니다.
+배포 스크립트는 **커밋된 코드만** 전송합니다. `easylecture/`, `pyproject.toml`, `deploy/`, 배포 스크립트에 미커밋 변경이 있으면 중단합니다. 검토한 변경을 커밋한 후 로컬에서 실행합니다.
 
 ```bash
 ./scripts/deploy-jetson.sh deploy jetson
@@ -48,11 +48,11 @@ Jetson OS의 기본 Python이 3.11 미만이면 먼저 별도 Python을 준비�
 처음에는 Jetson에 설정 예시 두 개를 생성하고 편집 안내와 함께 중단합니다. Jetson에서 파일을 편집합니다.
 
 ```bash
-nano ~/.config/lecture2doc/service.env
-nano ~/.config/lecture2doc/ngrok.yml
+nano ~/.config/easylecture/service.env
+nano ~/.config/easylecture/ngrok.yml
 ```
 
-- `service.env`: `LECTURE2DOC_ALLOWED_HOSTS`에 도메인만 입력합니다. 예: `my-demo.ngrok-free.app`.
+- `service.env`: `EASYLECTURE_ALLOWED_HOSTS`에 도메인만 입력합니다. 예: `my-demo.ngrok-free.app`.
 - `ngrok.yml`: `authtoken`과 HTTPS `url`을 입력합니다. 두 파일의 도메인을 같게 설정하세요.
 - Host 헤더 재작성은 설정하지 않습니다. 브라우저 Origin과 Host가 일치해야 업로드·삭제가 동작합니다.
 - `service.env`는 `KEY=value` 또는 `KEY="value with spaces"` 형식입니다. 셸 명령·변수 치환은 지원하지 않습니다. 토큰·설정 파일은 Jetson에만 두며 저장소에 커밋하지 않습니다.
@@ -72,12 +72,12 @@ JETSON_PYTHON=/usr/bin/python3.12 JETSON_EXTRAS=none ./scripts/deploy-jetson.sh 
 OCR 가중치는 코드 배포와 별개입니다. 첫 시연 전에 Jetson에서 실행합니다.
 
 ```bash
-export LECTURE2DOC_OCR_MODELS="$HOME/lecture2doc-service/shared/models/ocr"
-~/lecture2doc-service/current/.venv/bin/lecture2doc ocr-models --language en
-~/lecture2doc-service/current/.venv/bin/lecture2doc ocr-models --language ko
+export EASYLECTURE_OCR_MODELS="$HOME/easylecture-service/shared/models/ocr"
+~/easylecture-service/current/.venv/bin/easylecture ocr-models --language en
+~/easylecture-service/current/.venv/bin/easylecture ocr-models --language ko
 ```
 
-영문 또는 한글 중 사용할 언어만 준비하면 됩니다. 심층 모드는 `LECTURE2DOC_LECTURENET_MODEL`을 `~/lecture2doc-service/shared/models/segmentation/lecturenet_v34.dat`의 절대 경로로 설정한 뒤 `lecture2doc lecturenet-model`을 실행합니다. 서비스는 같은 모델 위치를 사용합니다.
+영문 또는 한글 중 사용할 언어만 준비하면 됩니다. 심층 모드는 `EASYLECTURE_LECTURENET_MODEL`을 `~/easylecture-service/shared/models/segmentation/lecturenet_v34.dat`의 절대 경로로 설정한 뒤 `easylecture lecturenet-model`을 실행합니다. 서비스는 같은 모델 위치를 사용합니다.
 
 ## 수정 후 재배포와 추적
 
@@ -87,7 +87,7 @@ export LECTURE2DOC_OCR_MODELS="$HOME/lecture2doc-service/shared/models/ocr"
 ./scripts/deploy-jetson.sh logs jetson
 ```
 
-`status`는 앱·ngrok 상태, 사용 가능한 버전, 현재 커밋·배포 ID·아카이브 SHA-256·Python 코드 해시, 작업 상태, 활성 ngrok 주소를 보여줍니다. `logs`는 두 서비스의 journal을 계속 표시합니다. Ctrl+C는 로그 조회만 종료합니다. 배포 기록은 Jetson의 `~/lecture2doc-service/deployments.log`, 설치된 패키지 버전은 각 배포 폴더의 `installed-packages.txt`에 남습니다. journal 보존 기간은 Jetson의 journald 설정을 따릅니다. ngrok은 접속 주소를 제공하며 배포 이력·앱 로그의 저장소 역할은 하지 않습니다.
+`status`는 앱·ngrok 상태, 사용 가능한 버전, 현재 커밋·배포 ID·아카이브 SHA-256·Python 코드 해시, 작업 상태, 활성 ngrok 주소를 보여줍니다. `logs`는 두 서비스의 journal을 계속 표시합니다. Ctrl+C는 로그 조회만 종료합니다. 배포 기록은 Jetson의 `~/easylecture-service/deployments.log`, 설치된 패키지 버전은 각 배포 폴더의 `installed-packages.txt`에 남습니다. journal 보존 기간은 Jetson의 journald 설정을 따릅니다. ngrok은 접속 주소를 제공하며 배포 이력·앱 로그의 저장소 역할은 하지 않습니다.
 
 처리 중이거나 대기 중인 강의가 있으면 배포를 중단합니다. 확인 직후 새 요청이 들어오는 경우에는 서비스 종료가 해당 처리가 끝나기를 기다릴 수 있습니다. 모델 다운로드나 업로드 도중의 재배포는 피하세요. 재부팅·전원 손실 이후 작업 자동 재개는 현재 앱에서 지원하지 않습니다.
 
@@ -100,13 +100,13 @@ export LECTURE2DOC_OCR_MODELS="$HOME/lecture2doc-service/shared/models/ocr"
 복귀는 코드와 버전별 가상환경을 바꿉니다. 영상·결과·모델·사용자 설정은 공유 폴더에 유지되므로 데이터 형식 변경을 되돌리지는 않습니다. 배포 폴더는 자동 삭제하지 않으므로 Jetson 디스크 용량에 맞춰 오래된 버전을 정리하세요.
 
 ```text
-~/lecture2doc-service/
+~/easylecture-service/
   current -> releases/<배포 ID>
   releases/<배포 ID>/        코드·가상환경·deployment.json·설치 패키지 목록
   shared/data/              업로드·분석 결과
   shared/models/            모델 가중치
   deployments.log           활성화 기록
-~/.config/lecture2doc/
+~/.config/easylecture/
   service.env               허용 도메인·선택 인증
   ngrok.yml                 ngrok 토큰·고정 HTTPS 주소
 ```
@@ -116,11 +116,11 @@ export LECTURE2DOC_OCR_MODELS="$HOME/lecture2doc-service/shared/models/ocr"
 필요할 때 Jetson의 `service.env`에 두 줄을 함께 추가합니다.
 
 ```dotenv
-LECTURE2DOC_AUTH_USER=team
-LECTURE2DOC_AUTH_PASSWORD=your-demo-password
+EASYLECTURE_AUTH_USER=team
+EASYLECTURE_AUTH_PASSWORD=your-demo-password
 ```
 
-Jetson에서 `systemctl --user restart lecture2doc`로 반영합니다. 브라우저 기본 로그인 창을 사용하며 별도 계정 DB는 없습니다. 인증을 켜면 로컬 API와 SSH 터널 접속에도 같은 인증이 필요합니다. 끄려면 두 줄을 모두 제거하고 재시작합니다.
+Jetson에서 `systemctl --user restart easylecture`로 반영합니다. 브라우저 기본 로그인 창을 사용하며 별도 계정 DB는 없습니다. 인증을 켜면 로컬 API와 SSH 터널 접속에도 같은 인증이 필요합니다. 끄려면 두 줄을 모두 제거하고 재시작합니다.
 
 ## 로컬 검증 범위
 

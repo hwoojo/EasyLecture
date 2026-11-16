@@ -6,8 +6,8 @@ import sys
 import cv2
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read, write
-from lecture2doc.vision import Config, small
+from easylecture.storage import read, write
+from easylecture.vision import Config, small
 
 
 def check(record, output):

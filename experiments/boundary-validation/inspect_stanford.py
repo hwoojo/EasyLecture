@@ -1,8 +1,8 @@
 from pathlib import Path
 import sys,inspect,json
 import cv2,numpy as np
-from lecture2doc.pages import group_pages,observations,overlapping_writing
-from lecture2doc.vision import Config
+from easylecture.pages import group_pages,observations,overlapping_writing
+from easylecture.vision import Config
 root=Path('experiments/darmstadt-boundary-v2/stanford-current')
 out=Path('experiments/boundary-validation')
 m=json.loads((root/'manifest.json').read_text())

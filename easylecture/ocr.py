@@ -35,7 +35,7 @@ class OCRConfig:
 
 
 def models_dir():
-    configured = os.environ.get("LECTURE2DOC_OCR_MODELS")
+    configured = os.environ.get("EASYLECTURE_OCR_MODELS")
     if configured:
         return Path(configured).expanduser().resolve()
     project_root = Path(__file__).resolve().parent.parent
@@ -86,7 +86,7 @@ class RapidEngine:
         root = Path(directory or models_dir()).resolve()
         index = root / f"{config.language}.json"
         if not index.exists():
-            raise FileNotFoundError(f"OCR 모델을 준비하세요: lecture2doc ocr-models --language {config.language}")
+            raise FileNotFoundError(f"OCR 모델을 준비하세요: easylecture ocr-models --language {config.language}")
         from rapidocr import RapidOCR
         from rapidocr.utils.typings import LangRec, ModelType, OCRVersion
         self.identity = read(index)
