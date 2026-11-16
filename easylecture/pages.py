@@ -62,7 +62,7 @@ def observations(root, folder, frames, config, progress=None, *, ink_observation
     folder.mkdir(parents=True, exist_ok=True)
     chunks = []
     chunk_size = 16 if ink_observation is not None or person_observation is not None else OPENCV_CHUNK_SIZE
-    base_folder = observation_cache(root, frames, config) if ink_observation is not None and person_observation is None else None
+    base_folder = observation_cache(root, frames, config) if ink_observation is not None or person_observation is not None else None
     base_start, base = None, None
     for start in range(0, len(frames), chunk_size):
         path = folder / f'features-{start:06d}.npz'
@@ -75,7 +75,7 @@ def observations(root, folder, frames, config, progress=None, *, ink_observation
                     base_path = base_folder / f'features-{first:06d}.npz'
                     if base_path.exists():
                         with np.load(base_path) as cached:
-                            base = {k: cached[k] for k in ('mask', 'sharp', 'shape')}
+                            base = {k: cached[k] for k in ('ink', 'mask', 'sharp', 'shape')}
             for index, f in enumerate(frames[start:start+chunk_size], start + 1):
                 image = cv2.imread(str(root / f['image']))
                 if image is None:
@@ -85,22 +85,24 @@ def observations(root, folder, frames, config, progress=None, *, ink_observation
                     shape = measured['ink'].shape
                     mask = np.packbits(measured['foreground'])
                     sharpness = measured['ink_sharpness']
+                    ink = measured['ink']
+                    base_foreground = measured['foreground']
                 else:
                     offset = index - 1 - base_start
                     shape = tuple(base['shape'])
                     mask = base['mask'][offset]
                     sharpness = base['sharp'][offset]
+                    ink = np.unpackbits(base['ink'][offset], count=int(np.prod(shape))).reshape(shape).astype(bool)
+                    base_foreground = np.unpackbits(mask, count=int(np.prod(shape))).reshape(shape).astype(bool)
                 if person_observation is not None:
                     foreground=person_observation(f['id'],image,shape)
                     if np.asarray(foreground).shape!=shape:
                         raise ValueError('Person observation must match analysis geometry')
-                    mask=np.packbits(measured['foreground'] | foreground)
+                    mask=np.packbits(base_foreground | foreground)
                 if ink_observation is not None:
                     if progress:
                         progress(f"심층 모드 · LectureNet 판서 관측 {index}/{len(frames)}")
                     ink = ink_observation(image, shape)
-                else:
-                    ink = measured['ink']
                 if person_observation is not None:
                     ink=ink & ~foreground
                 inks.append(np.packbits(ink))
@@ -116,6 +118,38 @@ def observations(root, folder, frames, config, progress=None, *, ink_observation
     return dict(ink=np.concatenate([c['ink'] for c in chunks]),
                 mask=np.concatenate([c['mask'] for c in chunks]),
                 sharp=np.concatenate([c['sharp'] for c in chunks]), shape=tuple(chunks[0]['shape']))
+
+
+def opencv_feature_reader(root, frames, config):
+    """Read a bounded number of existing OpenCV chunks for native-size reuse."""
+    from functools import lru_cache
+
+    folder = observation_cache(root, frames, config)
+    indices = {frame['id']: index for index, frame in enumerate(frames)}
+
+    @lru_cache(maxsize=2)
+    def load_chunk(start):
+        path = folder / f'features-{start:06d}.npz'
+        if not path.exists():
+            return None
+        with np.load(path) as data:
+            return {name: data[name].copy() for name in ('ink', 'mask', 'shape')}
+
+    def read_features(frame_id, image):
+        if tuple(config.roi) != (0., 0., 1., 1.) or image.shape[1] > config.analysis_width:
+            return None
+        index = indices[frame_id]
+        start = index - index % OPENCV_CHUNK_SIZE
+        chunk = load_chunk(start)
+        if chunk is None or tuple(chunk['shape']) != image.shape[:2]:
+            return None
+        shape = image.shape[:2]
+        count = int(np.prod(shape))
+        offset = index - start
+        unpack = lambda name: np.unpackbits(chunk[name][offset], count=count).reshape(shape).astype(bool)
+        return dict(ink=unpack('ink'), foreground=unpack('mask'))
+
+    return read_features
 
 
 def persistent_border_structures(ink_frequency,foreground_frequency,bounds):

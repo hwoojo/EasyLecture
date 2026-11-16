@@ -1,0 +1,160 @@
+{
+  "conditions": {
+    "fixture": "6-second 1280x720 10fps synthetic printed whiteboard",
+    "board": "whiteboard",
+    "sample_seconds": 0.5,
+    "playback": true,
+    "ocr_language": "ko",
+    "fresh_video_cache": true,
+    "repeats": 3
+  },
+  "rows": [
+    {
+      "root": "/tmp/easylecture-ocr-bench-4l61txcz",
+      "elapsed_seconds": 14.659,
+      "timings": {
+        "input": {
+          "elapsed_seconds": 0.007,
+          "cache_hit": false
+        },
+        "decode": {
+          "elapsed_seconds": 0.217,
+          "cache_hit": false
+        },
+        "analysis": {
+          "elapsed_seconds": 1.714,
+          "cache_hit": false
+        },
+        "pages": {
+          "elapsed_seconds": 1.7,
+          "cache_hit": false
+        },
+        "transcript": {
+          "elapsed_seconds": 0.0,
+          "status": "skipped"
+        },
+        "reconstruction": {
+          "elapsed_seconds": 0.0,
+          "cache_hit": false,
+          "status": "skipped"
+        },
+        "page-restoration": {
+          "elapsed_seconds": 8.98,
+          "cache_hit": false
+        },
+        "playback": {
+          "elapsed_seconds": 0.431,
+          "cache_hit": false
+        },
+        "ocr": {
+          "elapsed_seconds": 1.592,
+          "status": "complete",
+          "cache_hits": 0
+        }
+      },
+      "ocr_counts": null,
+      "texts": [
+        "강의 시연 테스트\n오늘의 주제:함수와 미분\nLecture demo: function and derivative\nf(x) = x*×f (x) = 2x"
+      ],
+      "page_count": 1
+    },
+    {
+      "root": "/tmp/easylecture-ocr-bench-oegoffuh",
+      "elapsed_seconds": 13.687,
+      "timings": {
+        "input": {
+          "elapsed_seconds": 0.003,
+          "cache_hit": false
+        },
+        "decode": {
+          "elapsed_seconds": 0.209,
+          "cache_hit": false
+        },
+        "analysis": {
+          "elapsed_seconds": 1.644,
+          "cache_hit": false
+        },
+        "pages": {
+          "elapsed_seconds": 1.7,
+          "cache_hit": false
+        },
+        "transcript": {
+          "elapsed_seconds": 0.0,
+          "status": "skipped"
+        },
+        "reconstruction": {
+          "elapsed_seconds": 0.0,
+          "cache_hit": false,
+          "status": "skipped"
+        },
+        "page-restoration": {
+          "elapsed_seconds": 8.891,
+          "cache_hit": false
+        },
+        "playback": {
+          "elapsed_seconds": 0.403,
+          "cache_hit": false
+        },
+        "ocr": {
+          "elapsed_seconds": 0.832,
+          "status": "complete",
+          "cache_hits": 0
+        }
+      },
+      "ocr_counts": null,
+      "texts": [
+        "강의 시연 테스트\n오늘의 주제:함수와 미분\nLecture demo: function and derivative\nf(x) = x*×f (x) = 2x"
+      ],
+      "page_count": 1
+    },
+    {
+      "root": "/tmp/easylecture-ocr-bench-iyp1oo0d",
+      "elapsed_seconds": 13.571,
+      "timings": {
+        "input": {
+          "elapsed_seconds": 0.004,
+          "cache_hit": false
+        },
+        "decode": {
+          "elapsed_seconds": 0.21,
+          "cache_hit": false
+        },
+        "analysis": {
+          "elapsed_seconds": 1.647,
+          "cache_hit": false
+        },
+        "pages": {
+          "elapsed_seconds": 1.657,
+          "cache_hit": false
+        },
+        "transcript": {
+          "elapsed_seconds": 0.0,
+          "status": "skipped"
+        },
+        "reconstruction": {
+          "elapsed_seconds": 0.0,
+          "cache_hit": false,
+          "status": "skipped"
+        },
+        "page-restoration": {
+          "elapsed_seconds": 8.794,
+          "cache_hit": false
+        },
+        "playback": {
+          "elapsed_seconds": 0.423,
+          "cache_hit": false
+        },
+        "ocr": {
+          "elapsed_seconds": 0.834,
+          "status": "complete",
+          "cache_hits": 0
+        }
+      },
+      "ocr_counts": null,
+      "texts": [
+        "강의 시연 테스트\n오늘의 주제:함수와 미분\nLecture demo: function and derivative\nf(x) = x*×f (x) = 2x"
+      ],
+      "page_count": 1
+    }
+  ]
+}

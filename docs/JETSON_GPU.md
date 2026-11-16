@@ -1,9 +1,9 @@
 # Jetson Orin NX GPU 추론
 
-JetPack 5.1.3 / L4T R35.5.0 / CUDA 11.4 / TensorRT 8.5.2.2에서 사람 Segmentation을 CUDA로 실행하는 경로를 구현했습니다. 앱은 Python 3.11, GPU 서비스는 NVIDIA 컨테이너의 Python 3.8 바인딩을 사용합니다. 앱이 lossless PNG 프레임을 내부 HTTP로 전달하고 GPU 서비스가 사람 마스크를 반환합니다.
+JetPack 5.1.3 / L4T R35.5.0 / CUDA 11.4 / TensorRT 8.5.2.2에서 사람 Segmentation과 OCR 신경망을 CUDA로 실행하는 경로를 구현했습니다. 앱은 Python 3.11, GPU 서비스는 NVIDIA 컨테이너의 Python 3.8 바인딩을 사용합니다. 앱이 lossless PNG 프레임을 내부 HTTP로 전달하고 GPU 서비스가 사람 마스크를 반환합니다.
 
 - 앱의 `EASYLECTURE_PERSON_URL`이 GPU 서비스를 선택합니다. 응답의 CUDA·TensorRT 실행 정보를 확인하고 모델·엔진 식별자를 분석 캐시에 포함합니다.
-- GPU 서비스는 CUDA 메모리 전송과 TensorRT 실행을 수행합니다. 전처리·마스크 후처리, OpenCV 판서 분석·프레임 합성, OCR은 현재 CPU 실행입니다.
+- GPU 서비스는 CUDA 메모리 전송과 TensorRT 실행을 수행합니다. 전처리·마스크 후처리, OpenCV 판서 분석·프레임 합성, OCR 문자 디코딩은 CPU에서 실행합니다. OCR 검출과 한글·영문 인식 신경망은 `EASYLECTURE_OCR_URL`로 GPU 서비스를 선택합니다.
 - 외부 진단 포트는 Jetson의 loopback `18090`입니다. Compose 앱은 내부 주소 `http://person-gpu:8090`을 사용합니다.
 
 ## 실제 확인
@@ -52,6 +52,7 @@ docker compose -f compose.yaml -f compose.jetson-gpu.yaml up -d --wait app
 
 ```dotenv
 EASYLECTURE_PERSON_URL=http://127.0.0.1:18090
+EASYLECTURE_OCR_URL=http://127.0.0.1:18090
 ```
 
 ## GPU 검사와 비교
@@ -95,3 +96,43 @@ docker run --rm --runtime nvidia --network none \
 ```
 
 관련 로컬 회귀 테스트는 58개가 통과했습니다. 사람 가림·판서 누락·복원의 품질 평가는 GPU 활성화와 별도로 계속 필요합니다.
+
+## OCR GPU 경로와 처리 시간 최적화
+
+GPU 서비스에 `--ocr-models`로 앱과 동일한 OCR 모델 폴더를 전달합니다. Compose에서는 앱의 `app-models` 볼륨을 읽기 전용으로 공유합니다. 준비된 모델만 로드하므로 한글·영문 모델을 추가한 뒤에는 GPU 서비스를 다시 시작해야 합니다.
+
+OCR 검출은 최대 1600×1600, 인식은 높이 48·배치 최대 6·폭 320~2048의 동적 입력을 지원합니다. 범위를 벗어나는 입력은 기존 CPU 세션에서 처리하고 결과의 `ocr.runtime_counts.cpu_shape_fallback_calls`에 기록합니다. GPU 통신·추론 오류는 작업 오류로 전달합니다. 인식 엔진은 문자별 전체 확률 대신 GPU에서 계산한 top-1 인덱스와 점수만 반환하며 기존 RapidOCR CTC 디코더를 유지합니다.
+
+앱은 언어·모델 파일 상태·GPU 엔진 식별자가 같은 OCR 세션을 최대 2개 재사용합니다. 판서 분석에서 이미 계산한 OpenCV 특징을 사람 검증 단계에서도 사용합니다. 전체 화면 ROI이고 원본 너비가 분석 너비 이하이면 복원 단계에서도 같은 특징을 재사용합니다. 선택한 판서 영역에 가림이 없으면 추가 후보 프레임 정합을 생략합니다.
+
+동일 이미지 OCR 비교는 다음 명령으로 실행합니다. 모델 초기화와 warmup 시간은 반복 추론 시간과 별도로 기록합니다.
+
+```bash
+python deploy/gpu/verify_ocr.py --models models/ocr --images board.png \
+  --url http://127.0.0.1:18090 --repeats 5 --out ocr-comparison.json
+```
+
+### OCR와 전체 처리 측정
+
+Orin NX 16GB·MAXN·JetPack 5.1.3에서 직접 만든 1280×720 합성 판서를 사용했습니다. CPU는 ONNX Runtime 4스레드, GPU OCR 검출·인식은 모두 FP32이며 TF32를 비활성화했습니다. FP16 검출에서는 수식 영역이 1픽셀 이동하며 인식 문자가 달라져 FP32를 선택했습니다.
+
+| OCR 언어 | CPU 중앙값 | GPU 서비스 중앙값 |
+|---|---:|---:|
+| 한글 | 614.6ms | 175.8ms |
+| 영문 | 1501.1ms | 239.8ms |
+
+출처는 `experiments/gpu-orin/ocr-benchmark-fp32.json`입니다. 각 엔진 초기화와 1회 warmup 후 같은 이미지로 5회 반복했으며 전처리·HTTP·문자 디코딩을 포함합니다. 두 언어 모두 CPU/GPU 문자열이 일치했고 GPU 경로의 CPU 우회는 0회였습니다. 합성 판서에 대한 결과이며 수기 판서의 인식 정확도 측정은 추가로 필요합니다.
+
+같은 판서를 6초·10fps 영상으로 만든 전체 처리 비교는 `experiments/gpu-orin/pipeline-before.json`, `pipeline-after.json`에 기록했습니다. 매번 새 영상 캐시로 3회 실행했으며 0.5초 샘플링·사람 Segmentation·판서 복원·브라우저 영상 변환·한글 OCR을 포함하고 중간 장면 진단 복원은 생략했습니다.
+
+| 항목 | 기존 | 변경 후 |
+|---|---:|---:|
+| 첫 작업 전체 시간 | 14.659초 | 4.596초 |
+| 3회 전체 시간 중앙값 | 13.687초 | 3.548초 |
+| 판서 페이지 분석 중앙값 | 1.700초 | 0.563초 |
+| 판서 복원 중앙값 | 8.891초 | 0.472초 |
+| OCR 단계 중앙값 | 0.834초 | 0.246초 |
+
+페이지 수와 인식 문자열이 동일했습니다. 변경 후 각 작업은 OCR GPU 추론 2회·CPU 우회 0회를 기록했습니다. 이 입력은 사람이 없는 정지 판서여서 가림 없는 선택 프레임의 조기 반환 효과가 큽니다. 실제 강의 길이·장면 전환·가림 빈도에 따른 전체 처리 시간은 별도 측정이 필요합니다.
+
+공개 TIB 강의의 기존 검증 프레임 3개에서도 각 1회 warmup 후 이미지당 2회 반복했습니다. CPU/GPU 문자열은 두 언어 모두 일치했고 CPU 우회는 0회였습니다. OCR 왕복 중앙값은 한글 177.1→82.1ms, 영문 552.2→100.9ms였습니다. 출처는 `experiments/gpu-orin/ocr-public-frames.json`이며 정답 전사와의 정확도 비교는 수행하지 않았습니다.

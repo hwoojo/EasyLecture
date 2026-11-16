@@ -1,4 +1,4 @@
-"""Person-mask client for a private Jetson TensorRT worker."""
+"""Person-mask and OCR clients for a private Jetson TensorRT worker."""
 import json
 import urllib.request
 
@@ -26,3 +26,74 @@ class RemotePerson:
         if mask is None or mask.shape != image.shape[:2]:
             raise ValueError('GPU worker returned an invalid mask shape')
         return mask > 0
+
+
+class CTCTop1:
+    """Compact TensorRT top-1 outputs consumed by RapidOCR's CTC decoder."""
+    def __init__(self, indices, scores):
+        self.indices = np.asarray(indices)
+        self.scores = np.asarray(scores)
+        if self.indices.ndim != 2 or self.indices.shape != self.scores.shape:
+            raise ValueError('Invalid CTC output dimensions')
+        if self.indices.dtype.kind not in 'iu' or (self.indices < 0).any() or not np.isfinite(self.scores).all():
+            raise ValueError('Invalid CTC output values')
+
+    def argmax(self, axis):
+        if axis != 2:
+            raise ValueError('CTC class axis must be 2')
+        return self.indices
+
+    def max(self, axis):
+        if axis != 2:
+            raise ValueError('CTC class axis must be 2')
+        return self.scores
+
+
+class RemoteOCRSession:
+    """Execute network layers on TensorRT while RapidOCR keeps its text decoding."""
+    def __init__(self, base_url, name, fallback, identity, timeout=60):
+        self.base_url = base_url.rstrip('/')
+        self.name = name
+        self.fallback = fallback
+        self.identity = identity
+        self.timeout = timeout
+        self.gpu_calls = 0
+        self.cpu_fallback_calls = 0
+
+    def __getattr__(self, name):
+        return getattr(self.fallback, name)
+
+    def __call__(self, tensor):
+        import io
+        import urllib.error
+        profile = self.identity.get('profile')
+        if profile:
+            minimum, _, maximum = profile
+            if len(tensor.shape) != len(minimum) or any(size < low or size > high for size, low, high
+                                                       in zip(tensor.shape, minimum, maximum)):
+                self.cpu_fallback_calls += 1
+                return self.fallback(tensor)
+        payload = io.BytesIO()
+        np.save(payload, np.ascontiguousarray(tensor, dtype=np.float32), allow_pickle=False)
+        request = urllib.request.Request(self.base_url + '/ocr/' + self.name,
+                                         data=payload.getvalue(),
+                                         headers={'Content-Type': 'application/octet-stream'}, method='POST')
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                result = np.load(io.BytesIO(response.read()), allow_pickle=False)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 409:
+                detail = json.loads(exc.read())
+                if detail.get('error') == 'shape_outside_profile':
+                    self.cpu_fallback_calls += 1
+                    return self.fallback(tensor)
+            raise
+        self.gpu_calls += 1
+        if self.name.startswith('rec-'):
+            try:
+                return CTCTop1(result['indices'], result['scores'])
+            finally:
+                result.close()
+        if result.ndim != 4 or result.shape[0] != tensor.shape[0]:
+            raise ValueError('GPU worker returned an invalid detection tensor')
+        return result

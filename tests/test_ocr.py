@@ -101,3 +101,18 @@ def test_snapshot_preserves_baseline(tmp_path, monkeypatch):
     assert read(tmp_path / "after/manifest.json")["ocr"]["status"] == "complete"
     with pytest.raises(ValueError):
         annotate_record(root, output=tmp_path / "after")
+
+
+def test_ocr_elapsed_includes_all_pages(tmp_path):
+    import time
+    class SlowEngine(Engine):
+        def __call__(self, image):
+            time.sleep(.025)
+            return super().__call__(image)
+    root = tmp_path / 'two-pages'
+    manifest = record(root)
+    manifest['board_pages'].append(dict(id='p2', selected_frame_id='f1'))
+    manifest['page_reconstructions'].append(dict(board_page_id='p2', image='b.png', source_frame_ids=['f1'], provenance=None))
+    result = recognize_pages(root, manifest, engine=SlowEngine())
+    assert result['inference_pages'] == 2
+    assert result['elapsed_seconds'] >= sum(page['elapsed_seconds'] for page in result['pages']) - .003

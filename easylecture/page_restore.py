@@ -399,7 +399,7 @@ def restore_page(root, folder, page, frames, config, policy=None, states=(), con
     return result
 
 
-def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress=None, *, ink_observation=None, scene_detector=None):
+def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress=None, *, ink_observation=None, scene_detector=None, feature_observation=None):
     by_id={f['id']:f for f in frames};results=[]
     contexts=scene_context(root,folder,states,by_id,config) if config.reconstruction and states and not all(p.get('analysis_board_mask') for p in pages) else {}
     for i,page in enumerate(pages):
@@ -409,7 +409,8 @@ def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress
             try:
                 if scene_detector is not None and config.reconstruction:
                     from .scene_recovery import recover_page_scene
-                    result=recover_page_scene(root,folder,page,by_id,config,scene_detector)
+                    result=recover_page_scene(root,folder,page,by_id,config,scene_detector,
+                                              feature_observation=feature_observation)
                 else:
                     result=restore_page(root,folder,page,by_id,config,policy,states,contexts.get(page['scene']),
                                         ink_observation=ink_observation)

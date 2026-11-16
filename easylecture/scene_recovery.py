@@ -109,7 +109,7 @@ def register_candidate(base, donor, base_occlusion, donor_occlusion):
     return transform.astype('float32')
 
 
-def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=48):
+def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=48, feature_observation=None):
     """Application adapter: search within the page, register, then compose."""
     from .storage import write
     from .vision import measure_features
@@ -127,7 +127,9 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
         image=cv2.imread(str(root/frames[fid]['image']))
         if image is None:raise ValueError(f'Unreadable source {fid}')
         h,w=image.shape[:2]
-        features=measure_features(image,config.board)
+        features = feature_observation(fid, image) if feature_observation is not None else None
+        if features is None:
+            features = measure_features(image, config.board)
         person=cv2.dilate(detector(image).astype('uint8'),np.ones((9,9),np.uint8)).astype(bool)|features['foreground']
         ink=features['ink'];valid=np.ones((h,w),bool)
         transform=np.eye(2,3,dtype='float32')
@@ -140,6 +142,10 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
                 return cv2.warpAffine(mask.astype('uint8'),transform,(w,h),flags=cv2.INTER_NEAREST|cv2.WARP_INVERSE_MAP,borderValue=border).astype(bool)
             person=warp_mask(person,1);ink=warp_mask(ink);valid=warp_mask(valid)
         packed.append(dict(id=fid,image=image,person=person,ink=ink,valid=valid));transforms[fid]=transform.tolist()
+        if fid == selected_id:
+            from .vision import crop
+            if not crop(person.astype('uint8'), config.roi).any():
+                break
     h,w=packed[0]['image'].shape[:2];board=np.zeros((h,w),bool)
     x,y,rw,rh=config.roi;board[int(y*h):int((y+rh)*h),int(x*w):int((x+rw)*w)]=True
     result=recover_scene(packed,selected_id,board)

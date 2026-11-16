@@ -1,0 +1,169 @@
+{
+  "conditions": {
+    "fixture": "6-second 1280x720 10fps synthetic printed whiteboard",
+    "board": "whiteboard",
+    "sample_seconds": 0.5,
+    "playback": true,
+    "ocr_language": "ko",
+    "fresh_video_cache": true,
+    "repeats": 3
+  },
+  "rows": [
+    {
+      "root": "/tmp/easylecture-ocr-bench-r8_reyc2",
+      "elapsed_seconds": 4.596,
+      "timings": {
+        "input": {
+          "elapsed_seconds": 0.006,
+          "cache_hit": false
+        },
+        "decode": {
+          "elapsed_seconds": 0.213,
+          "cache_hit": false
+        },
+        "analysis": {
+          "elapsed_seconds": 1.703,
+          "cache_hit": false
+        },
+        "pages": {
+          "elapsed_seconds": 0.595,
+          "cache_hit": false
+        },
+        "transcript": {
+          "elapsed_seconds": 0.0,
+          "status": "skipped"
+        },
+        "reconstruction": {
+          "elapsed_seconds": 0.0,
+          "cache_hit": false,
+          "status": "skipped"
+        },
+        "page-restoration": {
+          "elapsed_seconds": 0.507,
+          "cache_hit": false
+        },
+        "playback": {
+          "elapsed_seconds": 0.393,
+          "cache_hit": false
+        },
+        "ocr": {
+          "elapsed_seconds": 1.166,
+          "status": "complete",
+          "cache_hits": 0
+        }
+      },
+      "ocr_counts": {
+        "gpu_calls": 2,
+        "cpu_shape_fallback_calls": 0
+      },
+      "texts": [
+        "강의 시연 테스트\n오늘의 주제:함수와 미분\nLecture demo: function and derivative\nf(x) = x*×f (x) = 2x"
+      ],
+      "page_count": 1
+    },
+    {
+      "root": "/tmp/easylecture-ocr-bench-j_bprsmm",
+      "elapsed_seconds": 3.525,
+      "timings": {
+        "input": {
+          "elapsed_seconds": 0.004,
+          "cache_hit": false
+        },
+        "decode": {
+          "elapsed_seconds": 0.208,
+          "cache_hit": false
+        },
+        "analysis": {
+          "elapsed_seconds": 1.647,
+          "cache_hit": false
+        },
+        "pages": {
+          "elapsed_seconds": 0.563,
+          "cache_hit": false
+        },
+        "transcript": {
+          "elapsed_seconds": 0.0,
+          "status": "skipped"
+        },
+        "reconstruction": {
+          "elapsed_seconds": 0.0,
+          "cache_hit": false,
+          "status": "skipped"
+        },
+        "page-restoration": {
+          "elapsed_seconds": 0.472,
+          "cache_hit": false
+        },
+        "playback": {
+          "elapsed_seconds": 0.397,
+          "cache_hit": false
+        },
+        "ocr": {
+          "elapsed_seconds": 0.23,
+          "status": "complete",
+          "cache_hits": 0
+        }
+      },
+      "ocr_counts": {
+        "gpu_calls": 2,
+        "cpu_shape_fallback_calls": 0
+      },
+      "texts": [
+        "강의 시연 테스트\n오늘의 주제:함수와 미분\nLecture demo: function and derivative\nf(x) = x*×f (x) = 2x"
+      ],
+      "page_count": 1
+    },
+    {
+      "root": "/tmp/easylecture-ocr-bench-hs3enkxb",
+      "elapsed_seconds": 3.548,
+      "timings": {
+        "input": {
+          "elapsed_seconds": 0.004,
+          "cache_hit": false
+        },
+        "decode": {
+          "elapsed_seconds": 0.209,
+          "cache_hit": false
+        },
+        "analysis": {
+          "elapsed_seconds": 1.639,
+          "cache_hit": false
+        },
+        "pages": {
+          "elapsed_seconds": 0.563,
+          "cache_hit": false
+        },
+        "transcript": {
+          "elapsed_seconds": 0.0,
+          "status": "skipped"
+        },
+        "reconstruction": {
+          "elapsed_seconds": 0.0,
+          "cache_hit": false,
+          "status": "skipped"
+        },
+        "page-restoration": {
+          "elapsed_seconds": 0.469,
+          "cache_hit": false
+        },
+        "playback": {
+          "elapsed_seconds": 0.413,
+          "cache_hit": false
+        },
+        "ocr": {
+          "elapsed_seconds": 0.246,
+          "status": "complete",
+          "cache_hits": 0
+        }
+      },
+      "ocr_counts": {
+        "gpu_calls": 2,
+        "cpu_shape_fallback_calls": 0
+      },
+      "texts": [
+        "강의 시연 테스트\n오늘의 주제:함수와 미분\nLecture demo: function and derivative\nf(x) = x*×f (x) = 2x"
+      ],
+      "page_count": 1
+    }
+  ]
+}

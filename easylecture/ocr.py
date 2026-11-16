@@ -1,6 +1,7 @@
 """C: local text OCR with native image coordinates and immutable evidence files."""
 from dataclasses import asdict, dataclass
 from importlib.metadata import version
+from functools import lru_cache
 import math
 import os
 from pathlib import Path
@@ -114,6 +115,33 @@ class RapidEngine:
         self.identity["parameters"] = {k: getattr(v, "value", v) for k, v in params.items()
                                        if not k.endswith(("model_path", "rec_keys_path"))}
         self.engine = RapidOCR(params=params)
+        self.remote_sessions = []
+        url = os.environ.get('EASYLECTURE_OCR_URL')
+        if url:
+            import json
+            from .gpu_client import RemoteOCRSession
+            with urllib.request.urlopen(url.rstrip('/') + '/health', timeout=5) as response:
+                worker = json.load(response)['identity']
+            if worker.get('backend') != 'tensorrt' or worker.get('device') != 'cuda:0':
+                raise RuntimeError('OCR worker did not confirm TensorRT CUDA execution')
+            det = self.engine._load_det_model()
+            rec = self.engine._load_rec_model()
+            selected = {}
+            for name, component, task in [('det', det, 'det'), ('rec-' + config.language, rec, 'rec')]:
+                identity = worker.get('ocr_models', {}).get(name)
+                if identity is None or identity['onnx_sha256'] != self.identity['files'][task]['sha256']:
+                    raise RuntimeError('GPU OCR model is missing or its SHA-256 differs: ' + name)
+                session = RemoteOCRSession(url, name, component.session, identity)
+                component.session = session
+                self.remote_sessions.append(session)
+                selected[name] = identity
+            self.identity.update(runtime='tensorrt-remote', runtime_version=worker['tensorrt'], remote_models=selected,
+                                 worker_implementation=worker['implementation_sha256'],
+                                 cpu_fallback='inputs outside TensorRT shape profiles')
+
+    def runtime_counts(self):
+        return dict(gpu_calls=sum(session.gpu_calls for session in self.remote_sessions),
+                    cpu_shape_fallback_calls=sum(session.cpu_fallback_calls for session in self.remote_sessions))
 
     def __call__(self, image):
         result = self.engine(image, use_cls=False)
@@ -121,6 +149,32 @@ class RapidEngine:
             return []
         return [dict(polygon=np.asarray(box).tolist(), text=text, score=float(score))
                 for box, text, score in zip(result.boxes, result.txts, result.scores)]
+
+
+@lru_cache(maxsize=2)
+def _cached_engine(config, root, model_state, url, worker_identity):
+    return RapidEngine(config, directory=root)
+
+
+def get_engine(config):
+    """Reuse loaded models while file versions and the remote runtime stay equal."""
+    import json
+    root = models_dir()
+    index = root / (config.language + '.json')
+    if not index.exists():
+        return RapidEngine(config, directory=root)
+    manifest = read(index)
+    files = [index] + [root / item['path'] for item in manifest['files'].values()]
+    state = []
+    for path in files:
+        stat = path.stat()
+        state.append((str(path), stat.st_size, stat.st_mtime_ns, stat.st_ino))
+    url = os.environ.get('EASYLECTURE_OCR_URL')
+    worker = None
+    if url:
+        with urllib.request.urlopen(url.rstrip('/') + '/health', timeout=5) as response:
+            worker = json.dumps(json.load(response)['identity'], sort_keys=True)
+    return _cached_engine(config, str(root), tuple(state), url, worker)
 
 
 def _path(root, name):
@@ -135,7 +189,8 @@ def recognize_pages(root, manifest, config=None, progress=None, force=False, eng
     root = Path(root).resolve()
     config = (config or OCRConfig()).validate()
     report = progress or (lambda message: None)
-    engine = engine or RapidEngine(config)
+    engine = engine or get_engine(config)
+    initial_counts = engine.runtime_counts() if hasattr(engine, "runtime_counts") else {}
     frames = {f["id"]: f for f in manifest["source_frames"]}
     restores = {r["board_page_id"]: r for r in manifest.get("page_reconstructions", [])}
     pages = manifest.get("board_pages", [])
@@ -165,7 +220,7 @@ def recognize_pages(root, manifest, config=None, progress=None, force=False, eng
                 outputs.append(cached)
                 cache_hits += 1
                 continue
-        started = time.monotonic()
+        page_started = time.monotonic()
         folder.mkdir(parents=True, exist_ok=True)
         image = cv2.imread(str(input_path))
         if image is None:
@@ -221,13 +276,15 @@ def recognize_pages(root, manifest, config=None, progress=None, force=False, eng
                       engine=engine.identity, config=asdict(config), algorithm_version=OCR_VERSION,
                       regions=regions, text=text_value, overlay=relative("regions.jpg"),
                       text_file=relative("text.txt"), json_file=relative("result.json"),
-                      raw_file=relative("raw.json"), elapsed_seconds=round(time.monotonic()-started, 3))
+                      raw_file=relative("raw.json"), elapsed_seconds=round(time.monotonic()-page_started, 3))
         result["artifacts"] = [result[k] for k in ("overlay", "text_file", "json_file", "raw_file")] + [r["image"] for r in regions]
         write(checkpoint, result)
         outputs.append(result)
+    final_counts = engine.runtime_counts() if hasattr(engine, "runtime_counts") else {}
+    runtime_counts = {name: count - initial_counts.get(name, 0) for name, count in final_counts.items()}
     return dict(status="complete", language=config.language, version=OCR_VERSION, pages=outputs,
                 elapsed_seconds=round(time.monotonic()-started, 3), cache_hits=cache_hits,
-                inference_pages=len(outputs)-cache_hits)
+                inference_pages=len(outputs)-cache_hits, runtime_counts=runtime_counts)
 
 
 def annotate_record(record, config=None, output=None, progress=None, force=False):

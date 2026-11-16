@@ -195,7 +195,9 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
     def restore_accumulated(folder):
         options = {}
         if scene_key and config.reconstruction:
-            options['scene_detector']=detect_person
+            from .pages import opencv_feature_reader
+            options['scene_detector'] = detect_person
+            options['feature_observation'] = opencv_feature_reader(root, frames, config)
         if ink_signature is not None and config.reconstruction and pages:
             import numpy as np
 

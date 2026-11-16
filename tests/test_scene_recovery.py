@@ -126,3 +126,25 @@ def test_person_observation_has_its_own_cache_and_excludes_actor_ink(tmp_path):
     assert calls==['f']
     observations(tmp_path,tmp_path,frames,config,person_observation=person,person_signature='model-two')
     assert calls==['f','f']
+
+
+def test_person_observation_reuses_saved_opencv_measurements(tmp_path, monkeypatch):
+    import easylecture.pages as pages
+    from easylecture.vision import Config
+    image = np.full((100, 200, 3), 230, np.uint8)
+    cv2.putText(image, 'TEST', (20, 65), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 2)
+    cv2.imwrite(str(tmp_path / 'frame.png'), image)
+    frames = [dict(id='f', image='frame.png', time=0.)]
+    config = Config(board='whiteboard')
+    baseline = pages.observations(tmp_path, tmp_path, frames, config)
+    def forbidden(*args, **kwargs):
+        raise AssertionError('OpenCV features were recomputed')
+    monkeypatch.setattr(pages, 'measure_features', forbidden)
+    observed = pages.observations(tmp_path, tmp_path, frames, config,
+        person_observation=lambda fid, image, shape: np.zeros(shape, bool), person_signature='gpu-model')
+    assert np.array_equal(baseline['ink'], observed['ink'])
+    assert np.array_equal(baseline['mask'], observed['mask'])
+    reader = pages.opencv_feature_reader(tmp_path, frames, config)
+    assert reader('f', image)['ink'].shape == image.shape[:2]
+    cropped = Config(board='whiteboard', roi=(.1, 0., .9, 1.))
+    assert pages.opencv_feature_reader(tmp_path, frames, cropped)('f', image) is None

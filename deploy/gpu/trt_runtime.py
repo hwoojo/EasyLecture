@@ -1,4 +1,4 @@
-"""TensorRT 8.5 static-shape inference using the CUDA Runtime API.
+"""TensorRT 8.5 static/dynamic inference using the CUDA Runtime API.
 
 Compatible with the Python 3.8 bindings shipped with JetPack 5.
 """
@@ -28,26 +28,57 @@ class TensorRTModel:
                                              ctypes.c_size_t, ctypes.c_int, ctypes.c_void_p]
         self.stream = ctypes.c_void_p()
         self._check(self.cuda.cudaStreamCreate(ctypes.byref(self.stream)))
-        self.buffers = []
-        self.pointers = []
-        self.inputs = []
+        self.current_shape = None
+        self.buffers = [None] * self.engine.num_bindings
+        self.pointers = [None] * self.engine.num_bindings
+        self.capacity = [0] * self.engine.num_bindings
+        self.storage = [None] * self.engine.num_bindings
+        self.inputs = [index for index in range(self.engine.num_bindings)
+                       if self.engine.binding_is_input(index)]
         try:
-            for index in range(self.engine.num_bindings):
-                shape = tuple(self.engine.get_binding_shape(index))
-                if any(size <= 0 for size in shape):
-                    raise ValueError('Export a static-shape ONNX model for this runtime')
-                array = np.empty(shape, dtype=trt.nptype(self.engine.get_binding_dtype(index)))
-                pointer = ctypes.c_void_p()
-                self._check(self.cuda.cudaMalloc(ctypes.byref(pointer), array.nbytes))
-                self.buffers.append(array)
-                self.pointers.append(pointer.value)
-                if self.engine.binding_is_input(index):
-                    self.inputs.append(index)
             if len(self.inputs) != 1:
                 raise ValueError('Expected one image input')
+            self.input_shape = tuple(self.engine.get_binding_shape(self.inputs[0]))
+            self.dynamic = any(size <= 0 for size in self.input_shape)
+            self.profile = self.engine.get_profile_shape(0, self.inputs[0]) if self.dynamic else None
+            if not self.dynamic:
+                self._prepare(self.input_shape)
         except Exception:
             self.close()
             raise
+
+    def supports(self, shape):
+        if not self.dynamic:
+            return tuple(shape) == self.input_shape
+        minimum, _, maximum = self.profile
+        return len(shape) == len(minimum) and all(low <= size <= high for size, low, high
+                                                in zip(shape, minimum, maximum))
+
+    def _prepare(self, shape):
+        shape = tuple(shape)
+        if self.current_shape == shape:
+            return
+        if not self.supports(shape):
+            raise ValueError('Input shape is outside the engine profile')
+        if self.dynamic and not self.context.set_binding_shape(self.inputs[0], tuple(shape)):
+            raise ValueError('TensorRT rejected the input shape')
+        for index in range(self.engine.num_bindings):
+            binding_shape = tuple(self.context.get_binding_shape(index))
+            if any(size <= 0 for size in binding_shape):
+                raise ValueError('An output shape could not be resolved')
+            dtype = trt.nptype(self.engine.get_binding_dtype(index))
+            count = int(np.prod(binding_shape))
+            size = count * np.dtype(dtype).itemsize
+            if size > self.capacity[index]:
+                pointer = ctypes.c_void_p()
+                self._check(self.cuda.cudaMalloc(ctypes.byref(pointer), size))
+                if self.pointers[index] is not None:
+                    self._check(self.cuda.cudaFree(self.pointers[index]))
+                self.pointers[index] = pointer.value
+                self.capacity[index] = size
+                self.storage[index] = np.empty(count, dtype=dtype)
+            self.buffers[index] = self.storage[index][:count].reshape(binding_shape)
+        self.current_shape = shape
 
     @staticmethod
     def _check(code):
@@ -56,9 +87,8 @@ class TensorRTModel:
 
     def __call__(self, tensor):
         index = self.inputs[0]
+        self._prepare(tensor.shape)
         target = self.buffers[index]
-        if tensor.shape != target.shape:
-            raise ValueError('Input shape {} does not match {}'.format(tensor.shape, target.shape))
         np.copyto(target, tensor, casting='same_kind')
         self._check(self.cuda.cudaMemcpyAsync(self.pointers[index], target.ctypes.data,
                                               target.nbytes, 1, self.stream))
@@ -76,14 +106,15 @@ class TensorRTModel:
 
     def close(self):
         for pointer in getattr(self, 'pointers', []):
-            self.cuda.cudaFree(pointer)
+            if pointer is not None:
+                self.cuda.cudaFree(pointer)
         self.pointers = []
         if getattr(self, 'stream', None) and self.stream.value:
             self.cuda.cudaStreamDestroy(self.stream)
             self.stream = ctypes.c_void_p()
 
 
-def build_engine(onnx_path, engine_path, fp16=True):
+def build_engine(onnx_path, engine_path, fp16=True, profile=None, ctc=False):
     """Engines must be built on the target Jetson/TensorRT version."""
     logger = trt.Logger(trt.Logger.WARNING)
     builder = trt.Builder(logger)
@@ -91,12 +122,28 @@ def build_engine(onnx_path, engine_path, fp16=True):
     parser = trt.OnnxParser(network, logger)
     if not parser.parse(Path(onnx_path).read_bytes()):
         raise RuntimeError('\n'.join(str(parser.get_error(i)) for i in range(parser.num_errors)))
+    if ctc:
+        probabilities = network.get_output(0)
+        top = network.add_topk(probabilities, trt.TopKOperation.MAX, 1, 1 << 2)
+        if top is None:
+            raise RuntimeError('TensorRT could not add CTC top-1 reduction')
+        network.unmark_output(probabilities)
+        for index, name in enumerate(('ctc_scores', 'ctc_indices')):
+            tensor = top.get_output(index)
+            tensor.name = name
+            network.mark_output(tensor)
     config = builder.create_builder_config()
     config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 1024 * 1024 * 1024)
+    if profile is not None:
+        shape_profile = builder.create_optimization_profile()
+        shape_profile.set_shape(network.get_input(0).name, *profile)
+        config.add_optimization_profile(shape_profile)
     if fp16:
         if not builder.platform_has_fast_fp16:
             raise RuntimeError('This GPU does not provide fast FP16')
         config.set_flag(trt.BuilderFlag.FP16)
+    else:
+        config.clear_flag(trt.BuilderFlag.TF32)
     engine = builder.build_serialized_network(network, config)
     if engine is None:
         raise RuntimeError('TensorRT engine build failed')

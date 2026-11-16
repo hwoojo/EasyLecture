@@ -3,6 +3,7 @@ services:
   app:
     environment:
       EASYLECTURE_PERSON_URL: http://person-gpu:8090
+      EASYLECTURE_OCR_URL: http://person-gpu:8090
     depends_on:
       person-gpu:
         condition: service_healthy
@@ -18,6 +19,8 @@ services:
     volumes:
       - ${EASYLECTURE_GPU_MODELS:-./models/segmentation}:/models:ro,z
       - gpu-engines:/engines
+      - app-models:/ocr-store:ro
+    command: ["--onnx", "/models/yolo26n-seg.onnx", "--engine", "/engines/person-fp16.engine", "--ocr-models", "/ocr-store/ocr"]
     ports:
       - "127.0.0.1:${EASYLECTURE_GPU_PORT:-18090}:8090"
     environment:
