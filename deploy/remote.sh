@@ -41,11 +41,21 @@ if rg_placeholder=$(sed -n '/your-demo\|YOUR_NGROK_AUTHTOKEN/p' "$config/service
 fi
 ngrok_bin=$(command -v ngrok) || { echo 'Install the ngrok ARM64 agent first.' >&2; exit 1; }
 [[ "$ngrok_bin" =~ ^[a-zA-Z0-9_./-]+$ ]] || exit 2
-"$ngrok_bin" config check --config "$config/ngrok.yml"
-command -v ffmpeg >/dev/null
-command -v ffprobe >/dev/null
+required_commands=(ffmpeg ffprobe)
 if [[ "$action" == activate ]]; then
   python_bin=${3:-python3.11}
+  required_commands+=("$python_bin")
+fi
+missing=0
+for required in "${required_commands[@]}"; do
+  if ! command -v "$required" >/dev/null; then
+    echo "Required executable not found: $required. Install it and retry deployment." >&2
+    missing=1
+  fi
+done
+(( missing == 0 )) || exit 1
+"$ngrok_bin" config check --config "$config/ngrok.yml"
+if [[ "$action" == activate ]]; then
   extras=${4:-ocr}
   "$python_bin" -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
   "$python_bin" -m venv "$next/.venv"
@@ -62,7 +72,10 @@ pathlib.Path(root, 'deployment.json').write_text(json.dumps(metadata, indent=2) 
 PY
 fi
 [[ -x "$next/.venv/bin/python" ]] || { echo 'Release environment missing.' >&2; exit 1; }
-previous=$(readlink -f "$root/current" || true)
+previous=''
+if [[ -e "$root/current" ]]; then
+  previous=$(readlink -f "$root/current" || true)
+fi
 if systemctl --user is-active --quiet easylecture; then
   "$root/current/.venv/bin/python" "$root/current/deploy/probe.py" idle
 fi

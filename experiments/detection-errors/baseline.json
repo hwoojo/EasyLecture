@@ -1,0 +1,1249 @@
+{
+  "conditions": {
+    "input": "frozen current-evaluation snapshots; no fresh video inference",
+    "truth": "AccessMath keyframe ink masks; annotated invalid regions excluded",
+    "tolerance_pixels": 3,
+    "prediction": "OpenCV blackhat 31x31 ellipse, thresholds 10/20/30",
+    "limitation": "pixel ink errors, not OCR word errors or temporal page boundary errors; completed pages can include later writing"
+  },
+  "summary": [
+    {
+      "lecture": "lecture01",
+      "output": "source",
+      "threshold": 10,
+      "snapshots": 3,
+      "false_positive_pixels": 12668,
+      "false_negative_pixels": 801,
+      "predicted_pixels": 218393,
+      "gt_pixels": 172866,
+      "precision": 0.9419944778449859,
+      "recall": 0.9953663531290132
+    },
+    {
+      "lecture": "lecture01",
+      "output": "source",
+      "threshold": 20,
+      "snapshots": 3,
+      "false_positive_pixels": 10479,
+      "false_negative_pixels": 11718,
+      "predicted_pixels": 144945,
+      "gt_pixels": 172866,
+      "precision": 0.9277036117147883,
+      "recall": 0.9322133907188227
+    },
+    {
+      "lecture": "lecture01",
+      "output": "source",
+      "threshold": 30,
+      "snapshots": 3,
+      "false_positive_pixels": 8781,
+      "false_negative_pixels": 35078,
+      "predicted_pixels": 87342,
+      "gt_pixels": 172866,
+      "precision": 0.899464175310847,
+      "recall": 0.7970798190505941
+    },
+    {
+      "lecture": "lecture01",
+      "output": "restored",
+      "threshold": 10,
+      "snapshots": 3,
+      "false_positive_pixels": 12668,
+      "false_negative_pixels": 801,
+      "predicted_pixels": 218393,
+      "gt_pixels": 172866,
+      "precision": 0.9419944778449859,
+      "recall": 0.9953663531290132
+    },
+    {
+      "lecture": "lecture01",
+      "output": "restored",
+      "threshold": 20,
+      "snapshots": 3,
+      "false_positive_pixels": 10479,
+      "false_negative_pixels": 11718,
+      "predicted_pixels": 144945,
+      "gt_pixels": 172866,
+      "precision": 0.9277036117147883,
+      "recall": 0.9322133907188227
+    },
+    {
+      "lecture": "lecture01",
+      "output": "restored",
+      "threshold": 30,
+      "snapshots": 3,
+      "false_positive_pixels": 8781,
+      "false_negative_pixels": 35078,
+      "predicted_pixels": 87342,
+      "gt_pixels": 172866,
+      "precision": 0.899464175310847,
+      "recall": 0.7970798190505941
+    },
+    {
+      "lecture": "lecture02-testing",
+      "output": "source",
+      "threshold": 10,
+      "snapshots": 10,
+      "false_positive_pixels": 1425,
+      "false_negative_pixels": 68,
+      "predicted_pixels": 805940,
+      "gt_pixels": 536052,
+      "precision": 0.9982318783035958,
+      "recall": 0.9998731466350279
+    },
+    {
+      "lecture": "lecture02-testing",
+      "output": "source",
+      "threshold": 20,
+      "snapshots": 10,
+      "false_positive_pixels": 129,
+      "false_negative_pixels": 1680,
+      "predicted_pixels": 621677,
+      "gt_pixels": 536052,
+      "precision": 0.9997924967467029,
+      "recall": 0.9968659756889257
+    },
+    {
+      "lecture": "lecture02-testing",
+      "output": "source",
+      "threshold": 30,
+      "snapshots": 10,
+      "false_positive_pixels": 29,
+      "false_negative_pixels": 22898,
+      "predicted_pixels": 473520,
+      "gt_pixels": 536052,
+      "precision": 0.9999387565467139,
+      "recall": 0.9572839948363219
+    },
+    {
+      "lecture": "lecture02-testing",
+      "output": "restored",
+      "threshold": 10,
+      "snapshots": 10,
+      "false_positive_pixels": 1425,
+      "false_negative_pixels": 68,
+      "predicted_pixels": 805940,
+      "gt_pixels": 536052,
+      "precision": 0.9982318783035958,
+      "recall": 0.9998731466350279
+    },
+    {
+      "lecture": "lecture02-testing",
+      "output": "restored",
+      "threshold": 20,
+      "snapshots": 10,
+      "false_positive_pixels": 129,
+      "false_negative_pixels": 1680,
+      "predicted_pixels": 621677,
+      "gt_pixels": 536052,
+      "precision": 0.9997924967467029,
+      "recall": 0.9968659756889257
+    },
+    {
+      "lecture": "lecture02-testing",
+      "output": "restored",
+      "threshold": 30,
+      "snapshots": 10,
+      "false_positive_pixels": 29,
+      "false_negative_pixels": 22898,
+      "predicted_pixels": 473520,
+      "gt_pixels": 536052,
+      "precision": 0.9999387565467139,
+      "recall": 0.9572839948363219
+    },
+    {
+      "lecture": "lecture06-additional",
+      "output": "source",
+      "threshold": 10,
+      "snapshots": 4,
+      "false_positive_pixels": 19878,
+      "false_negative_pixels": 59,
+      "predicted_pixels": 416277,
+      "gt_pixels": 280186,
+      "precision": 0.9522481424628313,
+      "recall": 0.9997894255958542
+    },
+    {
+      "lecture": "lecture06-additional",
+      "output": "source",
+      "threshold": 20,
+      "snapshots": 4,
+      "false_positive_pixels": 632,
+      "false_negative_pixels": 10586,
+      "predicted_pixels": 290882,
+      "gt_pixels": 280186,
+      "precision": 0.9978272976670952,
+      "recall": 0.962217955215464
+    },
+    {
+      "lecture": "lecture06-additional",
+      "output": "source",
+      "threshold": 30,
+      "snapshots": 4,
+      "false_positive_pixels": 422,
+      "false_negative_pixels": 27934,
+      "predicted_pixels": 225011,
+      "gt_pixels": 280186,
+      "precision": 0.998124536133789,
+      "recall": 0.9003019422811989
+    },
+    {
+      "lecture": "lecture06-additional",
+      "output": "restored",
+      "threshold": 10,
+      "snapshots": 4,
+      "false_positive_pixels": 19878,
+      "false_negative_pixels": 59,
+      "predicted_pixels": 416277,
+      "gt_pixels": 280186,
+      "precision": 0.9522481424628313,
+      "recall": 0.9997894255958542
+    },
+    {
+      "lecture": "lecture06-additional",
+      "output": "restored",
+      "threshold": 20,
+      "snapshots": 4,
+      "false_positive_pixels": 632,
+      "false_negative_pixels": 10586,
+      "predicted_pixels": 290882,
+      "gt_pixels": 280186,
+      "precision": 0.9978272976670952,
+      "recall": 0.962217955215464
+    },
+    {
+      "lecture": "lecture06-additional",
+      "output": "restored",
+      "threshold": 30,
+      "snapshots": 4,
+      "false_positive_pixels": 422,
+      "false_negative_pixels": 27934,
+      "predicted_pixels": 225011,
+      "gt_pixels": 280186,
+      "precision": 0.998124536133789,
+      "recall": 0.9003019422811989
+    }
+  ],
+  "rows": [
+    {
+      "lecture": "lecture01",
+      "gt_index": 10423,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 4231,
+      "false_negative_pixels": 253,
+      "predicted_pixels": 84906,
+      "gt_pixels": 65491
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 10423,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 3544,
+      "false_negative_pixels": 3614,
+      "predicted_pixels": 57332,
+      "gt_pixels": 65491
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 10423,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 3007,
+      "false_negative_pixels": 11184,
+      "predicted_pixels": 35191,
+      "gt_pixels": 65491
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 10423,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 4231,
+      "false_negative_pixels": 253,
+      "predicted_pixels": 84906,
+      "gt_pixels": 65491
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 10423,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 3544,
+      "false_negative_pixels": 3614,
+      "predicted_pixels": 57332,
+      "gt_pixels": 65491
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 10423,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 3007,
+      "false_negative_pixels": 11184,
+      "predicted_pixels": 35191,
+      "gt_pixels": 65491
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 18212,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 4184,
+      "false_negative_pixels": 292,
+      "predicted_pixels": 64626,
+      "gt_pixels": 52055
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 18212,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 3438,
+      "false_negative_pixels": 3900,
+      "predicted_pixels": 42309,
+      "gt_pixels": 52055
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 18212,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 2858,
+      "false_negative_pixels": 11750,
+      "predicted_pixels": 25080,
+      "gt_pixels": 52055
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 18212,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 4184,
+      "false_negative_pixels": 292,
+      "predicted_pixels": 64626,
+      "gt_pixels": 52055
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 18212,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 3438,
+      "false_negative_pixels": 3900,
+      "predicted_pixels": 42309,
+      "gt_pixels": 52055
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 18212,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 2858,
+      "false_negative_pixels": 11750,
+      "predicted_pixels": 25080,
+      "gt_pixels": 52055
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 21894,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 4253,
+      "false_negative_pixels": 256,
+      "predicted_pixels": 68861,
+      "gt_pixels": 55320
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 21894,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 3497,
+      "false_negative_pixels": 4204,
+      "predicted_pixels": 45304,
+      "gt_pixels": 55320
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 21894,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 2916,
+      "false_negative_pixels": 12144,
+      "predicted_pixels": 27071,
+      "gt_pixels": 55320
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 21894,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 4253,
+      "false_negative_pixels": 256,
+      "predicted_pixels": 68861,
+      "gt_pixels": 55320
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 21894,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 3497,
+      "false_negative_pixels": 4204,
+      "predicted_pixels": 45304,
+      "gt_pixels": 55320
+    },
+    {
+      "lecture": "lecture01",
+      "gt_index": 21894,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 2916,
+      "false_negative_pixels": 12144,
+      "predicted_pixels": 27071,
+      "gt_pixels": 55320
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 4207,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 128,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 51809,
+      "gt_pixels": 33051
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 4207,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 12,
+      "false_negative_pixels": 88,
+      "predicted_pixels": 41625,
+      "gt_pixels": 33051
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 4207,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 1722,
+      "predicted_pixels": 34024,
+      "gt_pixels": 33051
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 4207,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 128,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 51809,
+      "gt_pixels": 33051
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 4207,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 12,
+      "false_negative_pixels": 88,
+      "predicted_pixels": 41625,
+      "gt_pixels": 33051
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 4207,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 1722,
+      "predicted_pixels": 34024,
+      "gt_pixels": 33051
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 13238,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 56,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 63891,
+      "gt_pixels": 46475
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 13238,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 179,
+      "predicted_pixels": 47617,
+      "gt_pixels": 46475
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 13238,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 1,
+      "false_negative_pixels": 3003,
+      "predicted_pixels": 34175,
+      "gt_pixels": 46475
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 13238,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 56,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 63891,
+      "gt_pixels": 46475
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 13238,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 179,
+      "predicted_pixels": 47617,
+      "gt_pixels": 46475
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 13238,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 1,
+      "false_negative_pixels": 3003,
+      "predicted_pixels": 34175,
+      "gt_pixels": 46475
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 15393,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 49,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 64511,
+      "gt_pixels": 45956
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 15393,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 63,
+      "predicted_pixels": 47867,
+      "gt_pixels": 45956
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 15393,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 2660,
+      "predicted_pixels": 34400,
+      "gt_pixels": 45956
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 15393,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 49,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 64511,
+      "gt_pixels": 45956
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 15393,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 63,
+      "predicted_pixels": 47867,
+      "gt_pixels": 45956
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 15393,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 2660,
+      "predicted_pixels": 34400,
+      "gt_pixels": 45956
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 22285,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 65,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 64855,
+      "gt_pixels": 43514
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 22285,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 12,
+      "false_negative_pixels": 43,
+      "predicted_pixels": 49482,
+      "gt_pixels": 43514
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 22285,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 3,
+      "false_negative_pixels": 1730,
+      "predicted_pixels": 36485,
+      "gt_pixels": 43514
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 22285,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 65,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 64855,
+      "gt_pixels": 43514
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 22285,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 12,
+      "false_negative_pixels": 43,
+      "predicted_pixels": 49482,
+      "gt_pixels": 43514
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 22285,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 3,
+      "false_negative_pixels": 1730,
+      "predicted_pixels": 36485,
+      "gt_pixels": 43514
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 33248,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 174,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 64118,
+      "gt_pixels": 43280
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 33248,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 12,
+      "false_negative_pixels": 128,
+      "predicted_pixels": 48426,
+      "gt_pixels": 43280
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 33248,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 1,
+      "false_negative_pixels": 2449,
+      "predicted_pixels": 35284,
+      "gt_pixels": 43280
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 33248,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 174,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 64118,
+      "gt_pixels": 43280
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 33248,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 12,
+      "false_negative_pixels": 128,
+      "predicted_pixels": 48426,
+      "gt_pixels": 43280
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 33248,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 1,
+      "false_negative_pixels": 2449,
+      "predicted_pixels": 35284,
+      "gt_pixels": 43280
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 44601,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 78,
+      "false_negative_pixels": 11,
+      "predicted_pixels": 70015,
+      "gt_pixels": 47622
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 44601,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 416,
+      "predicted_pixels": 53534,
+      "gt_pixels": 47622
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 44601,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 2295,
+      "predicted_pixels": 40085,
+      "gt_pixels": 47622
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 44601,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 78,
+      "false_negative_pixels": 11,
+      "predicted_pixels": 70015,
+      "gt_pixels": 47622
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 44601,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 416,
+      "predicted_pixels": 53534,
+      "gt_pixels": 47622
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 44601,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 2295,
+      "predicted_pixels": 40085,
+      "gt_pixels": 47622
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 46632,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 65,
+      "false_negative_pixels": 53,
+      "predicted_pixels": 77391,
+      "gt_pixels": 51522
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 46632,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 348,
+      "predicted_pixels": 59758,
+      "gt_pixels": 51522
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 46632,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 1949,
+      "predicted_pixels": 45318,
+      "gt_pixels": 51522
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 46632,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 65,
+      "false_negative_pixels": 53,
+      "predicted_pixels": 77391,
+      "gt_pixels": 51522
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 46632,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 348,
+      "predicted_pixels": 59758,
+      "gt_pixels": 51522
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 46632,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 1949,
+      "predicted_pixels": 45318,
+      "gt_pixels": 51522
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 57400,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 179,
+      "false_negative_pixels": 1,
+      "predicted_pixels": 118360,
+      "gt_pixels": 78814
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 57400,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 117,
+      "predicted_pixels": 92827,
+      "gt_pixels": 78814
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 57400,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 2168,
+      "predicted_pixels": 72961,
+      "gt_pixels": 78814
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 57400,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 179,
+      "false_negative_pixels": 1,
+      "predicted_pixels": 118360,
+      "gt_pixels": 78814
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 57400,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 5,
+      "false_negative_pixels": 117,
+      "predicted_pixels": 92827,
+      "gt_pixels": 78814
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 57400,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 0,
+      "false_negative_pixels": 2168,
+      "predicted_pixels": 72961,
+      "gt_pixels": 78814
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 65007,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 379,
+      "false_negative_pixels": 3,
+      "predicted_pixels": 113121,
+      "gt_pixels": 72616
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 65007,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 45,
+      "false_negative_pixels": 119,
+      "predicted_pixels": 90082,
+      "gt_pixels": 72616
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 65007,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 16,
+      "false_negative_pixels": 1883,
+      "predicted_pixels": 72600,
+      "gt_pixels": 72616
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 65007,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 379,
+      "false_negative_pixels": 3,
+      "predicted_pixels": 113121,
+      "gt_pixels": 72616
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 65007,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 45,
+      "false_negative_pixels": 119,
+      "predicted_pixels": 90082,
+      "gt_pixels": 72616
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 65007,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 16,
+      "false_negative_pixels": 1883,
+      "predicted_pixels": 72600,
+      "gt_pixels": 72616
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 77010,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 252,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 117869,
+      "gt_pixels": 73202
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 77010,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 23,
+      "false_negative_pixels": 179,
+      "predicted_pixels": 90459,
+      "gt_pixels": 73202
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 77010,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 8,
+      "false_negative_pixels": 3039,
+      "predicted_pixels": 68188,
+      "gt_pixels": 73202
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 77010,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 252,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 117869,
+      "gt_pixels": 73202
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 77010,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 23,
+      "false_negative_pixels": 179,
+      "predicted_pixels": 90459,
+      "gt_pixels": 73202
+    },
+    {
+      "lecture": "lecture02-testing",
+      "gt_index": 77010,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 8,
+      "false_negative_pixels": 3039,
+      "predicted_pixels": 68188,
+      "gt_pixels": 73202
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 12870,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 5821,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 113586,
+      "gt_pixels": 74516
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 12870,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 15,
+      "false_negative_pixels": 338,
+      "predicted_pixels": 80539,
+      "gt_pixels": 74516
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 12870,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 2,
+      "false_negative_pixels": 4634,
+      "predicted_pixels": 63690,
+      "gt_pixels": 74516
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 12870,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 5821,
+      "false_negative_pixels": 0,
+      "predicted_pixels": 113586,
+      "gt_pixels": 74516
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 12870,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 15,
+      "false_negative_pixels": 338,
+      "predicted_pixels": 80539,
+      "gt_pixels": 74516
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 12870,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 2,
+      "false_negative_pixels": 4634,
+      "predicted_pixels": 63690,
+      "gt_pixels": 74516
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 19222,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 5110,
+      "false_negative_pixels": 2,
+      "predicted_pixels": 108690,
+      "gt_pixels": 74102
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 19222,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 287,
+      "false_negative_pixels": 3058,
+      "predicted_pixels": 75921,
+      "gt_pixels": 74102
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 19222,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 208,
+      "false_negative_pixels": 7704,
+      "predicted_pixels": 58993,
+      "gt_pixels": 74102
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 19222,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 5110,
+      "false_negative_pixels": 2,
+      "predicted_pixels": 108690,
+      "gt_pixels": 74102
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 19222,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 287,
+      "false_negative_pixels": 3058,
+      "predicted_pixels": 75921,
+      "gt_pixels": 74102
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 19222,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 208,
+      "false_negative_pixels": 7704,
+      "predicted_pixels": 58993,
+      "gt_pixels": 74102
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 21028,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 4979,
+      "false_negative_pixels": 19,
+      "predicted_pixels": 94063,
+      "gt_pixels": 62587
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 21028,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 279,
+      "false_negative_pixels": 3506,
+      "predicted_pixels": 64161,
+      "gt_pixels": 62587
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 21028,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 202,
+      "false_negative_pixels": 7976,
+      "predicted_pixels": 49384,
+      "gt_pixels": 62587
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 21028,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 4979,
+      "false_negative_pixels": 19,
+      "predicted_pixels": 94063,
+      "gt_pixels": 62587
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 21028,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 279,
+      "false_negative_pixels": 3506,
+      "predicted_pixels": 64161,
+      "gt_pixels": 62587
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 21028,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 202,
+      "false_negative_pixels": 7976,
+      "predicted_pixels": 49384,
+      "gt_pixels": 62587
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 31330,
+      "output": "source",
+      "threshold": 10,
+      "false_positive_pixels": 3968,
+      "false_negative_pixels": 38,
+      "predicted_pixels": 99938,
+      "gt_pixels": 68981
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 31330,
+      "output": "source",
+      "threshold": 20,
+      "false_positive_pixels": 51,
+      "false_negative_pixels": 3684,
+      "predicted_pixels": 70261,
+      "gt_pixels": 68981
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 31330,
+      "output": "source",
+      "threshold": 30,
+      "false_positive_pixels": 10,
+      "false_negative_pixels": 7620,
+      "predicted_pixels": 52944,
+      "gt_pixels": 68981
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 31330,
+      "output": "restored",
+      "threshold": 10,
+      "false_positive_pixels": 3968,
+      "false_negative_pixels": 38,
+      "predicted_pixels": 99938,
+      "gt_pixels": 68981
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 31330,
+      "output": "restored",
+      "threshold": 20,
+      "false_positive_pixels": 51,
+      "false_negative_pixels": 3684,
+      "predicted_pixels": 70261,
+      "gt_pixels": 68981
+    },
+    {
+      "lecture": "lecture06-additional",
+      "gt_index": 31330,
+      "output": "restored",
+      "threshold": 30,
+      "false_positive_pixels": 10,
+      "false_negative_pixels": 7620,
+      "predicted_pixels": 52944,
+      "gt_pixels": 68981
+    }
+  ]
+}

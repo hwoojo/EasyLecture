@@ -37,6 +37,10 @@ systemctl --user show-environment
 
 Jetson OS의 기본 Python이 3.11 미만이면 먼저 별도 Python을 준비하세요. 이 스크립트는 JetPack, CUDA, OS Python을 변경하지 않습니다. 기본 설치는 OCR을 포함한 CPU 실행이며, Jetson에서 GPU가 필요한 심층 모드는 JetPack·Python에 맞는 PyTorch 설치를 별도로 확인해야 합니다.
 
+Snap으로 설치한 ngrok이 `cannot locate "matchpathcon" executable` 경고 뒤에 `Valid configuration file`을 출력하고 종료 코드가 0이면 설정 검증은 통과한 상태입니다. 이 경우 배포가 이어지지 않으면 `command -v ffmpeg ffprobe python3.11`로 필수 도구도 확인하세요. FFmpeg·ffprobe는 `sudo apt-get install ffmpeg`로 설치하며, 다른 Python 경로를 사용하면 배포 시 `JETSON_PYTHON`을 지정합니다.
+
+`matchpathcon`만 설치해도 Snap ngrok이 `cannot create SELinux context from context string kernel`로 실패할 수 있습니다. 이 오류가 발생한 장비에서는 SELinux 설정을 변경하는 대신 위 공식 다운로드 안내의 ARM64 실행 파일을 설치하고 `command -v ngrok`이 해당 파일을 가리키는지 확인하세요. 사용자 경로인 `~/.local/bin`에 설치했다면 SSH 비대화형 셸의 PATH에도 포함되어야 합니다.
+
 ## 첫 배포
 
 배포 스크립트는 **커밋된 코드만** 전송합니다. `easylecture/`, `pyproject.toml`, `deploy/`, 배포 스크립트에 미커밋 변경이 있으면 중단합니다. 검토한 변경을 커밋한 후 로컬에서 실행합니다.

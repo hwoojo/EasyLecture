@@ -80,3 +80,63 @@ def test_status_logs_and_invalid_inputs(deployment_repo):
         assert run(repo, env, action, 'jetson').returncode == 0
     assert run(repo, env, 'rollback', 'jetson', '../../other').returncode == 2
     assert run(repo, env, 'status', '-oProxyCommand=bad').returncode == 2
+
+
+@pytest.fixture
+def remote_environment(tmp_path):
+    release = '20261116T014531Z-4e7337bd01bc'
+    next_dir = tmp_path / 'easylecture-service/releases' / release / 'deploy'
+    next_dir.mkdir(parents=True)
+    shutil.copy(ROOT / 'deploy/remote.sh', next_dir / 'remote.sh')
+    config = tmp_path / '.config/easylecture'
+    config.mkdir(parents=True)
+    for name in ['service.env', 'ngrok.yml']:
+        (config / name).write_text('configured')
+    bin_dir = tmp_path / 'bin'
+    bin_dir.mkdir()
+    for name in ['mkdir', 'flock', 'sed', 'cp', 'ln', 'readlink']:
+        (bin_dir / name).symlink_to(shutil.which(name))
+    for name, content in [('systemctl', 'exit 0'),
+                          ('ngrok', 'echo unexpected-ngrok-call; exit 0')]:
+        script = bin_dir / name
+        script.write_text('#!/bin/bash\n' + content + '\n')
+        script.chmod(0o755)
+    env = {**os.environ, 'HOME': str(tmp_path), 'PATH': str(bin_dir)}
+    return release, next_dir, bin_dir, env
+
+
+def test_remote_reports_all_missing_dependencies_before_ngrok(remote_environment):
+    release, next_dir, _, env = remote_environment
+    result = subprocess.run(
+        ['/bin/bash', str(next_dir / 'remote.sh'), 'activate', release, 'python3.11'],
+        env=env,
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    for name in ['ffmpeg', 'ffprobe', 'python3.11']:
+        assert f'Required executable not found: {name}.' in result.stderr
+    assert 'unexpected-ngrok-call' not in result.stdout
+
+
+def test_failed_first_release_does_not_restore_a_nonexistent_release(remote_environment):
+    release, next_dir, bin_dir, env = remote_environment
+    # Existing prepared environment; readiness fails after switching current.
+    venv = next_dir.parent / '.venv/bin'
+    venv.mkdir(parents=True)
+    python = venv / 'python'
+    python.write_text('#!/bin/bash\n[[ "$2" != ready ]]\n')
+    python.chmod(0o755)
+    for name in ['ffmpeg', 'ffprobe']:
+        (bin_dir / name).symlink_to('/bin/true')
+    (bin_dir / 'systemctl').write_text(
+        '#!/bin/bash\n[[ "$*" != *is-active* ]]\n')
+    for name in ['easylecture.service', 'easylecture-ngrok.service']:
+        (next_dir / name).write_text('fixture')
+    result = subprocess.run(
+        ['/bin/bash', str(next_dir / 'remote.sh'), 'rollback', release],
+        env=env, capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    assert 'Restored previous release' not in result.stderr
+    current = Path(env['HOME']) / 'easylecture-service/current'
+    assert current.resolve(strict=True) == next_dir.parent
