@@ -12,7 +12,7 @@ Usage: scripts/deploy-jetson.sh deploy|status|logs|rollback SSH_ALIAS [RELEASE]
   logs      Follow app and ngrok logs (Ctrl+C to stop).
   rollback  Activate a previously deployed RELEASE (see status).
 Optional: JETSON_HOST (SSH alias), JETSON_PYTHON (default python3.11),
-          JETSON_EXTRAS (default ocr; use none for the base app).
+          JETSON_EXTRAS (default ocr,stt; use none for the base app).
 First run: see docs/JETSON_DEPLOY.md.
 HELP
   exit 0
@@ -28,7 +28,7 @@ if [[ "$action" == deploy ]]; then
   commit=$(git rev-parse HEAD)
   release="$(date -u +%Y%m%dT%H%M%SZ)-${commit:0:12}"
   python_bin=${JETSON_PYTHON:-python3.11}
-  extras=${JETSON_EXTRAS:-ocr}
+  extras=${JETSON_EXTRAS:-ocr,stt}
   [[ "$python_bin" =~ ^[a-zA-Z0-9_./-]+$ && "$extras" =~ ^(none|ocr|deep|stt|ocr,deep|ocr,stt|ocr,deep,stt|person|ocr,person|deep,person|stt,person|ocr,deep,person|ocr,stt,person|deep,stt,person|ocr,deep,stt,person)$ ]] || exit 2
   archive=$(mktemp)
   trap 'rm -f "$archive"' EXIT

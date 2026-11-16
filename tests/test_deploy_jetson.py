@@ -57,7 +57,7 @@ def test_deploy_archive_identity_and_no_data(deployment_repo):
     archive = Path(env['SSH_ARCHIVE'])
     checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
-    assert calls[1][-1].endswith(f'python3.11 ocr {commit} {checksum}')
+    assert calls[1][-1].endswith(f'python3.11 ocr,stt {commit} {checksum}')
     with tarfile.open(archive) as bundle:
         names = bundle.getnames()
     assert 'easylecture/server.py' in names

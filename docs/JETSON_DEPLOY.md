@@ -71,7 +71,7 @@ Python 실행 파일이나 선택 기능을 바꾸려면 로컬 명령에 지정
 JETSON_PYTHON=/usr/bin/python3.12 JETSON_EXTRAS=none ./scripts/deploy-jetson.sh deploy jetson
 ```
 
-`JETSON_EXTRAS` 기본값은 `ocr`입니다. `none`, `deep`, `stt`, `ocr,deep`, `ocr,stt`, `ocr,deep,stt`도 지원합니다. `deep` 설치만으로 Jetson GPU용 PyTorch 호환성이 보장되지는 않습니다.
+`JETSON_EXTRAS` 기본값은 `ocr,stt`입니다. OCR과 Whisper 실행 패키지를 함께 설치합니다. `none`, `deep`, `stt`, `ocr,deep`, `ocr,stt`, `ocr,deep,stt`도 지원합니다. `deep` 설치만으로 Jetson GPU용 PyTorch 호환성이 보장되지는 않습니다.
 
 ## 모델 준비
 

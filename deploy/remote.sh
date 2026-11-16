@@ -56,7 +56,7 @@ done
 (( missing == 0 )) || exit 1
 "$ngrok_bin" config check --config "$config/ngrok.yml"
 if [[ "$action" == activate ]]; then
-  extras=${4:-ocr}
+  extras=${4:-ocr,stt}
   "$python_bin" -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
   "$python_bin" -m venv "$next/.venv"
   package="$next"
