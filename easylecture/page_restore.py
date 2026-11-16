@@ -399,7 +399,7 @@ def restore_page(root, folder, page, frames, config, policy=None, states=(), con
     return result
 
 
-def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress=None, *, ink_observation=None, scene_detector=None, feature_observation=None):
+def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress=None, *, ink_observation=None, scene_detector=None, feature_observation=None, page_ready=None):
     by_id={f['id']:f for f in frames};results=[]
     contexts=scene_context(root,folder,states,by_id,config) if config.reconstruction and states and not all(p.get('analysis_board_mask') for p in pages) else {}
     for i,page in enumerate(pages):
@@ -420,5 +420,7 @@ def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress
                     provenance=None,verification_status='review_required',quality_flags=['page_restoration_failed'],reason='page_restoration_failed',error=f'{type(exc).__name__}: {exc}',diagnostics=[],coverage=None)
             write(checkpoint,result)
         results.append(result)
+        if page_ready is not None:
+            page_ready(page, result)
         if progress:progress(f'누적 판서 복원 {i+1}/{len(pages)} · {result["status"]} · {result["reason"]}')
     return results

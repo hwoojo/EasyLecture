@@ -97,3 +97,37 @@ class RemoteOCRSession:
         if result.ndim != 4 or result.shape[0] != tensor.shape[0]:
             raise ValueError('GPU worker returned an invalid detection tensor')
         return result
+
+
+class RemoteWhisper:
+    """Stream a WAV file to the private CUDA speech service."""
+    def __init__(self, base_url):
+        self.base_url = base_url.rstrip('/')
+        with urllib.request.urlopen(self.base_url + '/health', timeout=5) as response:
+            self.identity = json.load(response)['identity']
+        if self.identity.get('backend') != 'ctranslate2' or self.identity.get('device') != 'cuda:0':
+            raise RuntimeError('Whisper worker did not confirm CTranslate2 CUDA execution')
+
+    def transcribe(self, audio_path, name, language=None):
+        import http.client
+        from urllib.parse import urlencode, urlsplit
+        url = urlsplit(self.base_url)
+        connection_class = http.client.HTTPSConnection if url.scheme == 'https' else http.client.HTTPConnection
+        connection = connection_class(url.hostname, url.port, timeout=None)
+        parameters = dict(model=name)
+        if language:
+            parameters['language'] = language
+        path = url.path.rstrip('/') + '/transcribe?' + urlencode(parameters)
+        try:
+            with audio_path.open('rb') as audio:
+                connection.request('POST', path, body=audio,
+                    headers={'Content-Type': 'audio/wav', 'Content-Length': str(audio_path.stat().st_size)})
+                response = connection.getresponse()
+                result = json.load(response)
+            if response.status != 200:
+                raise RuntimeError('Whisper GPU request failed: ' + result.get('error', str(response.status)))
+            if result.get('execution', {}).get('device') != 'cuda:0':
+                raise RuntimeError('Whisper response did not confirm CUDA execution')
+            return result
+        finally:
+            connection.close()

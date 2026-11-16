@@ -4,7 +4,10 @@ services:
     environment:
       EASYLECTURE_PERSON_URL: http://person-gpu:8090
       EASYLECTURE_OCR_URL: http://person-gpu:8090
+      EASYLECTURE_WHISPER_URL: http://whisper-gpu:8091
     depends_on:
+      whisper-gpu:
+        condition: service_healthy
       person-gpu:
         condition: service_healthy
   person-gpu:
@@ -26,5 +29,23 @@ services:
     environment:
       NVIDIA_VISIBLE_DEVICES: all
       NVIDIA_DRIVER_CAPABILITIES: compute,utility
+  whisper-gpu:
+    image: ${EASYLECTURE_WHISPER_GPU_IMAGE:-easylecture-whisper-gpu:jetpack5}
+    platform: linux/arm64
+    build:
+      context: ./deploy/whisper-gpu
+      dockerfile: Dockerfile
+    runtime: nvidia
+    restart: unless-stopped
+    init: true
+    volumes:
+      - app-models:/model-store:ro
+    command: ["--models", "/model-store/whisper"]
+    ports:
+      - "127.0.0.1:${EASYLECTURE_WHISPER_GPU_PORT:-18092}:8091"
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+
 volumes:
   gpu-engines:

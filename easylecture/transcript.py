@@ -74,9 +74,24 @@ def transcribe(root, video, source_hash, subtitles=None, model=None, language=No
     model_path = resolve_whisper_model(model, local_only=local_only)
     model_files = {p.name: digest(p) for p in model_path.iterdir() if p.is_file()}
     model_key = [str(model), model_files]
+    remote = None
+    url = os.environ.get('EASYLECTURE_WHISPER_URL')
+    if url:
+        from .gpu_client import RemoteWhisper
+        remote = RemoteWhisper(url)
+        if remote.identity.get('models', {}).get(model_path.name) != model_files:
+            raise RuntimeError('Whisper GPU model files differ from the local model')
+        model_key.append(remote.identity)
     def run(folder):
-        from faster_whisper import WhisperModel
         wav = stage(root, "audio", source_hash, lambda audio_folder: extract_audio(video, audio_folder, root))
+        if remote is not None:
+            response = remote.transcribe(root / wav['image'], model_path.name, language)
+            return dict(status='complete', origin='faster-whisper', model=str(model),
+                language=response['language'], language_probability=response['language_probability'],
+                model_path=str(model_path), model_file_hashes=model_files,
+                segments=validate_segments(response['segments']),
+                execution=dict(response['execution'], worker=remote.identity))
+        from faster_whisper import WhisperModel
         whisper = WhisperModel(str(model_path), device="cpu", compute_type="int8", cpu_threads=4,
                                local_files_only=True)
         segments, info = whisper.transcribe(str(root / wav["image"]), language=language,
