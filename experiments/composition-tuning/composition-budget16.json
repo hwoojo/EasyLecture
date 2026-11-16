@@ -1,0 +1,193 @@
+{
+  "tag": "budget16",
+  "job": "eb755ac2e4c180e722758c1b",
+  "deployment": {
+    "release": "20261116T123036Z-86a7384d2fa9",
+    "commit": "86a7384d2fa991d1fb9e8a408eb35b6f9fee21d2",
+    "archive_sha256": "372c687d8b5f807c67ba064d857b46fb2032f33708fe89fe2fa63d5999febcfe",
+    "prepared_at": "2026-11-16T12:31:35.277480+00:00"
+  },
+  "elapsed_seconds": 15.647,
+  "timings": {
+    "input": {
+      "elapsed_seconds": 0.011,
+      "cache_hit": false
+    },
+    "decode": {
+      "elapsed_seconds": 1.247,
+      "cache_hit": false
+    },
+    "analysis": {
+      "elapsed_seconds": 8.032,
+      "cache_hit": false
+    },
+    "pages": {
+      "elapsed_seconds": 0.938,
+      "cache_hit": false
+    },
+    "transcript": {
+      "elapsed_seconds": 0.0,
+      "status": "skipped"
+    },
+    "reconstruction": {
+      "elapsed_seconds": 0.0,
+      "cache_hit": false,
+      "status": "skipped"
+    },
+    "page-restoration": {
+      "elapsed_seconds": 5.399,
+      "cache_hit": false
+    }
+  },
+  "source": {
+    "name": "stanford-28s.mp4",
+    "path": "source.mp4",
+    "sha256": "fd8f21cb19447f6caf5d27422988a41b50097ab152d7a6e7d9d838bacd150e4d",
+    "width": 640,
+    "height": 360,
+    "duration": 27.994633333333333,
+    "fps": 29.97002997002997,
+    "codec": "h264",
+    "audio": false,
+    "audio_codec": null
+  },
+  "results": [
+    {
+      "id": "pr00000",
+      "board_page_id": "p00000",
+      "status": "partial",
+      "image": "cache/page-restoration/ff348fa131bfefbad401/p00000.scene.png",
+      "source_frame_ids": [
+        "f000007"
+      ],
+      "provenance": "cache/page-restoration/ff348fa131bfefbad401/p00000.scene-provenance.json",
+      "diagnostics": [
+        "cache/page-restoration/ff348fa131bfefbad401/p00000.unknown.png"
+      ],
+      "retained_source_image": "cache/page-restoration/ff348fa131bfefbad401/p00000.retained.png",
+      "artifacts": [
+        "cache/page-restoration/ff348fa131bfefbad401/p00000.scene-sources.npz",
+        "cache/page-restoration/ff348fa131bfefbad401/p00000.retained.png"
+      ],
+      "reason": "person_occlusion_unresolved",
+      "scene_recovery_status": "unresolved",
+      "selected_scene_id": "f000007",
+      "verification_status": "review_required",
+      "verification": {
+        "stage": "after_opencv_selection",
+        "selected_person_board_pixels": 26075,
+        "selected_passed": false,
+        "attempted_frames": 9,
+        "candidate_limit": 16,
+        "unresolved": true,
+        "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+      },
+      "quality_flags": [
+        "incomplete_board_person_occlusion"
+      ],
+      "coverage": 0.8667753241843023,
+      "coverage_basis": "configured_board_roi_observed_fraction",
+      "lost_visible_ink_pixels": 0
+    },
+    {
+      "id": "pr00001",
+      "board_page_id": "p00001",
+      "status": "partial",
+      "image": "cache/page-restoration/ff348fa131bfefbad401/p00001.scene.png",
+      "source_frame_ids": [
+        "f000017",
+        "f000016",
+        "f000018",
+        "f000019",
+        "f000015",
+        "f000014",
+        "f000013",
+        "f000021",
+        "f000022",
+        "f000012",
+        "f000011",
+        "f000010",
+        "f000009"
+      ],
+      "provenance": "cache/page-restoration/ff348fa131bfefbad401/p00001.scene-provenance.json",
+      "diagnostics": [
+        "cache/page-restoration/ff348fa131bfefbad401/p00001.unknown.png"
+      ],
+      "retained_source_image": "cache/page-restoration/ff348fa131bfefbad401/p00001.retained.png",
+      "artifacts": [
+        "cache/page-restoration/ff348fa131bfefbad401/p00001.scene-sources.npz",
+        "cache/page-restoration/ff348fa131bfefbad401/p00001.retained.png"
+      ],
+      "reason": "person_occlusion_unresolved",
+      "scene_recovery_status": "partial",
+      "selected_scene_id": "f000017",
+      "verification_status": "review_required",
+      "verification": {
+        "stage": "after_opencv_selection",
+        "selected_person_board_pixels": 45331,
+        "selected_passed": false,
+        "attempted_frames": 14,
+        "candidate_limit": 16,
+        "unresolved": true,
+        "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+      },
+      "quality_flags": [
+        "incomplete_board_person_occlusion"
+      ],
+      "coverage": 0.8243600642297156,
+      "coverage_basis": "configured_board_roi_observed_fraction",
+      "lost_visible_ink_pixels": 0
+    },
+    {
+      "id": "pr00002",
+      "board_page_id": "p00002",
+      "status": "partial",
+      "image": "cache/page-restoration/ff348fa131bfefbad401/p00002.scene.png",
+      "source_frame_ids": [
+        "f000053",
+        "f000052",
+        "f000054",
+        "f000051",
+        "f000055",
+        "f000050",
+        "f000049",
+        "f000048",
+        "f000023",
+        "f000027",
+        "f000036",
+        "f000041",
+        "f000045"
+      ],
+      "provenance": "cache/page-restoration/ff348fa131bfefbad401/p00002.scene-provenance.json",
+      "diagnostics": [
+        "cache/page-restoration/ff348fa131bfefbad401/p00002.unknown.png"
+      ],
+      "retained_source_image": "cache/page-restoration/ff348fa131bfefbad401/p00002.retained.png",
+      "artifacts": [
+        "cache/page-restoration/ff348fa131bfefbad401/p00002.scene-sources.npz",
+        "cache/page-restoration/ff348fa131bfefbad401/p00002.retained.png"
+      ],
+      "reason": "person_occlusion_unresolved",
+      "scene_recovery_status": "partial",
+      "selected_scene_id": "f000053",
+      "verification_status": "review_required",
+      "verification": {
+        "stage": "after_opencv_selection",
+        "selected_person_board_pixels": 42239,
+        "selected_passed": false,
+        "attempted_frames": 14,
+        "candidate_limit": 16,
+        "unresolved": true,
+        "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+      },
+      "quality_flags": [
+        "incomplete_board_person_occlusion"
+      ],
+      "coverage": 0.8873641554614109,
+      "coverage_basis": "configured_board_roi_observed_fraction",
+      "lost_visible_ink_pixels": 0
+    }
+  ],
+  "gpu_requests": 37,
+  "public_verified": true
+}

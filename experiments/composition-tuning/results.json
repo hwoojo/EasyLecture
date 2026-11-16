@@ -42,9 +42,9 @@
     "stanford_pages": 3,
     "completely_recovered_before": 0,
     "completely_recovered_after": 0,
-    "new_readable_writing_confirmed_pages": 1,
     "review_required_after": 3,
-    "clear_control_pages_preserved": 4
+    "clear_control_pages_preserved": 4,
+    "newly_exposed_writing_portion_pages": 1
   },
   "pages": [
     {
@@ -93,7 +93,7 @@
         "aligned_frames": 33,
         "status": "review_required"
       },
-      "scene_review": "sigma=-1 newly readable; body/arm fragments remain; no complete recovery"
+      "scene_review": "lower portion of sigma=-1 exposed; body/arm fragments remain; no complete recovery"
     }
   ],
   "controls": [
