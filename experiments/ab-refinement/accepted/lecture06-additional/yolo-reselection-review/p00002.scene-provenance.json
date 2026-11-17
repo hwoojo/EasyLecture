@@ -1,0 +1,50 @@
+{
+  "source_index": [
+    "f000856"
+  ],
+  "transforms": {
+    "f000856": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ]
+  },
+  "maps": "yolo-reselection-review/p00002.scene-sources.npz",
+  "alignment_rejected": [],
+  "content_rejected": [],
+  "candidate_pages": {
+    "f000856": "p00002",
+    "f000855": "p00002",
+    "f000857": "p00002",
+    "f000854": "p00002",
+    "f000858": "p00002",
+    "f000853": "p00002",
+    "f000859": "p00002",
+    "f000852": "p00002",
+    "f000628": "p00002",
+    "f000664": "p00002",
+    "f000701": "p00002",
+    "f000737": "p00002",
+    "f000774": "p00002",
+    "f000810": "p00002",
+    "f000847": "p00002",
+    "f000884": "p00002",
+    "f000885": "p00003",
+    "f000886": "p00003",
+    "f000465": "p00001",
+    "f001290": "p00003"
+  },
+  "regions": [],
+  "rule": "current and adjacent page observations with shared-writing checks, temporal region validity, connected witnessed source regions",
+  "temporal_evidence": "page-targets/p00002-terminal_absence_evidence-630ab0d79bd6.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

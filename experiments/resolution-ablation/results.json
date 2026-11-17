@@ -1,0 +1,71 @@
+{
+  "conditions": "First 300 seconds of the same native decoded frames; analysis width only changes; no model inference or threshold adjustment; compression quality not varied",
+  "code_sha256": {
+    "easylecture/vision.py": "a1517b09ed6307df904201fb8c2b332ab8d892ac8a362e9a0d55d507f682ad12",
+    "easylecture/pages.py": "aa474080623b478044077674bfc6318a1201b34af6bcfc6ef52db20c25b09586"
+  },
+  "cases": [
+    {
+      "lecture": "lecture01",
+      "width": 640,
+      "frames": 600,
+      "pages": 1,
+      "camera_events": 1,
+      "page_intervals": [
+        {
+          "start": 0.0,
+          "end": 300,
+          "reason": "end_of_video"
+        }
+      ]
+    },
+    {
+      "lecture": "lecture01",
+      "width": 480,
+      "frames": 600,
+      "pages": 2,
+      "camera_events": 1,
+      "page_intervals": [
+        {
+          "start": 0.0,
+          "end": 19.5195,
+          "reason": "confirmed_erasure_or_revision"
+        },
+        {
+          "start": 19.5195,
+          "end": 300,
+          "reason": "end_of_video"
+        }
+      ]
+    },
+    {
+      "lecture": "lecture01",
+      "width": 320,
+      "frames": 600,
+      "pages": 4,
+      "camera_events": 1,
+      "page_intervals": [
+        {
+          "start": 0.0,
+          "end": 10.5105,
+          "reason": "confirmed_erasure_or_revision"
+        },
+        {
+          "start": 10.5105,
+          "end": 20.02,
+          "reason": "confirmed_erasure_or_revision"
+        },
+        {
+          "start": 20.02,
+          "end": 32.5325,
+          "reason": "confirmed_erasure_or_revision"
+        },
+        {
+          "start": 32.5325,
+          "end": 300,
+          "reason": "end_of_video"
+        }
+      ]
+    }
+  ]
+}

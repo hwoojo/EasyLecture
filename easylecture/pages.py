@@ -5,7 +5,7 @@ from .vision import small, measure_features
 from .storage import write, read, key
 import os
 
-PAGE_VERSION = '2026-11-09.pages-18'
+PAGE_VERSION = '2026-11-17.pages-19'
 OPENCV_CHUNK_SIZE = 128
 
 
@@ -208,7 +208,7 @@ def localized_loss_region(removed,reference):
 
 
 def overlapping_writing(before, after, before_mask, after_mask, transform):
-    """Require shared, spatially distributed writing for a larger translation."""
+    """Require retained, spatially distributed writing across a camera transform."""
     h,w=before.shape
     def warp(image,border=0):
         return cv2.warpAffine(image.astype('uint8'),transform,(w,h),
@@ -219,7 +219,10 @@ def overlapping_writing(before, after, before_mask, after_mask, transform):
     shifted=warp(before)
     # Matching the overlap alone is insufficient when a scroll moves real
     # content offscreen: an original from either side may then be incomplete.
-    if shifted.sum()<before.sum()*.85 or (after&valid).sum()<after.sum()*.85:
+    inverse = cv2.invertAffineTransform(transform)
+    retained = cv2.warpAffine(np.ones_like(after, dtype='uint8'), inverse, (w,h),
+                             flags=cv2.INTER_NEAREST).astype(bool)
+    if (before&retained).sum()<before.sum()*.85 or (after&valid).sum()<after.sum()*.85:
         return False
     common=~(warp(before_mask,1)|after_mask)
     old=shifted&common
@@ -257,16 +260,16 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None, sou
         if metric.get('event')=='camera_motion' and camera.get('verified') and matrix:
             mat=np.asarray(matrix,dtype='float32')
             small_shift=abs(mat[0,2])<shape[1]*.05 and abs(mat[1,2])<shape[0]*.05
-            supported_shift=(not small_shift and i>0
-                and abs(mat[0,2])<shape[1]*.2 and abs(mat[1,2])<shape[0]*.2
+            small_motion=(small_shift and abs(camera.get('scale',1)-1)<.03
+                          and abs(camera.get('rotation_degrees',0))<2)
+            supported_view=(not small_motion and i>0
                 and overlapping_writing(unpack('ink',i-1),unpack('ink',i),
                                         unpack('mask',i-1),unpack('mask',i),mat))
-            if ((small_shift or supported_shift) and abs(camera.get('scale',1)-1)<.03
-                and abs(camera.get('rotation_degrees',0))<2):
+            if small_motion or supported_view:
                 alignment_steps.append((epoch_start,i,mat))
                 aligned_ids.add(f['id'])
                 alignment_events.append(dict(time=f['time'],kind='analysis_camera_alignment',transform=matrix,
-                                             verified_writing_overlap=supported_shift,
+                                             verified_writing_overlap=supported_view,
                                              output_pixels_unchanged=True))
         if metric.get('event') in ('camera_motion','scene_cut') and f['id'] not in aligned_ids:
             epoch_start=i
