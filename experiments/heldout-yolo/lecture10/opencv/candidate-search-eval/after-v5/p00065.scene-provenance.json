@@ -1,0 +1,96 @@
+{
+  "source_index": [
+    "f001088",
+    "f001087"
+  ],
+  "transforms": {
+    "f001088": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "f001087": [
+      [
+        0.9984287023544312,
+        -0.0003300089156255126,
+        4.287545680999756
+      ],
+      [
+        0.0003300089156255126,
+        0.9984287023544312,
+        0.5191134810447693
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/after-v5/p00065.scene-sources.npz",
+  "alignment_rejected": [
+    "f001089",
+    "f001090",
+    "f001085",
+    "f001091",
+    "f001084",
+    "f001092",
+    "f001083",
+    "f001093",
+    "f001082",
+    "f001081",
+    "f001096",
+    "f001100",
+    "f001104",
+    "f001108",
+    "f001112",
+    "f001116",
+    "f001094",
+    "f001095"
+  ],
+  "content_rejected": [],
+  "candidate_pages": {
+    "f001088": "p00065",
+    "f001087": "p00065",
+    "f001089": "p00066",
+    "f001090": "p00066",
+    "f001085": "p00064",
+    "f001091": "p00066",
+    "f001084": "p00064",
+    "f001092": "p00066",
+    "f001083": "p00064",
+    "f001093": "p00066",
+    "f001082": "p00064",
+    "f001081": "p00064",
+    "f001096": "p00066",
+    "f001100": "p00066",
+    "f001104": "p00066",
+    "f001108": "p00066",
+    "f001112": "p00066",
+    "f001116": "p00066",
+    "f001094": "p00066",
+    "f001095": "p00066"
+  },
+  "regions": [],
+  "candidate_checks": [
+    {
+      "frame_id": "f001088",
+      "page_id": "p00065",
+      "person_board_pixels": 32357,
+      "invalid_board_pixels": 0
+    },
+    {
+      "frame_id": "f001087",
+      "page_id": "p00065",
+      "person_board_pixels": 33484,
+      "invalid_board_pixels": 419
+    }
+  ],
+  "rule": "camera-connected representatives, independent clear-source verification, known temporal content protected, unknown regions require two witnessed observations",
+  "temporal_evidence": "cache/pages/5ecf7648af4da49f88e7/p00065.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

@@ -66,6 +66,53 @@
           "reason": "end_of_video"
         }
       ]
+    },
+    {
+      "lecture": "lecture06-additional",
+      "width": 640,
+      "frames": 600,
+      "pages": 2,
+      "camera_events": 0,
+      "page_intervals": [
+        {
+          "start": 0.0,
+          "end": 232.7325,
+          "reason": "confirmed_erasure_or_revision"
+        },
+        {
+          "start": 232.7325,
+          "end": 300,
+          "reason": "end_of_video"
+        }
+      ]
+    },
+    {
+      "lecture": "lecture06-additional",
+      "width": 480,
+      "frames": 600,
+      "pages": 1,
+      "camera_events": 0,
+      "page_intervals": [
+        {
+          "start": 0.0,
+          "end": 300,
+          "reason": "end_of_video"
+        }
+      ]
+    },
+    {
+      "lecture": "lecture06-additional",
+      "width": 320,
+      "frames": 600,
+      "pages": 1,
+      "camera_events": 0,
+      "page_intervals": [
+        {
+          "start": 0.0,
+          "end": 300,
+          "reason": "end_of_video"
+        }
+      ]
     }
   ]
 }

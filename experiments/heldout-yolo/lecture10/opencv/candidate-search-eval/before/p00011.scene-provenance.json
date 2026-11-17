@@ -1,0 +1,38 @@
+{
+  "source_index": [
+    "f000215"
+  ],
+  "transforms": {
+    "f000215": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/before/p00011.scene-sources.npz",
+  "alignment_rejected": [],
+  "content_rejected": [],
+  "candidate_pages": {
+    "f000215": "p00011",
+    "f000214": "p00011",
+    "f000212": "p00010",
+    "f000211": "p00010",
+    "f000210": "p00010",
+    "f000221": "p00012",
+    "f000222": "p00012",
+    "f000223": "p00012"
+  },
+  "regions": [],
+  "rule": "current and adjacent page observations with shared-writing checks, temporal region validity, connected witnessed source regions",
+  "temporal_evidence": "cache/pages/5ecf7648af4da49f88e7/p00011.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

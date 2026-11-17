@@ -5,7 +5,7 @@ from .vision import small, measure_features
 from .storage import write, read, key
 import os
 
-PAGE_VERSION = '2026-11-17.pages-19'
+PAGE_VERSION = '2026-11-17.pages-20'
 OPENCV_CHUNK_SIZE = 128
 
 
@@ -582,6 +582,210 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None, sou
         output_pixels='selected_original_only',source_inferred_board_bounds=bounds,persistent_unknown_fraction=unknown_area))
 
 
+def strip_board_furniture(mask):
+    """Remove long straight horizontal/vertical board rails from an ink mask."""
+    binary = np.asarray(mask, dtype=bool)
+    total = int(binary.sum())
+    if total == 0:
+        return binary
+    u8 = binary.astype(np.uint8) * 255
+    height, width = u8.shape
+    horiz = cv2.morphologyEx(u8, cv2.MORPH_OPEN, np.ones((1, max(3, width // 4)), np.uint8))
+    vert = cv2.morphologyEx(u8, cv2.MORPH_OPEN, np.ones((max(3, height // 4), 1), np.uint8))
+    rails = cv2.dilate(horiz | vert, np.ones((5, 5), np.uint8)) > 0
+    cleaned = binary & ~rails
+    # Preserve synthetic line-only test masks where directional filtering removes nearly everything.
+    return cleaned if int(cleaned.sum()) >= max(1, int(total * 0.15)) else binary
+
+
+def _sift_board_match(sift, matcher, item_a, item_b):
+    """Estimate affine alignment and clean-writing retention between two pages."""
+    _, img_a, board_a, ink_a = item_a
+    _, img_b, board_b, ink_b = item_b
+    gray_a = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY)
+    gray_b = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY)
+    mask_a = (board_a.astype(np.uint8) * 255) if board_a.any() else None
+    mask_b = (board_b.astype(np.uint8) * 255) if board_b.any() else None
+    kp_a, des_a = sift.detectAndCompute(gray_a, mask_a)
+    kp_b, des_b = sift.detectAndCompute(gray_b, mask_b)
+    if des_a is None or des_b is None or len(des_a) < 8 or len(des_b) < 8:
+        kp_a, des_a = sift.detectAndCompute(gray_a, None)
+        kp_b, des_b = sift.detectAndCompute(gray_b, None)
+    if des_a is None or des_b is None or len(des_a) < 8 or len(des_b) < 8:
+        return None
+    pairs = matcher.knnMatch(des_a, des_b, k=2)
+    good = [m for pair in pairs if len(pair) == 2 for m, n in (pair,) if m.distance < 0.75 * n.distance]
+    if len(good) < 8:
+        return None
+    pts_a = np.float32([kp_a[m.queryIdx].pt for m in good])
+    pts_b = np.float32([kp_b[m.trainIdx].pt for m in good])
+    transform, inliers = cv2.estimateAffinePartial2D(
+        pts_a, pts_b, method=cv2.RANSAC, ransacReprojThreshold=3.0, maxIters=2000
+    )
+    if transform is None or inliers is None or int(inliers.sum()) < 8:
+        return None
+    scale = float(np.hypot(transform[0, 0], transform[1, 0]))
+    rot = abs(float(np.degrees(np.arctan2(transform[1, 0], transform[0, 0]))))
+    if not (0.28 <= scale <= 3.6) or rot > 8.0:
+        return None
+    height, width = gray_b.shape
+    warped_ink_a = cv2.warpAffine(ink_a.astype(np.uint8), transform, (width, height), flags=cv2.INTER_NEAREST) > 0
+    warped_board_a = cv2.warpAffine(board_a.astype(np.uint8), transform, (width, height), flags=cv2.INTER_NEAREST) > 0
+    common = warped_board_a & board_b
+    if int(common.sum()) < 0.15 * min(int(board_a.sum()), int(board_b.sum())):
+        return None
+    ink_a_common = int((warped_ink_a & common).sum())
+    ink_b_common = int((ink_b & common).sum())
+    if min(ink_a_common, ink_b_common) < 150:
+        return None
+    cov_a = ink_a_common / max(1, int(warped_ink_a.sum()))
+    cov_b = ink_b_common / max(1, int(ink_b.sum()))
+    if max(cov_a, cov_b) < 0.45:
+        return None
+    radius = max(7, min(17, int(round(7 * max(scale, 1.0 / scale))))) | 1
+    kernel = np.ones((radius, radius), np.uint8)
+    ink_b_dil = cv2.dilate(ink_b.astype(np.uint8), kernel) > 0
+    ink_a_dil = cv2.dilate(warped_ink_a.astype(np.uint8), kernel) > 0
+    ret_ab = int((warped_ink_a & ink_b_dil & common).sum()) / max(1, ink_a_common)
+    ret_ba = int((ink_b & ink_a_dil & common).sum()) / max(1, ink_b_common)
+    return dict(
+        inliers=int(inliers.sum()),
+        scale=scale,
+        ret_ab=ret_ab,
+        ret_ba=ret_ba,
+        cov_a=cov_a,
+        cov_b=cov_b,
+        ink_a=ink_a_common,
+        ink_b=ink_b_common,
+    )
+
+
+def consolidate_camera_pages(root, folder, pages, frames, config):
+    """Deduplicate pan/zoom fragments and short transition sweeps after camera motion."""
+    if len(pages) <= 1 or not any(p.get('boundary_reason') == 'camera_or_scene_change' for p in pages):
+        return pages
+    by_id = {frame['id']: frame for frame in frames}
+    items = []
+    for page in pages:
+        board_path = root / page['analysis_board_mask']
+        ink_path = root / page['terminal_ink_mask']
+        src_path = root / by_id[page['selected_frame_id']]['image']
+        board_raw = cv2.imread(str(board_path), cv2.IMREAD_GRAYSCALE)
+        ink_raw = cv2.imread(str(ink_path), cv2.IMREAD_GRAYSCALE)
+        img_raw = cv2.imread(str(src_path))
+        if board_raw is None or ink_raw is None or img_raw is None:
+            return pages
+        img = small(img_raw, config)
+        target_shape = (img.shape[1], img.shape[0])
+        board = (cv2.resize(board_raw, target_shape, interpolation=cv2.INTER_NEAREST) > 0
+                 if board_raw.shape != img.shape[:2] else board_raw > 0)
+        ink_mask = (cv2.resize(ink_raw, target_shape, interpolation=cv2.INTER_NEAREST) > 0
+                    if ink_raw.shape != img.shape[:2] else ink_raw > 0)
+        clean_ink = strip_board_furniture(ink_mask)
+        items.append((page, img, board, clean_ink))
+
+    substantial = [
+        item for item in items
+        if not (
+            (item[0].get('boundary_reason') == 'camera_or_scene_change'
+             and (item[0]['end'] - item[0]['start']) <= 2.6)
+            or ((item[0]['end'] - item[0]['start']) <= 4.0
+                and int(item[3].sum()) < max(3500, int(0.025 * item[2].sum())))
+        )
+    ]
+    kept = substantial if substantial else items
+
+    sift = cv2.SIFT_create(nfeatures=1500)
+    matcher = cv2.BFMatcher(cv2.NORM_L2)
+    clusters = []
+    for item in kept:
+        placed = False
+        for ci in range(len(clusters) - 1, max(-1, len(clusters) - 8), -1):
+            cluster = clusters[ci]
+            # Check both current representative and original cluster anchor to prevent
+            # two side-by-side boards from transitively chaining through a wide shot.
+            anchor_item = cluster['anchor']
+            rep_item = cluster['rep']
+            match_rep = _sift_board_match(sift, matcher, rep_item, item)
+            if match_rep is None:
+                continue
+            min_ret = min(match_rep['ret_ab'], match_rep['ret_ba'])
+            same_state = (
+                min_ret >= 0.68
+                or (match_rep['ret_ab'] >= 0.78 and match_rep['cov_a'] >= 0.55
+                    and match_rep['ink_b'] >= match_rep['ink_a'] * 0.85)
+                or (match_rep['ret_ba'] >= 0.78 and match_rep['cov_b'] >= 0.55
+                    and match_rep['ink_a'] >= match_rep['ink_b'] * 0.85)
+            )
+            if not same_state:
+                continue
+            if rep_item is not anchor_item:
+                match_anchor = _sift_board_match(sift, matcher, anchor_item, item)
+                if match_anchor is not None and match_anchor['ret_ab'] < 0.60:
+                    continue
+                if match_anchor is None and min(match_rep['cov_a'], match_rep['cov_b']) < 0.50:
+                    continue
+            cluster['members'].append(item)
+            new_rep = max(cluster['members'], key=lambda entry: (int(entry[3].sum()), entry[0]['end'] - entry[0]['start']))
+            anchor_to_rep = _sift_board_match(sift, matcher, anchor_item, new_rep) if new_rep is not anchor_item else None
+            if new_rep is anchor_item or (anchor_to_rep is not None and anchor_to_rep['cov_a'] >= 0.65 and anchor_to_rep['ret_ab'] >= 0.65):
+                cluster['rep'] = new_rep
+            placed = True
+            break
+        if not placed:
+            clusters.append(dict(anchor=item, rep=item, members=[item]))
+
+    # Pass 2: only fold an immediate earlier incomplete draft directly superseded by the next completed board.
+    merged_away = set()
+    for i in range(len(clusters) - 1):
+        if i in merged_away:
+            continue
+        rep_i = clusters[i]['rep']
+        for j in range(i + 1, min(len(clusters), i + 3)):
+            if j in merged_away:
+                continue
+            rep_j = clusters[j]['rep']
+            m = _sift_board_match(sift, matcher, rep_i, rep_j)
+            if m is None:
+                continue
+            supersedes = (m['ret_ab'] >= 0.82 and m['cov_a'] >= 0.85 and m['ink_b'] >= m['ink_a'] * 1.15)
+            equivalent = min(m['ret_ab'], m['ret_ba']) >= 0.72
+            if supersedes or equivalent:
+                clusters[j]['members'].extend(clusters[i]['members'])
+                if not supersedes and int(rep_i[3].sum()) > int(rep_j[3].sum()):
+                    clusters[j]['rep'] = rep_i
+                merged_away.add(i)
+                break
+    clusters = [c for idx, c in enumerate(clusters) if idx not in merged_away]
+
+    frame_order = {frame['id']: idx for idx, frame in enumerate(frames)}
+    consolidated = []
+    for idx, cluster in enumerate(clusters):
+        members = cluster['members']
+        rep_page = cluster['rep'][0]
+        merged = dict(rep_page)
+        merged['id'] = f'p{idx:05d}'
+        merged['start'] = float(min(m[0]['start'] for m in members))
+        merged['end'] = float(max(m[0]['end'] for m in members))
+        all_fids = sorted(
+            {fid for m in members for fid in m[0]['source_frame_ids']},
+            key=lambda fid: frame_order.get(fid, 0),
+        )
+        merged['source_frame_ids'] = all_fids
+        # Rank representative equivalents and each member's cleanest/sharpest frames first.
+        ranked_equiv = list(dict.fromkeys(
+            list(rep_page.get('content_equivalent_candidate_ids', []))
+            + [rep_page['selected_frame_id']]
+            + [fid for m in sorted(members, key=lambda entry: int(entry[3].sum()), reverse=True)
+               for fid in (list(m[0].get('content_equivalent_candidate_ids', []))[:3] + [m[0]['selected_frame_id']])]
+        ))
+        merged['content_equivalent_candidate_ids'] = [fid for fid in ranked_equiv if fid in all_fids]
+        merged['consolidated_source_pages'] = [m[0]['id'] for m in members]
+        merged['boundary_reason'] = members[-1][0]['boundary_reason']
+        consolidated.append(merged)
+    return consolidated
+
+
 def build_pages(root,folder,frames,config,duration,metrics,progress=None, **observation_options):
     from functools import lru_cache
 
@@ -595,4 +799,5 @@ def build_pages(root,folder,frames,config,duration,metrics,progress=None, **obse
     for page in result['pages']:
         for field,suffix in [('terminal_ink_mask','.target.png'),('analysis_board_mask','.board.png'),('terminal_absence_evidence','.evidence.npz')]:
             page[field]=(folder/(page['id']+suffix)).relative_to(root).as_posix()
+    result['pages'] = consolidate_camera_pages(root, folder, result['pages'], frames, config)
     return result

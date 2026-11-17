@@ -1,0 +1,162 @@
+{
+  "source_index": [
+    "f000222",
+    "f000221",
+    "f000223",
+    "f000224"
+  ],
+  "transforms": {
+    "f000222": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "f000221": [
+      [
+        1.0268683433532715,
+        -0.00030134760891087353,
+        -13.340771675109863
+      ],
+      [
+        0.00030134760891087353,
+        1.0268683433532715,
+        7.893474578857422
+      ]
+    ],
+    "f000223": [
+      [
+        1.0030460357666016,
+        -0.001078555709682405,
+        38.059288024902344
+      ],
+      [
+        0.001078555709682405,
+        1.0030460357666016,
+        -34.01023864746094
+      ]
+    ],
+    "f000224": [
+      [
+        1.0040754079818726,
+        0.0009148120298050344,
+        103.27167510986328
+      ],
+      [
+        -0.0009148120298050344,
+        1.0040754079818726,
+        -79.86412811279297
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/before/p00012.scene-sources.npz",
+  "alignment_rejected": [
+    "f000225",
+    "f000226",
+    "f000227",
+    "f000228",
+    "f000215",
+    "f000214"
+  ],
+  "content_rejected": [
+    {
+      "frame_id": "f000224",
+      "reason": "different_visible_writing"
+    }
+  ],
+  "candidate_pages": {
+    "f000222": "p00012",
+    "f000221": "p00012",
+    "f000223": "p00012",
+    "f000224": "p00013",
+    "f000225": "p00013",
+    "f000226": "p00013",
+    "f000227": "p00013",
+    "f000228": "p00013",
+    "f000215": "p00011",
+    "f000214": "p00011"
+  },
+  "regions": [
+    {
+      "id": 1,
+      "source_frame_id": "f000223",
+      "witness_frame_ids": [
+        "f000221"
+      ],
+      "bbox": [
+        187,
+        336,
+        2,
+        7
+      ],
+      "pixels": 12
+    },
+    {
+      "id": 2,
+      "source_frame_id": "f000221",
+      "witness_frame_ids": [
+        "f000223"
+      ],
+      "bbox": [
+        152,
+        266,
+        28,
+        37
+      ],
+      "pixels": 231
+    },
+    {
+      "id": 3,
+      "source_frame_id": "f000221",
+      "witness_frame_ids": [
+        "f000223"
+      ],
+      "bbox": [
+        184,
+        319,
+        2,
+        7
+      ],
+      "pixels": 7
+    },
+    {
+      "id": 4,
+      "source_frame_id": "f000221",
+      "witness_frame_ids": [
+        "f000223"
+      ],
+      "bbox": [
+        186,
+        328,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 5,
+      "source_frame_id": "f000221",
+      "witness_frame_ids": [
+        "f000223"
+      ],
+      "bbox": [
+        187,
+        333,
+        1,
+        2
+      ],
+      "pixels": 2
+    }
+  ],
+  "rule": "current and adjacent page observations with shared-writing checks, temporal region validity, connected witnessed source regions",
+  "temporal_evidence": "cache/pages/5ecf7648af4da49f88e7/p00012.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

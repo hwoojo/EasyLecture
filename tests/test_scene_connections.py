@@ -68,7 +68,8 @@ def test_candidate_search_defers_composition_until_search_finishes(monkeypatch):
     assert recover_scene(frames, '0', np.ones(truth.shape[:2], bool), allow_composition=False) is None
 
 
-def adjacent_fixture(tmp_path, monkeypatch, *, erased=False, changed_visible=False):
+def adjacent_fixture(tmp_path, monkeypatch, *, erased=False, changed_visible=False,
+                     unknown=False, camera=False, single=False):
     import easylecture.scene_recovery as recovery
     frames, truth = observations([(0, 35), (0, 0), (0, 0)])
     if erased:
@@ -86,11 +87,17 @@ def adjacent_fixture(tmp_path, monkeypatch, *, erased=False, changed_visible=Fal
     target = truth[:, :, 0] < 100
     blank = np.where(target, -1., 8.).astype('float32')
     positive = np.where(target, 8., -1.).astype('float32')
+    if unknown:
+        blank[:, :35] = -1.
+        positive[:, :35] = -1.
     np.savez(tmp_path / 'evidence.npz', last_blank_seconds=blank, last_positive_seconds=positive)
     cv2.imwrite(str(tmp_path / 'target.png'), target.astype('uint8') * 255)
     page = dict(id='p0', start=0., end=10., selected_frame_id='0', source_frame_ids=['0'],
                 terminal_absence_evidence='evidence.npz', terminal_ink_mask='target.png')
-    neighbor = dict(id='p1', start=10., end=13., selected_frame_id='1', source_frame_ids=['1', '2'])
+    if camera:
+        page['boundary_reason'] = 'camera_or_scene_change'
+    neighbor = dict(id='p1', start=10., end=13., selected_frame_id='1',
+                    source_frame_ids=['1'] if single else ['1', '2'])
     folder = tmp_path / 'output'
     folder.mkdir()
     masks = iter(frame['person'] for frame in frames)
@@ -99,6 +106,23 @@ def adjacent_fixture(tmp_path, monkeypatch, *, erased=False, changed_visible=Fal
         lambda image: next(masks), feature_observation=lambda fid, image: dict(ink=frames[int(fid)]['ink']),
         neighbor_pages=[page, neighbor])
     return result, cv2.imread(str(tmp_path / result['image'])), frames, truth, folder
+
+
+def test_camera_cut_unknown_region_is_completed_from_two_observations(tmp_path, monkeypatch):
+    result, image, _, truth, _ = adjacent_fixture(tmp_path, monkeypatch, unknown=True, camera=True)
+    assert result['scene_recovery_status'] == 'composited'
+    assert result['verification_status'] == 'passed'
+    assert np.array_equal(image, truth)
+
+
+def test_one_observation_cannot_resolve_camera_cut_unknown_region(tmp_path, monkeypatch):
+    result, _, _, _, _ = adjacent_fixture(tmp_path, monkeypatch, unknown=True, camera=True, single=True)
+    assert result['verification_status'] == 'review_required'
+
+
+def test_unknown_region_cannot_cross_an_erasure_boundary(tmp_path, monkeypatch):
+    result, _, _, _, _ = adjacent_fixture(tmp_path, monkeypatch, unknown=True)
+    assert result['verification_status'] == 'review_required'
 
 
 def test_adjacent_same_writing_can_supply_clear_source(tmp_path, monkeypatch):
@@ -160,3 +184,55 @@ def test_normal_pipeline_passes_all_page_candidates_to_recovery(tmp_path, monkey
     assert received
     assert all(ids == [page['id'] for page in result['board_pages']] for ids in received)
     assert all(page['verification_status'] == 'passed' for page in result['page_reconstructions'])
+
+
+def test_camera_search_reaches_representatives_beyond_immediate_neighbors():
+    frames = {str(i): dict(id=str(i), time=float(i)) for i in range(60)}
+    pages = [dict(id=str(i), start=i*10., end=(i+1)*10.,
+                  selected_frame_id=str(i*10+8), source_frame_ids=[str(j) for j in range(i*10, (i+1)*10)],
+                  boundary_reason='camera_or_scene_change') for i in range(6)]
+    for item in pages:
+        item['source_frame_ids'] = [item['selected_frame_id']]
+    pages[3]['boundary_reason'] = 'confirmed_erasure_or_revision'
+    page = dict(pages[0], terminal_absence_evidence='evidence', terminal_ink_mask='ink')
+    ids, origins = scene_candidates(page, frames, pages, 20)
+    assert '38' in ids
+    assert all(origins[fid] not in {'4', '5'} for fid in ids)
+    assert len(ids) <= 20
+
+
+def test_partial_donor_conflict_does_not_block_independently_verified_original(tmp_path, monkeypatch):
+    import easylecture.scene_recovery as recovery
+
+    frames, truth = observations([(0, 35), (65, 100), (0, 0)])
+    frames[1]['ink'][44:50, 10:25] = True
+    frames[1]['image'][44:50, 10:25] = 0
+    # The partially visible donor introduces a conflicting inscription hidden in the base.
+    assert recover_scene(frames, '0', np.ones(truth.shape[:2], bool))['status'] != 'reselected'
+    sources = {}
+    for index, frame in enumerate(frames):
+        cv2.imwrite(str(tmp_path / f'{index}.png'), frame['image'])
+        sources[str(index)] = dict(id=str(index), time=float(index), image=f'{index}.png')
+    page = dict(id='p0', selected_frame_id='0', source_frame_ids=list(sources))
+    folder = tmp_path / 'out'
+    folder.mkdir()
+    masks = iter(frame['person'] for frame in frames)
+    monkeypatch.setattr(recovery, 'register_candidate', lambda *args: np.eye(2, 3, dtype=np.float32))
+    result = recovery.recover_page_scene(tmp_path, folder, page, sources, Config(),
+        lambda image: next(masks), feature_observation=lambda fid, image: dict(ink=frames[int(fid)]['ink']))
+    assert result['scene_recovery_status'] == 'reselected'
+    assert result['selected_scene_id'] == '2'
+    assert np.array_equal(cv2.imread(str(tmp_path / result['image'])), truth)
+    provenance = json.loads((tmp_path / result['provenance']).read_text())
+    assert provenance['source_index'] == ['0', '2']
+
+
+def test_camera_chain_preserves_existing_candidates_when_budget_is_full():
+    frames = {str(i): dict(id=str(i), time=float(i)) for i in range(120)}
+    pages = [dict(id=str(i), start=i*20., end=(i+1)*20., selected_frame_id=str(i*20+10),
+                  source_frame_ids=[str(j) for j in range(i*20, (i+1)*20)],
+                  boundary_reason='camera_or_scene_change') for i in range(6)]
+    page = dict(pages[2], terminal_absence_evidence='evidence', terminal_ink_mask='ink')
+    full, _ = scene_candidates(page, frames, pages, 20)
+    local, _ = scene_candidates(page, frames, pages[1:4], 20)
+    assert full == local

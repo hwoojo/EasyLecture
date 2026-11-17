@@ -1,0 +1,101 @@
+{
+  "source_index": [
+    "f000270",
+    "f000267"
+  ],
+  "transforms": {
+    "f000270": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "f000267": [
+      [
+        0.7941431999206543,
+        -0.00011183963215444237,
+        46.01844787597656
+      ],
+      [
+        0.00011183963215444237,
+        0.7941431999206543,
+        5.649453163146973
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/after-v5/p00017.scene-sources.npz",
+  "alignment_rejected": [
+    "f000269",
+    "f000273",
+    "f000266",
+    "f000274",
+    "f000264",
+    "f000283",
+    "f000232",
+    "f000227",
+    "f000222",
+    "f000215",
+    "f000211",
+    "f000201",
+    "f000362",
+    "f000446",
+    "f000476",
+    "f000530",
+    "f000581",
+    "f000334"
+  ],
+  "content_rejected": [
+    {
+      "frame_id": "f000267",
+      "reason": "different_visible_writing"
+    }
+  ],
+  "candidate_pages": {
+    "f000270": "p00017",
+    "f000269": "p00017",
+    "f000267": "p00016",
+    "f000273": "p00018",
+    "f000266": "p00016",
+    "f000274": "p00018",
+    "f000264": "p00015",
+    "f000283": "p00019",
+    "f000232": "p00014",
+    "f000227": "p00013",
+    "f000222": "p00012",
+    "f000215": "p00011",
+    "f000211": "p00010",
+    "f000201": "p00009",
+    "f000362": "p00021",
+    "f000446": "p00026",
+    "f000476": "p00030",
+    "f000530": "p00035",
+    "f000581": "p00040",
+    "f000334": "p00020"
+  },
+  "regions": [],
+  "candidate_checks": [
+    {
+      "frame_id": "f000270",
+      "page_id": "p00017",
+      "person_board_pixels": 30150,
+      "invalid_board_pixels": 0
+    },
+    {
+      "frame_id": "f000267",
+      "page_id": "p00016",
+      "person_board_pixels": 31831,
+      "invalid_board_pixels": 5490
+    }
+  ],
+  "rule": "camera-connected representatives, independent clear-source verification, known temporal content protected, unknown regions require two witnessed observations",
+  "temporal_evidence": "cache/pages/5ecf7648af4da49f88e7/p00017.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

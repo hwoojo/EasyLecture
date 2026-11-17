@@ -1,0 +1,1639 @@
+{
+  "source_index": [
+    "f000260",
+    "f000259",
+    "f000261",
+    "f000258",
+    "f000257",
+    "f000256",
+    "f000255",
+    "f000263",
+    "f000264",
+    "f000265",
+    "f000266",
+    "f000267",
+    "f000268",
+    "f000269",
+    "f000278",
+    "f000314",
+    "f000350",
+    "f000386"
+  ],
+  "transforms": {
+    "f000260": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "f000259": [
+      [
+        0.9978471398353577,
+        0.00022779207210987806,
+        -0.8268129229545593
+      ],
+      [
+        -0.00022779207210987806,
+        0.9978471398353577,
+        -1.5825616121292114
+      ]
+    ],
+    "f000261": [
+      [
+        0.9995012879371643,
+        -0.00023014793987385929,
+        0.6476837992668152
+      ],
+      [
+        0.00023014793987385929,
+        0.9995012879371643,
+        2.3659896850585938
+      ]
+    ],
+    "f000258": [
+      [
+        0.9908118844032288,
+        -0.0001214278963743709,
+        -2.711085319519043
+      ],
+      [
+        0.0001214278963743709,
+        0.9908118844032288,
+        -4.74530553817749
+      ]
+    ],
+    "f000257": [
+      [
+        0.985457718372345,
+        -0.0003785745648201555,
+        10.893918991088867
+      ],
+      [
+        0.0003785745648201555,
+        0.985457718372345,
+        -6.293492794036865
+      ]
+    ],
+    "f000256": [
+      [
+        0.9764931201934814,
+        -0.000499733432661742,
+        19.131378173828125
+      ],
+      [
+        0.000499733432661742,
+        0.9764931201934814,
+        -5.761324882507324
+      ]
+    ],
+    "f000255": [
+      [
+        0.9498674869537354,
+        0.00021772709442302585,
+        29.986949920654297
+      ],
+      [
+        -0.00021772709442302585,
+        0.9498674869537354,
+        -0.6033921241760254
+      ]
+    ],
+    "f000263": [
+      [
+        0.9135432243347168,
+        -0.00023859336215537041,
+        22.88509750366211
+      ],
+      [
+        0.00023859336215537041,
+        0.9135432243347168,
+        21.7548885345459
+      ]
+    ],
+    "f000264": [
+      [
+        0.9120112657546997,
+        -0.0010098889470100403,
+        22.102046966552734
+      ],
+      [
+        0.0010098889470100403,
+        0.9120112657546997,
+        20.161991119384766
+      ]
+    ],
+    "f000265": [
+      [
+        0.9108089804649353,
+        0.0007056369795463979,
+        21.565048217773438
+      ],
+      [
+        -0.0007056369795463979,
+        0.9108089804649353,
+        20.40484619140625
+      ]
+    ],
+    "f000266": [
+      [
+        0.9131739139556885,
+        -0.0022410571109503508,
+        21.462966918945312
+      ],
+      [
+        0.0022410571109503508,
+        0.9131739139556885,
+        19.983768463134766
+      ]
+    ],
+    "f000267": [
+      [
+        0.9118585586547852,
+        -0.0008471290930174291,
+        21.6475887298584
+      ],
+      [
+        0.0008471290930174291,
+        0.9118585586547852,
+        20.09176254272461
+      ]
+    ],
+    "f000268": [
+      [
+        0.9129310846328735,
+        0.001216153264977038,
+        21.402252197265625
+      ],
+      [
+        -0.001216153264977038,
+        0.9129310846328735,
+        20.28940773010254
+      ]
+    ],
+    "f000269": [
+      [
+        0.9127726554870605,
+        0.00017650712106842548,
+        21.528268814086914
+      ],
+      [
+        -0.00017650712106842548,
+        0.9127726554870605,
+        20.13261604309082
+      ]
+    ],
+    "f000278": [
+      [
+        0.9141196608543396,
+        0.0007141440291889012,
+        21.334985733032227
+      ],
+      [
+        -0.0007141440291889012,
+        0.9141196608543396,
+        20.110454559326172
+      ]
+    ],
+    "f000314": [
+      [
+        0.9142323732376099,
+        0.001140017295256257,
+        21.344684600830078
+      ],
+      [
+        -0.001140017295256257,
+        0.9142323732376099,
+        20.08034896850586
+      ]
+    ],
+    "f000350": [
+      [
+        0.9114945530891418,
+        -0.00011528773029567674,
+        21.68119239807129
+      ],
+      [
+        0.00011528773029567674,
+        0.9114945530891418,
+        20.028162002563477
+      ]
+    ],
+    "f000386": [
+      [
+        0.9130540490150452,
+        -0.0015183015493676066,
+        38.132041931152344
+      ],
+      [
+        0.0015183015493676066,
+        0.9130540490150452,
+        17.679914474487305
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/after-v5/p00010.scene-sources.npz",
+  "alignment_rejected": [
+    "f000194",
+    "f000229"
+  ],
+  "content_rejected": [
+    {
+      "frame_id": "f000261",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000263",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000264",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000265",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000266",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000267",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000268",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000278",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000314",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000350",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000386",
+      "reason": "different_visible_writing"
+    }
+  ],
+  "candidate_pages": {
+    "f000260": "p00010",
+    "f000259": "p00010",
+    "f000261": "p00010",
+    "f000258": "p00010",
+    "f000257": "p00010",
+    "f000256": "p00010",
+    "f000255": "p00010",
+    "f000263": "p00011",
+    "f000264": "p00011",
+    "f000265": "p00011",
+    "f000266": "p00011",
+    "f000267": "p00011",
+    "f000268": "p00011",
+    "f000269": "p00011",
+    "f000194": "p00009",
+    "f000229": "p00009",
+    "f000278": "p00011",
+    "f000314": "p00011",
+    "f000350": "p00011",
+    "f000386": "p00011"
+  },
+  "regions": [
+    {
+      "id": 1,
+      "source_frame_id": "f000269",
+      "witness_frame_ids": [
+        "f000259",
+        "f000258",
+        "f000257",
+        "f000256",
+        "f000255"
+      ],
+      "bbox": [
+        156,
+        66,
+        158,
+        273
+      ],
+      "pixels": 18752
+    },
+    {
+      "id": 2,
+      "source_frame_id": "f000269",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        282,
+        103,
+        19,
+        6
+      ],
+      "pixels": 64
+    },
+    {
+      "id": 3,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        194,
+        66,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 4,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        161,
+        73,
+        18,
+        7
+      ],
+      "pixels": 50
+    },
+    {
+      "id": 5,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        201,
+        77,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 6,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259",
+        "f000257"
+      ],
+      "bbox": [
+        197,
+        80,
+        3,
+        3
+      ],
+      "pixels": 7
+    },
+    {
+      "id": 7,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        164,
+        86,
+        2,
+        6
+      ],
+      "pixels": 9
+    },
+    {
+      "id": 8,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        177,
+        88,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 9,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        217,
+        89,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 10,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        167,
+        94,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 11,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        209,
+        99,
+        11,
+        17
+      ],
+      "pixels": 27
+    },
+    {
+      "id": 12,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        180,
+        104,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 13,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259",
+        "f000258",
+        "f000257"
+      ],
+      "bbox": [
+        282,
+        105,
+        32,
+        22
+      ],
+      "pixels": 302
+    },
+    {
+      "id": 14,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        167,
+        109,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 15,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000257",
+        "f000255"
+      ],
+      "bbox": [
+        169,
+        112,
+        20,
+        2
+      ],
+      "pixels": 21
+    },
+    {
+      "id": 16,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        167,
+        114,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 17,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        179,
+        116,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 18,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        172,
+        121,
+        2,
+        2
+      ],
+      "pixels": 3
+    },
+    {
+      "id": 19,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        174,
+        124,
+        1,
+        2
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 20,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        175,
+        127,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 21,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        184,
+        130,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 22,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000257"
+      ],
+      "bbox": [
+        189,
+        131,
+        9,
+        3
+      ],
+      "pixels": 15
+    },
+    {
+      "id": 23,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259",
+        "f000257"
+      ],
+      "bbox": [
+        202,
+        133,
+        6,
+        3
+      ],
+      "pixels": 10
+    },
+    {
+      "id": 24,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        217,
+        133,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 25,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        211,
+        154,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 26,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        211,
+        160,
+        1,
+        2
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 27,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259",
+        "f000258",
+        "f000257"
+      ],
+      "bbox": [
+        290,
+        175,
+        17,
+        36
+      ],
+      "pixels": 314
+    },
+    {
+      "id": 28,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259",
+        "f000257"
+      ],
+      "bbox": [
+        228,
+        249,
+        11,
+        1
+      ],
+      "pixels": 11
+    },
+    {
+      "id": 29,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        243,
+        251,
+        6,
+        2
+      ],
+      "pixels": 11
+    },
+    {
+      "id": 30,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000257"
+      ],
+      "bbox": [
+        234,
+        256,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 31,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        235,
+        257,
+        11,
+        3
+      ],
+      "pixels": 18
+    },
+    {
+      "id": 32,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        181,
+        258,
+        3,
+        3
+      ],
+      "pixels": 5
+    },
+    {
+      "id": 33,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        188,
+        259,
+        3,
+        1
+      ],
+      "pixels": 3
+    },
+    {
+      "id": 34,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255",
+        "f000269"
+      ],
+      "bbox": [
+        192,
+        259,
+        3,
+        1
+      ],
+      "pixels": 3
+    },
+    {
+      "id": 35,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        196,
+        259,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 36,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        249,
+        258,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 37,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        193,
+        260,
+        20,
+        4
+      ],
+      "pixels": 39
+    },
+    {
+      "id": 38,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        181,
+        265,
+        3,
+        1
+      ],
+      "pixels": 3
+    },
+    {
+      "id": 39,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        181,
+        267,
+        7,
+        1
+      ],
+      "pixels": 7
+    },
+    {
+      "id": 40,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        201,
+        267,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 41,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255",
+        "f000269"
+      ],
+      "bbox": [
+        193,
+        271,
+        14,
+        7
+      ],
+      "pixels": 50
+    },
+    {
+      "id": 42,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        179,
+        273,
+        3,
+        5
+      ],
+      "pixels": 7
+    },
+    {
+      "id": 43,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000257",
+        "f000269"
+      ],
+      "bbox": [
+        217,
+        275,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 44,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        231,
+        276,
+        5,
+        1
+      ],
+      "pixels": 5
+    },
+    {
+      "id": 45,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        240,
+        276,
+        8,
+        1
+      ],
+      "pixels": 8
+    },
+    {
+      "id": 46,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255",
+        "f000269"
+      ],
+      "bbox": [
+        182,
+        280,
+        19,
+        2
+      ],
+      "pixels": 20
+    },
+    {
+      "id": 47,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000259",
+        "f000257",
+        "f000255"
+      ],
+      "bbox": [
+        196,
+        293,
+        61,
+        9
+      ],
+      "pixels": 303
+    },
+    {
+      "id": 48,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        194,
+        297,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 49,
+      "source_frame_id": "f000256",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        220,
+        307,
+        1,
+        3
+      ],
+      "pixels": 3
+    },
+    {
+      "id": 50,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        201,
+        85,
+        7,
+        3
+      ],
+      "pixels": 13
+    },
+    {
+      "id": 51,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        216,
+        88,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 52,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        197,
+        205,
+        4,
+        1
+      ],
+      "pixels": 4
+    },
+    {
+      "id": 53,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        205,
+        205,
+        5,
+        3
+      ],
+      "pixels": 15
+    },
+    {
+      "id": 54,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000256"
+      ],
+      "bbox": [
+        213,
+        205,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 55,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        198,
+        210,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 56,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        196,
+        221,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 57,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        194,
+        231,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 58,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000257"
+      ],
+      "bbox": [
+        213,
+        251,
+        5,
+        1
+      ],
+      "pixels": 5
+    },
+    {
+      "id": 59,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        209,
+        253,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 60,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        213,
+        254,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 61,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        193,
+        257,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 62,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        210,
+        256,
+        4,
+        1
+      ],
+      "pixels": 4
+    },
+    {
+      "id": 63,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000269"
+      ],
+      "bbox": [
+        196,
+        258,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 64,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000256"
+      ],
+      "bbox": [
+        193,
+        262,
+        8,
+        1
+      ],
+      "pixels": 8
+    },
+    {
+      "id": 65,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000256"
+      ],
+      "bbox": [
+        206,
+        262,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 66,
+      "source_frame_id": "f000255",
+      "witness_frame_ids": [
+        "f000256"
+      ],
+      "bbox": [
+        208,
+        262,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 67,
+      "source_frame_id": "f000257",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        200,
+        78,
+        3,
+        5
+      ],
+      "pixels": 13
+    },
+    {
+      "id": 68,
+      "source_frame_id": "f000257",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        202,
+        84,
+        4,
+        1
+      ],
+      "pixels": 4
+    },
+    {
+      "id": 69,
+      "source_frame_id": "f000257",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        208,
+        87,
+        6,
+        2
+      ],
+      "pixels": 7
+    },
+    {
+      "id": 70,
+      "source_frame_id": "f000257",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        215,
+        88,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 71,
+      "source_frame_id": "f000257",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        205,
+        136,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 72,
+      "source_frame_id": "f000257",
+      "witness_frame_ids": [
+        "f000255"
+      ],
+      "bbox": [
+        227,
+        249,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 73,
+      "source_frame_id": "f000259",
+      "witness_frame_ids": [
+        "f000257"
+      ],
+      "bbox": [
+        203,
+        74,
+        2,
+        3
+      ],
+      "pixels": 4
+    },
+    {
+      "id": 74,
+      "source_frame_id": "f000259",
+      "witness_frame_ids": [
+        "f000257"
+      ],
+      "bbox": [
+        203,
+        78,
+        2,
+        3
+      ],
+      "pixels": 4
+    },
+    {
+      "id": 75,
+      "source_frame_id": "f000259",
+      "witness_frame_ids": [
+        "f000258",
+        "f000257"
+      ],
+      "bbox": [
+        210,
+        99,
+        10,
+        16
+      ],
+      "pixels": 151
+    },
+    {
+      "id": 76,
+      "source_frame_id": "f000259",
+      "witness_frame_ids": [
+        "f000258"
+      ],
+      "bbox": [
+        282,
+        107,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 77,
+      "source_frame_id": "f000259",
+      "witness_frame_ids": [
+        "f000258"
+      ],
+      "bbox": [
+        287,
+        107,
+        3,
+        2
+      ],
+      "pixels": 3
+    },
+    {
+      "id": 78,
+      "source_frame_id": "f000259",
+      "witness_frame_ids": [
+        "f000258"
+      ],
+      "bbox": [
+        290,
+        106,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 79,
+      "source_frame_id": "f000259",
+      "witness_frame_ids": [
+        "f000256"
+      ],
+      "bbox": [
+        217,
+        132,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 80,
+      "source_frame_id": "f000259",
+      "witness_frame_ids": [
+        "f000258"
+      ],
+      "bbox": [
+        248,
+        251,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 81,
+      "source_frame_id": "f000258",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        211,
+        105,
+        1,
+        2
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 82,
+      "source_frame_id": "f000258",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        216,
+        107,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 83,
+      "source_frame_id": "f000258",
+      "witness_frame_ids": [
+        "f000259"
+      ],
+      "bbox": [
+        212,
+        108,
+        2,
+        1
+      ],
+      "pixels": 2
+    },
+    {
+      "id": 84,
+      "source_frame_id": "f000269",
+      "witness_frame_ids": [
+        "f000258"
+      ],
+      "bbox": [
+        281,
+        111,
+        1,
+        1
+      ],
+      "pixels": 1
+    },
+    {
+      "id": 85,
+      "source_frame_id": "f000269",
+      "witness_frame_ids": [
+        "f000257"
+      ],
+      "bbox": [
+        279,
+        118,
+        1,
+        1
+      ],
+      "pixels": 1
+    }
+  ],
+  "candidate_checks": [
+    {
+      "frame_id": "f000260",
+      "page_id": "p00010",
+      "person_board_pixels": 35197,
+      "invalid_board_pixels": 0
+    },
+    {
+      "frame_id": "f000259",
+      "page_id": "p00010",
+      "person_board_pixels": 37586,
+      "invalid_board_pixels": 7022
+    },
+    {
+      "frame_id": "f000261",
+      "page_id": "p00010",
+      "person_board_pixels": 33935,
+      "invalid_board_pixels": 0
+    },
+    {
+      "frame_id": "f000258",
+      "page_id": "p00010",
+      "person_board_pixels": 37011,
+      "invalid_board_pixels": 10103
+    },
+    {
+      "frame_id": "f000257",
+      "page_id": "p00010",
+      "person_board_pixels": 38675,
+      "invalid_board_pixels": 12160
+    },
+    {
+      "frame_id": "f000256",
+      "page_id": "p00010",
+      "person_board_pixels": 37856,
+      "invalid_board_pixels": 14529
+    },
+    {
+      "frame_id": "f000255",
+      "page_id": "p00010",
+      "person_board_pixels": 37444,
+      "invalid_board_pixels": 12675
+    },
+    {
+      "frame_id": "f000263",
+      "page_id": "p00011",
+      "person_board_pixels": 34020,
+      "invalid_board_pixels": 5339
+    },
+    {
+      "frame_id": "f000264",
+      "page_id": "p00011",
+      "person_board_pixels": 33615,
+      "invalid_board_pixels": 4917
+    },
+    {
+      "frame_id": "f000265",
+      "page_id": "p00011",
+      "person_board_pixels": 34411,
+      "invalid_board_pixels": 5120
+    },
+    {
+      "frame_id": "f000266",
+      "page_id": "p00011",
+      "person_board_pixels": 34819,
+      "invalid_board_pixels": 4943
+    },
+    {
+      "frame_id": "f000267",
+      "page_id": "p00011",
+      "person_board_pixels": 35373,
+      "invalid_board_pixels": 3760
+    },
+    {
+      "frame_id": "f000268",
+      "page_id": "p00011",
+      "person_board_pixels": 33714,
+      "invalid_board_pixels": 3783
+    },
+    {
+      "frame_id": "f000269",
+      "page_id": "p00011",
+      "person_board_pixels": 33547,
+      "invalid_board_pixels": 3747
+    },
+    {
+      "frame_id": "f000278",
+      "page_id": "p00011",
+      "person_board_pixels": 23318,
+      "invalid_board_pixels": 8894
+    },
+    {
+      "frame_id": "f000314",
+      "page_id": "p00011",
+      "person_board_pixels": 33028,
+      "invalid_board_pixels": 9875
+    },
+    {
+      "frame_id": "f000350",
+      "page_id": "p00011",
+      "person_board_pixels": 17790,
+      "invalid_board_pixels": 11017
+    },
+    {
+      "frame_id": "f000386",
+      "page_id": "p00011",
+      "person_board_pixels": 8730,
+      "invalid_board_pixels": 12979
+    }
+  ],
+  "rule": "camera-connected representatives, independent clear-source verification, known temporal content protected, unknown regions require two witnessed observations",
+  "temporal_evidence": "cache/pages/d1e854ef018efcca6aad/p00010.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

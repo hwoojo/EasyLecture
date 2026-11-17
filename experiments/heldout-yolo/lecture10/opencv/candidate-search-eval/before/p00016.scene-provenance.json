@@ -1,0 +1,119 @@
+{
+  "source_index": [
+    "f000267",
+    "f000266",
+    "f000265",
+    "f000260"
+  ],
+  "transforms": {
+    "f000267": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "f000266": [
+      [
+        0.9350583553314209,
+        -0.0008772508590482175,
+        16.019412994384766
+      ],
+      [
+        0.0008772508590482175,
+        0.9350583553314209,
+        6.051275253295898
+      ]
+    ],
+    "f000265": [
+      [
+        0.8878359794616699,
+        -0.0010185381397604942,
+        27.672714233398438
+      ],
+      [
+        0.0010185381397604942,
+        0.8878359794616699,
+        11.91343879699707
+      ]
+    ],
+    "f000260": [
+      [
+        0.8869123458862305,
+        0.00016084489470813423,
+        25.60930824279785
+      ],
+      [
+        -0.00016084489470813423,
+        0.8869123458862305,
+        2.286187171936035
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/before/p00016.scene-sources.npz",
+  "alignment_rejected": [
+    "f000269",
+    "f000264",
+    "f000270",
+    "f000263",
+    "f000262",
+    "f000261",
+    "f000259",
+    "f000236",
+    "f000239",
+    "f000243",
+    "f000247",
+    "f000251",
+    "f000255",
+    "f000258",
+    "f000257",
+    "f000256"
+  ],
+  "content_rejected": [
+    {
+      "frame_id": "f000266",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000265",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000260",
+      "reason": "different_visible_writing"
+    }
+  ],
+  "candidate_pages": {
+    "f000267": "p00016",
+    "f000266": "p00016",
+    "f000265": "p00015",
+    "f000269": "p00017",
+    "f000264": "p00015",
+    "f000270": "p00017",
+    "f000263": "p00015",
+    "f000262": "p00015",
+    "f000261": "p00015",
+    "f000260": "p00015",
+    "f000259": "p00015",
+    "f000236": "p00015",
+    "f000239": "p00015",
+    "f000243": "p00015",
+    "f000247": "p00015",
+    "f000251": "p00015",
+    "f000255": "p00015",
+    "f000258": "p00015",
+    "f000257": "p00015",
+    "f000256": "p00015"
+  },
+  "regions": [],
+  "rule": "current and adjacent page observations with shared-writing checks, temporal region validity, connected witnessed source regions",
+  "temporal_evidence": "cache/pages/5ecf7648af4da49f88e7/p00016.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

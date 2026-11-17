@@ -53,3 +53,41 @@ def test_different_writing_cannot_supply_zoom_continuity():
                                  flags=cv2.INTER_NEAREST).astype(bool), 15, axis=0)
     mask = np.zeros(before.shape, bool)
     assert not overlapping_writing(before, after, mask, mask, transform)
+
+
+@pytest.mark.parametrize('scale,angle', [(.8, 0), (1.2, 0), (1., 3)])
+def test_candidate_registration_accepts_verified_zoom_and_rotation(scale, angle):
+    from easylecture.scene_recovery import register_candidate
+
+    rng = np.random.default_rng(12)
+    before = np.full((360, 640, 3), 230, np.uint8)
+    for _ in range(100):
+        x, y = rng.integers([80, 60], [540, 300])
+        radius = int(rng.integers(2, 9))
+        shade = int(rng.integers(15, 140))
+        cv2.circle(before, (int(x), int(y)), radius, (shade, shade, shade), 1)
+    expected = cv2.getRotationMatrix2D((320, 180), angle, scale).astype(np.float32)
+    after = cv2.warpAffine(before, expected, (640, 360), borderValue=(230, 230, 230))
+    mask = np.zeros(before.shape[:2], bool)
+    observed = register_candidate(before, after, mask, mask)
+    assert observed is not None
+    assert np.allclose(observed[:, :2], expected[:, :2], atol=.01)
+    assert np.allclose(observed[:, 2], expected[:, 2], atol=1.)
+
+
+def test_partial_view_registration_can_supply_a_board_region():
+    from easylecture.scene_recovery import register_candidate
+
+    rng = np.random.default_rng(12)
+    before = np.full((360, 640, 3), 230, np.uint8)
+    for _ in range(150):
+        x, y = rng.integers([20, 40], [620, 320])
+        radius = int(rng.integers(2, 9))
+        shade = int(rng.integers(15, 140))
+        cv2.circle(before, (int(x), int(y)), radius, (shade, shade, shade), 1)
+    expected = np.float32([[1, 0, 380], [0, 1, 0]])
+    after = cv2.warpAffine(before, expected, (640, 360), borderValue=(230, 230, 230))
+    mask = np.zeros(before.shape[:2], bool)
+    observed = register_candidate(before, after, mask, mask)
+    assert observed is not None
+    assert np.allclose(observed, expected, atol=.5)

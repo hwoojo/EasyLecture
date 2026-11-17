@@ -1,0 +1,109 @@
+{
+  "source_index": [
+    "f000278",
+    "f000279",
+    "f000275",
+    "f000274",
+    "f000273"
+  ],
+  "transforms": {
+    "f000278": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "f000279": [
+      [
+        1.0294773578643799,
+        0.0025405162014067173,
+        -23.003135681152344
+      ],
+      [
+        -0.0025405162014067173,
+        1.0294773578643799,
+        -4.809352397918701
+      ]
+    ],
+    "f000275": [
+      [
+        0.9141886830329895,
+        -0.0037898332811892033,
+        94.10411071777344
+      ],
+      [
+        0.0037898332811892033,
+        0.9141886830329895,
+        10.558345794677734
+      ]
+    ],
+    "f000274": [
+      [
+        0.903005838394165,
+        -0.006185262463986874,
+        135.4225616455078
+      ],
+      [
+        0.006185262463986874,
+        0.903005838394165,
+        10.639487266540527
+      ]
+    ],
+    "f000273": [
+      [
+        0.9015822410583496,
+        -0.00946242455393076,
+        191.52476501464844
+      ],
+      [
+        0.00946242455393076,
+        0.9015822410583496,
+        10.554669380187988
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/before/p00019.scene-sources.npz",
+  "alignment_rejected": [
+    "f000281",
+    "f000282"
+  ],
+  "content_rejected": [
+    {
+      "frame_id": "f000279",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000275",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000274",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000273",
+      "reason": "different_visible_writing"
+    }
+  ],
+  "candidate_pages": {
+    "f000278": "p00019",
+    "f000279": "p00019",
+    "f000281": "p00020",
+    "f000275": "p00018",
+    "f000282": "p00020",
+    "f000274": "p00018",
+    "f000273": "p00018"
+  },
+  "regions": [],
+  "rule": "current and adjacent page observations with shared-writing checks, temporal region validity, connected witnessed source regions",
+  "temporal_evidence": "cache/pages/77f38c90f1215cb303f0/p00019.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

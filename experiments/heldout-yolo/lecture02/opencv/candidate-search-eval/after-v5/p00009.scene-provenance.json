@@ -1,0 +1,251 @@
+{
+  "source_index": [
+    "f000175",
+    "f000174",
+    "f000178",
+    "f000179",
+    "f000180",
+    "f000181",
+    "f000182",
+    "f000183",
+    "f000184"
+  ],
+  "transforms": {
+    "f000175": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "f000174": [
+      [
+        0.9993192553520203,
+        0.0001217920143972151,
+        10.36313533782959
+      ],
+      [
+        -0.0001217920143972151,
+        0.9993192553520203,
+        15.81664752960205
+      ]
+    ],
+    "f000178": [
+      [
+        0.8909782767295837,
+        -0.00041425347444601357,
+        -98.03688049316406
+      ],
+      [
+        0.00041425347444601357,
+        0.8909782767295837,
+        -7.629861831665039
+      ]
+    ],
+    "f000179": [
+      [
+        0.8673639297485352,
+        9.152023267233744e-06,
+        -92.32703399658203
+      ],
+      [
+        -9.152023267233744e-06,
+        0.8673639297485352,
+        -8.358429908752441
+      ]
+    ],
+    "f000180": [
+      [
+        0.859329342842102,
+        0.0008318627369590104,
+        -72.0947036743164
+      ],
+      [
+        -0.0008318627369590104,
+        0.859329342842102,
+        -8.945798873901367
+      ]
+    ],
+    "f000181": [
+      [
+        0.857598066329956,
+        0.00024723942624405026,
+        -66.90457916259766
+      ],
+      [
+        -0.00024723942624405026,
+        0.857598066329956,
+        -8.562355041503906
+      ]
+    ],
+    "f000182": [
+      [
+        0.8575625419616699,
+        -0.00030110651277936995,
+        -67.59844207763672
+      ],
+      [
+        0.00030110651277936995,
+        0.8575625419616699,
+        -8.808178901672363
+      ]
+    ],
+    "f000183": [
+      [
+        0.8578490018844604,
+        -0.00022951346181798726,
+        -68.4078140258789
+      ],
+      [
+        0.00022951346181798726,
+        0.8578490018844604,
+        -9.20223331451416
+      ]
+    ],
+    "f000184": [
+      [
+        0.8475177884101868,
+        -9.016395779326558e-05,
+        -64.81105041503906
+      ],
+      [
+        9.016395779326558e-05,
+        0.8475177884101868,
+        -8.834671020507812
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/after-v5/p00009.scene-sources.npz",
+  "alignment_rejected": [
+    "f000161",
+    "f000160",
+    "f000125",
+    "f000130",
+    "f000135",
+    "f000141",
+    "f000146",
+    "f000151",
+    "f000157",
+    "f000159",
+    "f000158"
+  ],
+  "content_rejected": [
+    {
+      "frame_id": "f000178",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000179",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000180",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000181",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000182",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000183",
+      "reason": "different_visible_writing"
+    },
+    {
+      "frame_id": "f000184",
+      "reason": "conflicting_donor_writing"
+    }
+  ],
+  "candidate_pages": {
+    "f000175": "p00009",
+    "f000174": "p00009",
+    "f000178": "p00010",
+    "f000179": "p00010",
+    "f000180": "p00010",
+    "f000181": "p00010",
+    "f000182": "p00010",
+    "f000183": "p00010",
+    "f000184": "p00010",
+    "f000161": "p00008",
+    "f000160": "p00008",
+    "f000125": "p00008",
+    "f000130": "p00008",
+    "f000135": "p00008",
+    "f000141": "p00008",
+    "f000146": "p00008",
+    "f000151": "p00008",
+    "f000157": "p00008",
+    "f000159": "p00008",
+    "f000158": "p00008"
+  },
+  "regions": [],
+  "candidate_checks": [
+    {
+      "frame_id": "f000175",
+      "page_id": "p00009",
+      "person_board_pixels": 38000,
+      "invalid_board_pixels": 0
+    },
+    {
+      "frame_id": "f000174",
+      "page_id": "p00009",
+      "person_board_pixels": 39052,
+      "invalid_board_pixels": 309
+    },
+    {
+      "frame_id": "f000178",
+      "page_id": "p00010",
+      "person_board_pixels": 78305,
+      "invalid_board_pixels": 39351
+    },
+    {
+      "frame_id": "f000179",
+      "page_id": "p00010",
+      "person_board_pixels": 79081,
+      "invalid_board_pixels": 38554
+    },
+    {
+      "frame_id": "f000180",
+      "page_id": "p00010",
+      "person_board_pixels": 72255,
+      "invalid_board_pixels": 31677
+    },
+    {
+      "frame_id": "f000181",
+      "page_id": "p00010",
+      "person_board_pixels": 69200,
+      "invalid_board_pixels": 29736
+    },
+    {
+      "frame_id": "f000182",
+      "page_id": "p00010",
+      "person_board_pixels": 69398,
+      "invalid_board_pixels": 30130
+    },
+    {
+      "frame_id": "f000183",
+      "page_id": "p00010",
+      "person_board_pixels": 69598,
+      "invalid_board_pixels": 30574
+    },
+    {
+      "frame_id": "f000184",
+      "page_id": "p00010",
+      "person_board_pixels": 67732,
+      "invalid_board_pixels": 28884
+    }
+  ],
+  "rule": "camera-connected representatives, independent clear-source verification, known temporal content protected, unknown regions require two witnessed observations",
+  "temporal_evidence": "cache/pages/77f38c90f1215cb303f0/p00009.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}
