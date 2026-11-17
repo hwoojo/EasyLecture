@@ -5,7 +5,7 @@ from .vision import small, measure_features
 from .storage import write, read, key
 import os
 
-PAGE_VERSION = '2026-11-17.pages-20'
+PAGE_VERSION = '2026-11-17.pages-21'
 OPENCV_CHUNK_SIZE = 128
 
 
@@ -598,10 +598,91 @@ def strip_board_furniture(mask):
     return cleaned if int(cleaned.sum()) >= max(1, int(total * 0.15)) else binary
 
 
+def suppress_bottom_audience(person_mask, writing_mask):
+    """Exclude bottom-hugging seated audience blobs that sit below board writing."""
+    if writing_mask is None or not np.any(writing_mask):
+        return person_mask
+    height, _ = person_mask.shape
+    row_sums = writing_mask.sum(axis=1)
+    writing_rows = np.where(row_sums > 5)[0]
+    lowest_writing_y = int(writing_rows.max()) if writing_rows.size else int(0.65 * height)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(person_mask.astype(np.uint8))
+    if count <= 1:
+        return person_mask
+    keep = np.zeros_like(person_mask, dtype=bool)
+    for label in range(1, count):
+        _, y, _, bh, _ = (int(v) for v in stats[label])
+        y2 = y + bh
+        if y >= max(int(0.62 * height), lowest_writing_y - 4) and y2 >= int(0.92 * height):
+            continue
+        if y >= int(0.72 * height) and y2 >= int(0.90 * height):
+            continue
+        keep |= (labels == label)
+    return keep
+
+
+def audience_rail_cutoff(terminal_ink, audience_mask):
+    """Find the lowest horizontal rail separating chalkboard writing from audience/desk below."""
+    if terminal_ink is None or audience_mask is None or not np.any(audience_mask):
+        return None
+    height, width = terminal_ink.shape
+    aud_rows = np.where(audience_mask.any(axis=1))[0]
+    if not aud_rows.size:
+        return None
+    aud_top = int(aud_rows.min())
+    horiz = cv2.morphologyEx(
+        terminal_ink.astype(np.uint8) * 255,
+        cv2.MORPH_OPEN,
+        np.ones((1, max(3, width // 4)), np.uint8),
+    ) > 0
+    rail_rows = np.where(horiz.sum(axis=1) >= max(3, width // 4))[0]
+    band = [int(y) for y in rail_rows if int(0.42 * height) <= int(y) <= aud_top + 8]
+    return (max(band) - 2) if band else max(int(0.42 * height), aud_top - 2)
+
+
+def _extract_crisp_board_writing(img, board, ink_mask, person_raw):
+    """Extract clean non-person handwriting strokes and stroke pixel count."""
+    clean_ink = strip_board_furniture(ink_mask)
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    blur = cv2.GaussianBlur(gray, (25, 25), 0)
+    hp = np.abs(gray.astype(np.int16) - blur.astype(np.int16)) > 18
+    hp = strip_board_furniture(hp & board)
+
+    b_eff = board.copy()
+    hp_eff = hp.copy()
+    clean_eff = clean_ink.copy()
+    person_dil = np.zeros(board.shape, dtype=bool)
+    occ_frac = 0.0
+    if person_raw is not None and np.any(person_raw):
+        de = suppress_bottom_audience(person_raw, clean_ink)
+        cut_y = audience_rail_cutoff(ink_mask, person_raw & ~de)
+        if cut_y is not None and clean_ink[:cut_y, :].any():
+            b_eff[cut_y:, :] = False
+            hp_eff[cut_y:, :] = False
+            clean_eff[cut_y:, :] = False
+            de = suppress_bottom_audience(person_raw, clean_eff)
+        person_dil = cv2.dilate(de.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+        occ_frac = int((person_dil & b_eff).sum()) / max(1, int(b_eff.sum()))
+
+    visible_board = b_eff & ~person_dil
+    if not visible_board.any():
+        visible_board = b_eff
+    crisp_visible = hp_eff & visible_board
+    # Fall back to temporal terminal ink on synthetic flat-block inputs where high-pass is sparse.
+    match_ink = crisp_visible if int(crisp_visible.sum()) >= max(400, int(0.20 * int(clean_eff.sum()))) else (clean_eff & visible_board)
+    num, _, stats, _ = cv2.connectedComponentsWithStats(crisp_visible.astype(np.uint8))
+    stroke_px = sum(
+        int(stats[k, cv2.CC_STAT_AREA])
+        for k in range(1, num)
+        if 6 <= int(stats[k, cv2.CC_STAT_AREA]) <= 1500
+    )
+    return visible_board, match_ink, stroke_px, occ_frac, int(b_eff.sum())
+
+
 def _sift_board_match(sift, matcher, item_a, item_b):
     """Estimate affine alignment and clean-writing retention between two pages."""
-    _, img_a, board_a, ink_a = item_a
-    _, img_b, board_b, ink_b = item_b
+    _, img_a, board_a, ink_a = item_a[:4]
+    _, img_b, board_b, ink_b = item_b[:4]
     gray_a = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY)
     gray_b = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY)
     mask_a = (board_a.astype(np.uint8) * 255) if board_a.any() else None
@@ -660,7 +741,7 @@ def _sift_board_match(sift, matcher, item_a, item_b):
     )
 
 
-def consolidate_camera_pages(root, folder, pages, frames, config):
+def consolidate_camera_pages(root, folder, pages, frames, config, person_detector=None):
     """Deduplicate pan/zoom fragments and short transition sweeps after camera motion."""
     if len(pages) <= 1 or not any(p.get('boundary_reason') == 'camera_or_scene_change' for p in pages):
         return pages
@@ -681,19 +762,41 @@ def consolidate_camera_pages(root, folder, pages, frames, config):
                  if board_raw.shape != img.shape[:2] else board_raw > 0)
         ink_mask = (cv2.resize(ink_raw, target_shape, interpolation=cv2.INTER_NEAREST) > 0
                     if ink_raw.shape != img.shape[:2] else ink_raw > 0)
-        clean_ink = strip_board_furniture(ink_mask)
-        items.append((page, img, board, clean_ink))
-
-    substantial = [
-        item for item in items
-        if not (
-            (item[0].get('boundary_reason') == 'camera_or_scene_change'
-             and (item[0]['end'] - item[0]['start']) <= 2.6)
-            or ((item[0]['end'] - item[0]['start']) <= 4.0
-                and int(item[3].sum()) < max(3500, int(0.025 * item[2].sum())))
+        person_raw = None
+        if person_detector is not None:
+            pm = np.asarray(person_detector(img_raw), dtype=bool)
+            if pm.shape != img.shape[:2]:
+                pm = cv2.resize(pm.astype(np.uint8), target_shape, interpolation=cv2.INTER_NEAREST) > 0
+            person_raw = pm
+        vis_board, match_ink, stroke_px, occ_frac, board_area = _extract_crisp_board_writing(
+            img, board, ink_mask, person_raw
         )
-    ]
+        items.append((page, img, vis_board, match_ink, stroke_px, occ_frac, board_area))
+
+    def _is_empty_or_wipe(entry):
+        pg, _, _, _, strokes, occ_f, b_area = entry
+        dur = pg['end'] - pg['start']
+        if pg.get('boundary_reason') == 'camera_or_scene_change' and dur <= 2.6:
+            return True
+        if person_detector is not None:
+            if strokes < max(1500, int(0.016 * b_area)):
+                return True
+            if dur <= 3.5 and occ_f >= 0.12:
+                return True
+            if dur <= 4.5 and strokes < max(2600, int(0.022 * b_area)):
+                return True
+        elif dur <= 4.0 and int(entry[3].sum()) < max(3500, int(0.025 * b_area)):
+            return True
+        return False
+
+    substantial = [item for item in items if not _is_empty_or_wipe(item)]
     kept = substantial if substantial else items
+
+    def _rep_score(entry):
+        # Prefer lower person occlusion first when picking representative, then crisp stroke count.
+        pg, _, _, m_ink, strokes, occ_f, _ = entry
+        clear_tier = 1 if occ_f <= 0.04 else 0
+        return (clear_tier, round(-occ_f, 2), strokes, int(m_ink.sum()), pg['end'] - pg['start'])
 
     sift = cv2.SIFT_create(nfeatures=1500)
     matcher = cv2.BFMatcher(cv2.NORM_L2)
@@ -702,8 +805,6 @@ def consolidate_camera_pages(root, folder, pages, frames, config):
         placed = False
         for ci in range(len(clusters) - 1, max(-1, len(clusters) - 8), -1):
             cluster = clusters[ci]
-            # Check both current representative and original cluster anchor to prevent
-            # two side-by-side boards from transitively chaining through a wide shot.
             anchor_item = cluster['anchor']
             rep_item = cluster['rep']
             match_rep = _sift_board_match(sift, matcher, rep_item, item)
@@ -726,33 +827,39 @@ def consolidate_camera_pages(root, folder, pages, frames, config):
                 if match_anchor is None and min(match_rep['cov_a'], match_rep['cov_b']) < 0.50:
                     continue
             cluster['members'].append(item)
-            new_rep = max(cluster['members'], key=lambda entry: (int(entry[3].sum()), entry[0]['end'] - entry[0]['start']))
+            new_rep = max(cluster['members'], key=_rep_score)
             anchor_to_rep = _sift_board_match(sift, matcher, anchor_item, new_rep) if new_rep is not anchor_item else None
-            if new_rep is anchor_item or (anchor_to_rep is not None and anchor_to_rep['cov_a'] >= 0.65 and anchor_to_rep['ret_ab'] >= 0.65):
+            if new_rep is anchor_item or (anchor_to_rep is not None and anchor_to_rep['cov_a'] >= 0.65 and anchor_to_rep['ret_ab'] >= 0.60):
                 cluster['rep'] = new_rep
             placed = True
             break
         if not placed:
             clusters.append(dict(anchor=item, rep=item, members=[item]))
 
-    # Pass 2: only fold an immediate earlier incomplete draft directly superseded by the next completed board.
+    # Pass 2: absorb nearby duplicates across camera pans, immediate drafts, and zoomed-in repeats.
     merged_away = set()
-    for i in range(len(clusters) - 1):
+    for i in range(len(clusters)):
         if i in merged_away:
             continue
         rep_i = clusters[i]['rep']
-        for j in range(i + 1, min(len(clusters), i + 3)):
+        for j in range(i + 1, min(len(clusters), i + 7)):
             if j in merged_away:
                 continue
             rep_j = clusters[j]['rep']
             m = _sift_board_match(sift, matcher, rep_i, rep_j)
             if m is None:
                 continue
-            supersedes = (m['ret_ab'] >= 0.82 and m['cov_a'] >= 0.85 and m['ink_b'] >= m['ink_a'] * 1.15)
-            equivalent = min(m['ret_ab'], m['ret_ba']) >= 0.72
-            if supersedes or equivalent:
+            near = (j - i) <= 2
+            equivalent = min(m['ret_ab'], m['ret_ba']) >= 0.70 and min(m['cov_a'], m['cov_b']) >= 0.65
+            supersedes = near and (m['ret_ab'] >= 0.78 and m['cov_a'] >= 0.80 and m['ink_b'] >= m['ink_a'] * 1.05)
+            contained_repeat = near and (m['ret_ba'] >= 0.82 and m['cov_b'] >= 0.80 and m['ink_a'] >= m['ink_b']
+                                         and ((rep_j[0]['end'] - rep_j[0]['start']) <= 6.0 or rep_j[5] >= 0.15))
+            if contained_repeat:
+                clusters[i]['members'].extend(clusters[j]['members'])
+                merged_away.add(j)
+            elif supersedes or equivalent:
                 clusters[j]['members'].extend(clusters[i]['members'])
-                if not supersedes and int(rep_i[3].sum()) > int(rep_j[3].sum()):
+                if equivalent and _rep_score(rep_i) > _rep_score(rep_j):
                     clusters[j]['rep'] = rep_i
                 merged_away.add(i)
                 break
@@ -772,11 +879,10 @@ def consolidate_camera_pages(root, folder, pages, frames, config):
             key=lambda fid: frame_order.get(fid, 0),
         )
         merged['source_frame_ids'] = all_fids
-        # Rank representative equivalents and each member's cleanest/sharpest frames first.
         ranked_equiv = list(dict.fromkeys(
             list(rep_page.get('content_equivalent_candidate_ids', []))
             + [rep_page['selected_frame_id']]
-            + [fid for m in sorted(members, key=lambda entry: int(entry[3].sum()), reverse=True)
+            + [fid for m in sorted(members, key=_rep_score, reverse=True)
                for fid in (list(m[0].get('content_equivalent_candidate_ids', []))[:3] + [m[0]['selected_frame_id']])]
         ))
         merged['content_equivalent_candidate_ids'] = [fid for fid in ranked_equiv if fid in all_fids]
@@ -786,7 +892,7 @@ def consolidate_camera_pages(root, folder, pages, frames, config):
     return consolidated
 
 
-def build_pages(root,folder,frames,config,duration,metrics,progress=None, **observation_options):
+def build_pages(root,folder,frames,config,duration,metrics,progress=None, *, person_detector=None, **observation_options):
     from functools import lru_cache
 
     @lru_cache(maxsize=24)
@@ -799,5 +905,5 @@ def build_pages(root,folder,frames,config,duration,metrics,progress=None, **obse
     for page in result['pages']:
         for field,suffix in [('terminal_ink_mask','.target.png'),('analysis_board_mask','.board.png'),('terminal_absence_evidence','.evidence.npz')]:
             page[field]=(folder/(page['id']+suffix)).relative_to(root).as_posix()
-    result['pages'] = consolidate_camera_pages(root, folder, result['pages'], frames, config)
+    result['pages'] = consolidate_camera_pages(root, folder, result['pages'], frames, config, person_detector=person_detector)
     return result

@@ -11,20 +11,22 @@ from easylecture.scene_recovery import (
 from easylecture.vision import Config
 
 
-def _chalkboard_scene(width=480, height=360, text_lines=('y = x^2 + 1', 'dy/dx = 2x'), shift=(0, 0), zoom=1.0):
-    rng = np.random.default_rng(7)
+def _chalkboard_scene(width=480, height=360, text_lines=('y = x^2 + 1', 'dy/dx = 2x'), shift=(0, 0), zoom=1.0, seed=7, with_rail=True):
+    rng = np.random.default_rng(seed)
     canvas = np.full((height * 2, width * 2, 3), 38, np.uint8)
     # Add subtle chalkboard slate grain so SIFT has natural texture.
     noise = rng.integers(-6, 7, size=canvas.shape, dtype=np.int16)
     canvas = np.clip(canvas.astype(np.int16) + noise, 0, 255).astype(np.uint8)
-    # Draw chalk rail + vertical divider + formulas on the main chalkboard area.
+    # Draw chalk rail + formulas on the main chalkboard area.
     base_x, base_y = width // 2 + 40, height // 2 + 30
-    cv2.line(canvas, (base_x - 20, base_y + 180), (base_x + 420, base_y + 180), (190, 190, 190), 4)
+    if with_rail:
+        cv2.line(canvas, (base_x - 20, base_y + 180), (base_x + 420, base_y + 180), (190, 190, 190), 4)
     for idx, line in enumerate(text_lines):
-        cv2.putText(
-            canvas, line, (base_x + 20, base_y + 50 + idx * 55),
-            cv2.FONT_HERSHEY_SIMPLEX, 1.0, (235, 235, 235), 2, cv2.LINE_AA,
-        )
+        if line:
+            cv2.putText(
+                canvas, line, (base_x + 20, base_y + 50 + idx * 55),
+                cv2.FONT_HERSHEY_SIMPLEX, 1.0, (235, 235, 235), 2, cv2.LINE_AA,
+            )
     M = np.float32([
         [zoom, 0.0, width / 2 - (base_x + 180 + shift[0]) * zoom],
         [0.0, zoom, height / 2 - (base_y + 90 + shift[1]) * zoom],
@@ -151,3 +153,101 @@ def test_audience_and_rail_exclusion_passes_clear_board_and_returns_native_resel
     assert res['verification_status'] == 'passed'
     assert res['selected_scene_id'] == 'f1'
     assert np.array_equal(cv2.imread(str(tmp_path / res['image'])), img1)
+
+
+def test_person_aware_consolidation_drops_empty_and_prefers_clear_duplicate(tmp_path):
+    img_clear = _chalkboard_scene(
+        text_lines=('f(x) = x^3 + 2x', 'df/dx = 3x^2 + 2', 'd2f/dx2 = 6x', 'Slope at x=1 is 5'),
+        seed=11, with_rail=False,
+    )
+    img_occ = img_clear.copy()
+    # Add a bright lecturer silhouette on the right edge (still leaving enough strokes on left).
+    cv2.rectangle(img_occ, (340, 80), (440, 340), (210, 210, 210), -1)
+    img_empty = _chalkboard_scene(text_lines=('',), seed=12, with_rail=False)
+    img_other = _chalkboard_scene(
+        text_lines=('Integral x dx', 'Area = 0.5 x^2', 'Limits a to b', 'Result = F(b)-F(a)'),
+        seed=13, with_rail=False,
+    )
+
+    board = np.zeros((360, 480), np.uint8)
+    board[100:290, 20:460] = 255
+    specs = [
+        ('f0', 0.0, 10.0, img_occ, True),
+        ('f1', 10.0, 20.0, img_other, False),
+        ('f2', 20.0, 30.0, img_clear, False),   # Wide-window duplicate of f0 without occlusion
+        ('f3', 30.0, 40.0, img_empty, False),   # Blank board should be dropped
+    ]
+    frames, pages = [], []
+    mask_map = {}
+    for idx, (fid, start, end, im, has_person) in enumerate(specs):
+        fname = f'{fid}.png'
+        cv2.imwrite(str(tmp_path / fname), im)
+        frames.append(dict(id=fid, time=start, image=fname, width=480, height=360))
+        pm = np.zeros((360, 480), bool)
+        if has_person:
+            pm[75:350, 335:445] = True
+        mask_map[im.tobytes()] = pm
+        bname, tname = f'p{idx:05d}.board.png', f'p{idx:05d}.target.png'
+        cv2.imwrite(str(tmp_path / bname), board)
+        ink = (cv2.cvtColor(im, cv2.COLOR_BGR2GRAY) > 130).astype(np.uint8) * 255
+        cv2.imwrite(str(tmp_path / tname), ink)
+        pages.append(dict(
+            id=f'p{idx:05d}', scene=idx, start=start, end=end,
+            source_frame_ids=[fid], selected_frame_id=fid,
+            content_equivalent_candidate_ids=[fid],
+            boundary_reason='end_of_video' if idx == 3 else 'camera_or_scene_change',
+            analysis_board_mask=bname, terminal_ink_mask=tname,
+        ))
+    cons = consolidate_camera_pages(
+        tmp_path, tmp_path, pages, frames, Config(),
+        person_detector=lambda im: mask_map[im.tobytes()],
+    )
+    assert len(cons) == 2
+    assert {c['selected_frame_id'] for c in cons} == {'f1', 'f2'}
+
+
+def test_negligible_border_unknown_upgrades_partial_composition_to_passed(tmp_path, monkeypatch):
+    import easylecture.scene_recovery as recovery
+
+    base = _chalkboard_scene(text_lines=('a^2 + b^2 = c^2', 'E = mc^2', 'F = ma'))
+    h, w = base.shape[:2]
+    ink = cv2.cvtColor(base, cv2.COLOR_BGR2GRAY) > 130
+    # f0 is occluded over left writing + tiny 4x4 blank corner speck [345:355, 100:104].
+    # Donors f1, f2 witness left writing cleanly while occluding right writing and the tiny blank speck.
+    d0 = base.copy()
+    p0 = np.zeros((h, w), bool); p0[110:260, 40:180] = True; p0[345:355, 100:104] = True
+    d0[p0] = 20
+    d1 = base.copy()
+    p1 = np.zeros((h, w), bool); p1[110:260, 260:380] = True; p1[345:355, 100:104] = True
+    d1[p1] = 20
+    d2 = d1.copy()
+    p2 = p1.copy()
+
+    board = np.ones((h, w), np.uint8) * 255
+    cv2.imwrite(str(tmp_path / 'f0.png'), d0)
+    cv2.imwrite(str(tmp_path / 'f1.png'), d1)
+    cv2.imwrite(str(tmp_path / 'f2.png'), d2)
+    cv2.imwrite(str(tmp_path / 'p0.board.png'), board)
+    cv2.imwrite(str(tmp_path / 'p0.target.png'), ink.astype(np.uint8) * 255)
+    blank = np.where(ink, -1.0, 2.0).astype(np.float32)
+    pos = np.where(ink, 2.0, -1.0).astype(np.float32)
+    np.savez(tmp_path / 'p0.evidence.npz', last_blank_seconds=blank, last_positive_seconds=pos)
+    frames = {
+        'f0': dict(id='f0', time=0.0, image='f0.png'),
+        'f1': dict(id='f1', time=3.0, image='f1.png'),
+        'f2': dict(id='f2', time=4.0, image='f2.png'),
+    }
+    page = dict(
+        id='p00000', selected_frame_id='f0', source_frame_ids=['f0', 'f1', 'f2'],
+        analysis_board_mask='p0.board.png', terminal_ink_mask='p0.target.png',
+        terminal_absence_evidence='p0.evidence.npz',
+    )
+    out = tmp_path / 'out'; out.mkdir()
+    masks = iter([p0, p1, p2])
+    monkeypatch.setattr(recovery, 'register_candidate', lambda *args: np.eye(2, 3, dtype=np.float32))
+    res = recover_page_scene(
+        tmp_path, out, page, frames, Config(), lambda _im: next(masks),
+        feature_observation=lambda _fid, im: dict(ink=cv2.cvtColor(im, cv2.COLOR_BGR2GRAY) > 130),
+    )
+    assert res['scene_recovery_status'] == 'composited'
+    assert res['verification_status'] == 'passed'

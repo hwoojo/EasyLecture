@@ -168,8 +168,10 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
         states = copy.deepcopy(analyzed["states"])
         report("누적 판서 구간과 완성 원본 선정")
         mode_key = [ink_signature] if ink_signature is not None else []
-        page_analysis = run_stage(root, "pages", [fingerprint, analysis_config, *mode_key],
+        page_scene_key = scene_key if (scene_key and config.reconstruction) else []
+        page_analysis = run_stage(root, "pages", [fingerprint, analysis_config, *mode_key, *page_scene_key],
             lambda folder: build_pages(root, folder, frames, config, meta["duration"], analyzed["metrics"], report,
+                                       person_detector=detect_person if (scene_key and config.reconstruction) else None,
                                        **observation_options),
             force="pages" in rerun)
         pages = copy.deepcopy(page_analysis["pages"])

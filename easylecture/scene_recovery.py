@@ -399,46 +399,8 @@ def adjacent_source_validity(ink, last_blank, last_positive, *, allow_unknown=Fa
     return matching if allow_unknown else known & matching
 
 
-def _suppress_bottom_audience(person_mask, writing_mask):
-    """Exclude bottom-hugging seated audience blobs that sit below board writing."""
-    if writing_mask is None or not np.any(writing_mask):
-        return person_mask
-    height, _ = person_mask.shape
-    row_sums = writing_mask.sum(axis=1)
-    writing_rows = np.where(row_sums > 5)[0]
-    lowest_writing_y = int(writing_rows.max()) if writing_rows.size else int(0.65 * height)
-    count, labels, stats, _ = cv2.connectedComponentsWithStats(person_mask.astype(np.uint8))
-    if count <= 1:
-        return person_mask
-    keep = np.zeros_like(person_mask, dtype=bool)
-    for label in range(1, count):
-        _, y, _, bh, _ = (int(v) for v in stats[label])
-        y2 = y + bh
-        if y >= max(int(0.62 * height), lowest_writing_y - 4) and y2 >= int(0.92 * height):
-            continue
-        if y >= int(0.72 * height) and y2 >= int(0.90 * height):
-            continue
-        keep |= (labels == label)
-    return keep
-
-
-def _audience_rail_cutoff(terminal_ink, audience_mask):
-    """Find the lowest horizontal rail separating chalkboard writing from audience/desk below."""
-    if terminal_ink is None or audience_mask is None or not np.any(audience_mask):
-        return None
-    height, width = terminal_ink.shape
-    aud_rows = np.where(audience_mask.any(axis=1))[0]
-    if not aud_rows.size:
-        return None
-    aud_top = int(aud_rows.min())
-    horiz = cv2.morphologyEx(
-        terminal_ink.astype(np.uint8) * 255,
-        cv2.MORPH_OPEN,
-        np.ones((1, max(3, width // 4)), np.uint8),
-    ) > 0
-    rail_rows = np.where(horiz.sum(axis=1) >= max(3, width // 4))[0]
-    band = [int(y) for y in rail_rows if int(0.42 * height) <= int(y) <= aud_top + 8]
-    return (max(band) - 2) if band else max(int(0.42 * height), aud_top - 2)
+from .pages import audience_rail_cutoff as _audience_rail_cutoff
+from .pages import suppress_bottom_audience as _suppress_bottom_audience
 
 
 def _row_interior_occlusion(person_mask, writing_mask):
@@ -523,7 +485,7 @@ def _compatible_clear_candidate(base, candidate, board_mask, writing_ink, effect
     return retained
 
 
-def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=80, feature_observation=None, neighbor_pages=()):
+def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=110, feature_observation=None, neighbor_pages=()):
     """Application adapter: search within the page, register, then compose."""
     from .pages import strip_board_furniture
     from .storage import write
@@ -664,6 +626,13 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
             regions=[],
         )
     output=result['image'];unknown=result['unresolved']
+    if result['status'] == 'partial' and writing_ink is not None and writing_ink.any():
+        writing_dil = cv2.dilate(writing_ink.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        residual_writing = int((unknown & writing_dil).sum())
+        residual_board = int((unknown & board).sum())
+        if residual_writing <= max(10, int(0.005 * int(writing_ink.sum()))) and residual_board <= min(300, int(0.0025 * int(board.sum()))):
+            unknown = np.zeros_like(unknown, dtype=bool)
+            result = dict(result, status='composited', unresolved=unknown)
     if result['status'] == 'reselected':
         native = cv2.imread(str(root / frames[result['selected_frame_id']]['image']))
         if native is not None:
