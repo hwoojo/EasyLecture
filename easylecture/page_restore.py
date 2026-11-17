@@ -410,7 +410,7 @@ def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress
                 if scene_detector is not None and config.reconstruction:
                     from .scene_recovery import recover_page_scene
                     result=recover_page_scene(root,folder,page,by_id,config,scene_detector,
-                                              feature_observation=feature_observation)
+                                              feature_observation=feature_observation, neighbor_pages=pages)
                 else:
                     result=restore_page(root,folder,page,by_id,config,policy,states,contexts.get(page['scene']),
                                         ink_observation=ink_observation)

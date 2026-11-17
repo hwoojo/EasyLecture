@@ -120,11 +120,11 @@ def observations(root, folder, frames, config, progress=None, *, ink_observation
                 sharp=np.concatenate([c['sharp'] for c in chunks]), shape=tuple(chunks[0]['shape']))
 
 
-def opencv_feature_reader(root, frames, config):
-    """Read a bounded number of existing OpenCV chunks for native-size reuse."""
+def opencv_feature_reader(root, frames, config, *, ink_signature=None):
+    """Read a bounded number of cached observation chunks and map to frame geometry."""
     from functools import lru_cache
 
-    folder = observation_cache(root, frames, config)
+    folder = observation_cache(root, frames, config, ink_signature)
     indices = {frame['id']: index for index, frame in enumerate(frames)}
 
     @lru_cache(maxsize=2)
@@ -135,19 +135,35 @@ def opencv_feature_reader(root, frames, config):
         with np.load(path) as data:
             return {name: data[name].copy() for name in ('ink', 'mask', 'shape')}
 
+    def map_to_frame(mask_2d, frame_shape):
+        h, w = frame_shape
+        if tuple(config.roi) == (0., 0., 1., 1.) and mask_2d.shape == (h, w):
+            return mask_2d
+        rx, ry, rw, rh = config.roi
+        x0, y0 = int(rx * w), int(ry * h)
+        x1, y1 = max(int((rx + rw) * w), x0 + 1), max(int((ry + rh) * h), y0 + 1)
+        out = np.zeros((h, w), dtype=bool)
+        out[y0:y1, x0:x1] = cv2.resize(mask_2d.astype(np.uint8), (x1 - x0, y1 - y0),
+                                       interpolation=cv2.INTER_NEAREST) > 0
+        return out
+
     def read_features(frame_id, image):
-        if tuple(config.roi) != (0., 0., 1., 1.) or image.shape[1] > config.analysis_width:
+        index = indices.get(frame_id)
+        if index is None:
             return None
-        index = indices[frame_id]
         start = index - index % OPENCV_CHUNK_SIZE
         chunk = load_chunk(start)
-        if chunk is None or tuple(chunk['shape']) != image.shape[:2]:
+        if chunk is None:
             return None
-        shape = image.shape[:2]
+        shape = tuple(int(v) for v in chunk['shape'])
         count = int(np.prod(shape))
         offset = index - start
         unpack = lambda name: np.unpackbits(chunk[name][offset], count=count).reshape(shape).astype(bool)
-        return dict(ink=unpack('ink'), foreground=unpack('mask'))
+        frame_shape = image.shape[:2]
+        return dict(
+            ink=map_to_frame(unpack('ink'), frame_shape),
+            foreground=map_to_frame(unpack('mask'), frame_shape),
+        )
 
     return read_features
 
@@ -247,11 +263,6 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None, sou
                                         unpack('mask',i-1),unpack('mask',i),mat))
             if ((small_shift or supported_shift) and abs(camera.get('scale',1)-1)<.03
                 and abs(camera.get('rotation_degrees',0))<2):
-                for j in range(epoch_start,i):
-                    for kind in ('ink','mask'):
-                        warped=cv2.warpAffine(unpack(kind,j).astype('uint8'),mat,(shape[1],shape[0]),
-                            flags=cv2.INTER_NEAREST,borderValue=1 if kind=='mask' else 0)
-                        data[kind][j]=np.packbits(warped)
                 alignment_steps.append((epoch_start,i,mat))
                 aligned_ids.add(f['id'])
                 alignment_events.append(dict(time=f['time'],kind='analysis_camera_alignment',transform=matrix,
@@ -259,6 +270,29 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None, sou
                                              output_pixels_unchanged=True))
         if metric.get('event') in ('camera_motion','scene_cut') and f['id'] not in aligned_ids:
             epoch_start=i
+    frame_transforms=[None]*len(frames)
+    if alignment_steps:
+        steps_by_epoch={}
+        for epoch,step_index,step in alignment_steps:
+            steps_by_epoch.setdefault(epoch,[]).append((step_index,step))
+        for epoch,steps in steps_by_epoch.items():
+            end_by_index={step_index:np.vstack([step,[0,0,1]]).astype('float32') for step_index,step in steps}
+            running=np.eye(3,dtype='float32')
+            changed=False
+            for j in range(steps[-1][0]-1,epoch-1,-1):
+                step_mat=end_by_index.get(j+1)
+                if step_mat is not None:
+                    running=running @ step_mat
+                    changed=True
+                if changed:
+                    frame_transforms[j]=running.copy()
+        for j,transform in enumerate(frame_transforms):
+            if transform is not None:
+                mat=transform[:2]
+                for kind in ('ink','mask'):
+                    warped=cv2.warpAffine(unpack(kind,j).astype('uint8'),mat,(shape[1],shape[0]),
+                        flags=cv2.INTER_NEAREST,borderValue=1 if kind=='mask' else 0)
+                    data[kind][j]=np.packbits(warped)
     # Static frame/rail components at the image edge are not inscriptions.
     # Derive exclusions from source observations, never from annotation masks.
     sample=np.linspace(0,len(frames)-1,min(64,len(frames)),dtype=int)
@@ -298,9 +332,9 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None, sou
     times = np.array([f['time'] for f in frames])
     def aligned_detail(index):
         detail=source_detail(index)
-        for epoch,step_index,step in alignment_steps:
-            if epoch<=index<step_index:
-                detail=cv2.warpAffine(detail,step,(shape[1],shape[0]))
+        transform=frame_transforms[index]
+        if transform is not None:
+            detail=cv2.warpAffine(detail,transform[:2],(shape[1],shape[0]))
         return detail
 
     def retained_source_strokes(candidate, onset, end):
@@ -404,10 +438,7 @@ def group_pages(frames, data, config, duration, metrics=(), diagnostic=None, sou
         if best['extra_fraction']>.05:
             flags.append('terminal_content_uncertain')
         selected_index=frame_indices[best['source_frame_id']]
-        transform=np.eye(3,dtype='float32')
-        for epoch,step_index,step in alignment_steps:
-            if epoch<=selected_index<step_index:
-                transform=np.vstack([step,[0,0,1]])@transform
+        transform=frame_transforms[selected_index] if frame_transforms[selected_index] is not None else np.eye(3,dtype='float32')
         inverse=cv2.invertAffineTransform(transform[:2].astype('float32'))
         native_target=cv2.warpAffine(target.astype('uint8'),inverse,(shape[1],shape[0]),flags=cv2.INTER_NEAREST).astype(bool)
         native_board=cv2.warpAffine((~fixtures_for(selected_index)).astype('uint8'),inverse,(shape[1],shape[0]),flags=cv2.INTER_NEAREST).astype(bool)

@@ -3,13 +3,165 @@
 The caller must isolate one writing state and register images to the selected
 frame. Person masks include a safety margin. No unobserved pixels are filled.
 """
+from collections import OrderedDict
+import hashlib
+import threading
+
 import cv2
 import numpy as np
+
+_K9 = np.ones((9, 9), np.uint8)
+_THREAD_LOCAL = threading.local()
+_ORB_CACHE_LIMIT = 8
+
+
+def _register_orb_state():
+    state = getattr(_THREAD_LOCAL, "register_orb_state", None)
+    if state is None:
+        state = {
+            "detector": cv2.ORB_create(nfeatures=2500, fastThreshold=4, edgeThreshold=8, patchSize=21),
+            "matcher": cv2.BFMatcher(cv2.NORM_HAMMING),
+            "cache": OrderedDict(),
+        }
+        _THREAD_LOCAL.register_orb_state = state
+    return state
+
+
+def _register_orb_features(image, occlusion):
+    state = _register_orb_state()
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    gray_digest = hashlib.blake2b(np.ascontiguousarray(gray), digest_size=16).digest()
+    occ_u8 = np.ascontiguousarray(occlusion, dtype=np.uint8)
+    mask_digest = hashlib.blake2b(occ_u8, digest_size=16).digest()
+    cache_key = (gray_digest, mask_digest, gray.shape)
+    cache = state["cache"]
+    cached = cache.get(cache_key)
+    if cached is not None:
+        cache.move_to_end(cache_key)
+        return cached
+    keypoints, descriptors = state["detector"].detectAndCompute(gray, (~occlusion).astype("uint8") * 255)
+    pts = np.float32([kp.pt for kp in keypoints]) if keypoints else np.empty((0, 2), dtype=np.float32)
+    value = (pts, descriptors)
+    cache[cache_key] = value
+    if len(cache) > _ORB_CACHE_LIMIT:
+        cache.popitem(last=False)
+    return value
+
+
+def _measure_ink_for_frame(image, config):
+    from .vision import measure_features, small
+
+    h, w = image.shape[:2]
+    if tuple(config.roi) == (0., 0., 1., 1.) and w <= config.analysis_width:
+        return measure_features(image, config.board)['ink']
+    small_ink = measure_features(small(image, config), config.board)['ink']
+    rx, ry, rw, rh = config.roi
+    x0, y0 = int(rx * w), int(ry * h)
+    x1, y1 = max(int((rx + rw) * w), x0 + 1), max(int((ry + rh) * h), y0 + 1)
+    out = np.zeros((h, w), dtype=bool)
+    out[y0:y1, x0:x1] = cv2.resize(small_ink.astype(np.uint8), (x1 - x0, y1 - y0),
+                                   interpolation=cv2.INTER_NEAREST) > 0
+    return out
+
+
+def compose_regions(frames, accepted, selected, board, expected, visibility, near_ink, tolerance):
+    """Choose connected, witnessed donor regions before assigning their pixels."""
+    shape = board.shape
+    selected_index = next(index for index, frame in enumerate(frames) if frame is selected)
+    unresolved = board & ~visibility[selected['id']]
+    output = selected['image'].copy()
+    provenance = np.full(shape, -1, np.int32)
+    provenance[visibility[selected['id']]] = selected_index
+    witnesses = np.full(shape, -1, np.int32)
+    region_map = np.zeros(shape, np.int32)
+    source_indices = {frame['id']: index for index, frame in enumerate(frames)}
+    bounds = {}
+    candidates = []
+    kernel = np.ones((3, 3), np.uint8)
+    for donor in accepted:
+        if donor is selected:
+            continue
+        donor_image = donor['image']
+        donor_u8 = donor_image.dtype == np.uint8
+        donor_i16 = None if donor_u8 else donor_image.astype('int16')
+        donor_visible = visibility[donor['id']]
+        eligible = donor_visible & (~expected | near_ink[donor['id']])
+        support = np.zeros(shape, bool)
+        supporting_source = np.full(shape, -1, np.int32)
+        for witness in accepted:
+            if witness is donor or witness is selected:
+                continue
+            if witness['id'] not in bounds:
+                lo_i16 = cv2.erode(witness['image'], kernel).astype('int16') - tolerance
+                hi_i16 = cv2.dilate(witness['image'], kernel).astype('int16') + tolerance
+                bounds[witness['id']] = (
+                    np.clip(lo_i16, 0, 255).astype('uint8'),
+                    np.clip(hi_i16, 0, 255).astype('uint8'),
+                    lo_i16,
+                    hi_i16,
+                )
+            lo_u8, hi_u8, lo_i16, hi_i16 = bounds[witness['id']]
+            if donor_u8 and witness['image'].dtype == np.uint8:
+                cond = (donor_image >= lo_u8) & (donor_image <= hi_u8)
+            else:
+                d_i16 = donor_i16 if donor_i16 is not None else donor_image.astype('int16')
+                cond = (d_i16 >= lo_i16) & (d_i16 <= hi_i16)
+            agreement = cond[:, :, 0] & cond[:, :, 1] & cond[:, :, 2]
+            supported = eligible & visibility[witness['id']] & agreement
+            first_support = supported & ~support
+            supporting_source[first_support] = source_indices[witness['id']]
+            support |= supported
+        # Keep broad supported regions and independently supported writing strokes.
+        broad = cv2.morphologyEx(support.astype('uint8'), cv2.MORPH_OPEN, kernel).astype(bool)
+        trusted = support & (broad | (expected & near_ink[donor['id']]))
+        count, labels, stats, _ = cv2.connectedComponentsWithStats(trusted.astype('uint8'))
+        for component in range(1, count):
+            x, y, width, height, _ = (int(value) for value in stats[component])
+            area = np.s_[y:y+height, x:x+width]
+            mask = (labels[area] == component) & unresolved[area]
+            if not mask.any():
+                continue
+            local_y, local_x = np.nonzero(mask)
+            left, top = int(local_x.min()), int(local_y.min())
+            right, bottom = int(local_x.max()) + 1, int(local_y.max()) + 1
+            box = np.s_[y+top:y+bottom, x+left:x+right]
+            clipped = mask[top:bottom, left:right]
+            candidates.append(dict(source=source_indices[donor['id']], x=x+left, y=y+top,
+                width=right-left, height=bottom-top, mask=np.packbits(clipped),
+                witnesses=supporting_source[box][clipped].copy(),
+                writing=int((clipped & expected[box]).sum()), pixels=int(clipped.sum())))
+    candidates.sort(key=lambda candidate: (candidate['writing'], candidate['pixels']), reverse=True)
+    regions = []
+    for candidate in candidates:
+        x, y, width, height = (candidate[name] for name in ('x', 'y', 'width', 'height'))
+        area = np.s_[y:y+height, x:x+width]
+        mask = np.unpackbits(candidate['mask'], count=width*height).reshape(height, width).astype(bool)
+        take = mask & unresolved[area]
+        if not take.any():
+            continue
+        witness = np.full((height, width), -1, np.int32)
+        witness[mask] = candidate['witnesses']
+        donor = frames[candidate['source']]
+        output[area][take] = donor['image'][area][take]
+        provenance[area][take] = candidate['source']
+        witnesses[area][take] = witness[take]
+        unresolved[area][take] = False
+        components, labels, stats, _ = cv2.connectedComponentsWithStats(take.astype('uint8'))
+        for component in range(1, components):
+            component_mask = labels == component
+            region_id = len(regions) + 1
+            region_map[area][component_mask] = region_id
+            cx, cy, cw, ch, pixels = (int(value) for value in stats[component])
+            regions.append(dict(id=region_id, source_frame_id=donor['id'],
+                witness_frame_ids=[frames[index]['id'] for index in np.unique(witness[component_mask])],
+                bbox=[x+cx, y+cy, cw, ch], pixels=pixels))
+    return output, unresolved, provenance, witnesses, region_map, regions
 
 
 def recover_scene(frames, selected_id, board_mask, *, minimum_overlap=.1,
                   maximum_ink_disagreement=.08, max_blank_difference=25,
-                  witness_tolerance=18, terminal_ink=None):
+                  witness_tolerance=18, terminal_ink=None, allow_composition=True):
+    """Return a verified scene; search-only calls return None without a clear source."""
     if len({f['id'] for f in frames}) != len(frames):
         raise ValueError('Duplicate source IDs')
     selected=next((f for f in frames if f['id']==selected_id),None)
@@ -25,28 +177,27 @@ def recover_scene(frames, selected_id, board_mask, *, minimum_overlap=.1,
         if np.asarray(f['image']).shape!=base.shape or any(np.asarray(f[k]).shape!=shape for k in ('person','ink','valid')):
             raise ValueError('All images and masks must be registered to the selected frame')
     visible=lambda f:board & np.asarray(f['valid'],bool) & ~np.asarray(f['person'],bool)
-    # Repeatedly observed strokes must not be replaced by blank earlier frames.
-    votes=sum((near(np.asarray(f['ink'],bool)) & visible(f)).astype('uint16') for f in frames)
-    expected=votes>=2
-    if terminal_ink is not None:
-        target = np.asarray(terminal_ink, dtype=bool)
-        if target.shape != shape:
-            raise ValueError('Terminal writing must match the selected board geometry')
-        expected |= near(target)
+    if terminal_ink is not None and np.asarray(terminal_ink).shape != shape:
+        raise ValueError('Terminal writing must match the selected board geometry')
     accepted=[selected];rejected=[]
     a_visible=visible(selected)
     for f in frames:
         if f is selected: continue
         common=a_visible & visible(f)
+        if f.get('external'):
+            geometry = np.asarray(f.get('comparison_valid', f['valid']), bool)
+            common = a_visible & board & geometry & ~np.asarray(f['person'], bool)
         a_ink=np.asarray(selected['ink'],bool);b_ink=np.asarray(f['ink'],bool)
         content=common & (a_ink|b_ink)
         disagreement=common & ((a_ink & ~near(b_ink)) | (b_ink & ~near(a_ink)))
         blank=common & ~near(a_ink|b_ink)
         # No overlap means there is no evidence of content or photometric compatibility.
         reason=None
-        if common.sum()<board.sum()*minimum_overlap or not blank.any():reason='insufficient_common_visible_board'
+        if f.get('external') and content.sum() < max(20, int(board.sum()*.001)):
+            reason='insufficient_shared_writing_for_adjacent_page'
+        elif common.sum()<board.sum()*minimum_overlap or not blank.any():reason='insufficient_common_visible_board'
         elif disagreement.sum()/max(1,content.sum())>maximum_ink_disagreement:reason='different_visible_writing'
-        elif np.percentile(np.abs(base.astype('float32')-f['image'].astype('float32'))[blank],75)>max_blank_difference:reason='incompatible_lighting_or_alignment'
+        elif np.percentile(cv2.absdiff(base, f['image'])[blank] if base.dtype == np.uint8 and f['image'].dtype == np.uint8 else np.abs(base.astype('float32')-f['image'].astype('float32'))[blank], 75) > max_blank_difference:reason='incompatible_lighting_or_alignment'
         # Compare visible writing with ALL accepted donors: two donors may reveal
         # an erased/rewritten region hidden in the base frame.
         if reason is None:
@@ -59,6 +210,12 @@ def recover_scene(frames, selected_id, board_mask, *, minimum_overlap=.1,
                     reason='conflicting_donor_writing';break
         if reason:rejected.append(dict(frame_id=f['id'],reason=reason))
         else:accepted.append(f)
+    visibility = {frame['id']: visible(frame) for frame in accepted}
+    near_ink = {frame['id']: near(np.asarray(frame['ink'], bool)) for frame in accepted}
+    votes = sum((near_ink[frame['id']] & visibility[frame['id']]).astype('uint16') for frame in accepted)
+    expected = votes >= 2
+    if terminal_ink is not None:
+        expected |= near(np.asarray(terminal_ink, bool)) & board
     # Seek a single complete observed board before attempting synthesis.
     clean=[f for f in accepted if np.all(visible(f)[board]) and
            (f is selected or not np.any(expected & ~near(np.asarray(f['ink'],bool))))]
@@ -66,37 +223,16 @@ def recover_scene(frames, selected_id, board_mask, *, minimum_overlap=.1,
         chosen=selected if any(f is selected for f in clean) else clean[0]
         return dict(image=chosen['image'].copy(),status='original' if chosen is selected else 'reselected',
                     selected_frame_id=chosen['id'],source_ids=[chosen['id']],
-                    provenance=np.full(shape,next(i for i,f in enumerate(frames) if f is chosen),np.int32),witnesses=np.full(shape,-1,np.int32),unresolved=np.zeros(shape,bool),rejected=rejected)
-    output=base.copy();unresolved=board & ~a_visible
-    witnesses=np.full(shape,-1,np.int32)
-    provenance=np.full(shape,-1,np.int32);provenance[a_visible]=next(i for i,f in enumerate(frames) if f is selected)
-    witness_bounds = {}
-    for donor in accepted[1:]:
-        available=unresolved&visible(donor)
-        available &= ~expected | near(np.asarray(donor['ink'],bool))
-        # Two distinct observations must agree before a hidden pixel is copied.
-        for witness in accepted:
-            if not available.any():
-                break
-            if witness is donor or witness is selected:continue
-            if witness['id'] not in witness_bounds:
-                neighborhood = np.ones((3, 3), np.uint8)
-                low = cv2.erode(witness['image'], neighborhood).astype('int16') - witness_tolerance
-                high = cv2.dilate(witness['image'], neighborhood).astype('int16') + witness_tolerance
-                witness_bounds[witness['id']] = (low, high)
-            low, high = witness_bounds[witness['id']]
-            # A one-pixel residual alignment error must not punch holes through
-            # a stroke that both observations expose. Copy the original donor.
-            agreement = ((donor['image'] >= low) & (donor['image'] <= high)).all(axis=2)
-            take=available&visible(witness)&agreement
-            output[take]=donor['image'][take]
-            provenance[take]=next(i for i,f in enumerate(frames) if f is donor)
-            witnesses[take]=next(i for i,f in enumerate(frames) if f is witness)
-            unresolved[take]=False;available[take]=False
+                    provenance=np.full(shape,next(i for i,f in enumerate(frames) if f is chosen),np.int32),witnesses=np.full(shape,-1,np.int32),unresolved=np.zeros(shape,bool),rejected=rejected,region_map=np.zeros(shape,np.int32),regions=[])
+    if not allow_composition:
+        return None
+    output, unresolved, provenance, witnesses, region_map, regions = compose_regions(
+        frames, accepted, selected, board, expected, visibility, near_ink, witness_tolerance)
     copied=(provenance>=0)&~a_visible&board
     return dict(image=output,status=('partial' if unresolved.any() else 'composited') if copied.any() else 'unresolved',
                 selected_frame_id=selected_id,source_ids=[f['id'] for i,f in enumerate(frames) if np.any(provenance==i)],
-                provenance=provenance,witnesses=witnesses,unresolved=unresolved,rejected=rejected)
+                provenance=provenance,witnesses=witnesses,unresolved=unresolved,rejected=rejected,
+                region_map=region_map,regions=regions)
 
 
 
@@ -116,15 +252,14 @@ def register_candidate(base, donor, base_occlusion, donor_occlusion):
     Returns base-to-donor affine geometry, for WARP_INVERSE_MAP, or None. A
     moving lecturer must not define the camera transform.
     """
-    detector=cv2.ORB_create(nfeatures=2500,fastThreshold=4,edgeThreshold=8,patchSize=21)
-    a=cv2.cvtColor(base,cv2.COLOR_BGR2GRAY);b=cv2.cvtColor(donor,cv2.COLOR_BGR2GRAY)
-    ka,da=detector.detectAndCompute(a,(~base_occlusion).astype('uint8')*255)
-    kb,db=detector.detectAndCompute(b,(~donor_occlusion).astype('uint8')*255)
+    pts_a, da = _register_orb_features(base, base_occlusion)
+    pts_b, db = _register_orb_features(donor, donor_occlusion)
     if da is None or db is None:return None
-    pairs=cv2.BFMatcher(cv2.NORM_HAMMING).knnMatch(da,db,k=2)
+    pairs=_register_orb_state()["matcher"].knnMatch(da,db,k=2)
     matches=[p[0] for p in pairs if len(p)==2 and p[0].distance<.72*p[1].distance]
     if len(matches)<8:return None
-    pa=np.float32([ka[m.queryIdx].pt for m in matches]);pb=np.float32([kb[m.trainIdx].pt for m in matches])
+    pa = pts_a[[m.queryIdx for m in matches]]
+    pb = pts_b[[m.trainIdx for m in matches]]
     transform,inliers=cv2.estimateAffinePartial2D(pa,pb,method=cv2.RANSAC,ransacReprojThreshold=1.5,maxIters=2000)
     if transform is None:return None
     good=inliers.ravel().astype(bool)
@@ -146,21 +281,76 @@ def register_candidate(base, donor, base_occlusion, donor_occlusion):
     return transform.astype('float32')
 
 
-def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=16, feature_observation=None):
-    """Application adapter: search within the page, register, then compose."""
-    from .storage import write
-    from .vision import measure_features
-    selected_id=page['selected_frame_id'];selected=frames[selected_id]
-    ids=[fid for fid in page['source_frame_ids'] if fid in frames]
-    barriers=page.get('writing_loss_barriers',[])
+def spread_frame_candidates(ids, frames, selected_time, limit):
+    """Bound inference while retaining nearby and temporally diverse sources."""
+    if limit <= 0:
+        return []
+    ids = list(dict.fromkeys(fid for fid in ids if fid in frames))
+    nearby = sorted(ids, key=lambda fid: (abs(frames[fid]['time'] - selected_time), fid))
+    if len(ids) <= limit:
+        return nearby
+    close_count = (limit + 1) // 2
+    chronological = sorted(ids, key=lambda fid: (frames[fid]['time'], fid))
+    positions = np.linspace(0, len(chronological)-1, limit-close_count, dtype=int)
+    chosen = list(dict.fromkeys(nearby[:close_count] + [chronological[index] for index in positions]))
+    chosen.extend(fid for fid in nearby if fid not in chosen)
+    return chosen[:limit]
+
+
+def scene_candidates(page, frames, neighbor_pages, limit):
+    """Reserve part of the candidate budget for adjacent page intervals."""
+    if limit < 1:
+        raise ValueError('Candidate limit must be positive')
+    selected_id = page['selected_frame_id']
+    selected_time = frames[selected_id]['time']
+    own = list(dict.fromkeys([selected_id] + page['source_frame_ids']))
     temporal = page.get('terminal_absence_evidence') and page.get('terminal_ink_mask')
     if not temporal:
-        ids=[fid for fid in ids if not any(min(frames[fid]['time'],selected['time'])<t<=max(frames[fid]['time'],selected['time']) for t in barriers)]
-    ids=sorted(set(ids),key=lambda fid:abs(frames[fid]['time']-selected['time']))
-    if len(ids)>max_candidates:
-        chronological=sorted(ids,key=lambda fid:frames[fid]['time'])
-        ids=list(dict.fromkeys(ids[:max_candidates//2]+[chronological[i] for i in np.linspace(0,len(chronological)-1,max_candidates//2,dtype=int)]))
-    ids=[selected_id]+[fid for fid in ids if fid!=selected_id]
+        barriers = page.get('writing_loss_barriers', [])
+        own = [fid for fid in own if fid in frames and not any(
+            min(frames[fid]['time'], selected_time) < time <= max(frames[fid]['time'], selected_time)
+            for time in barriers)]
+    origins = {fid: page['id'] for fid in own}
+    external = []
+    ordered = sorted(neighbor_pages, key=lambda item: (item['start'], item['end'], item['id']))
+    index = next((i for i, item in enumerate(ordered) if item['id'] == page['id']), None)
+    if temporal and index is not None:
+        neighbors = ordered[max(0, index-1):index] + ordered[index+1:index+2]
+        for neighbor in neighbors:
+            for fid in neighbor['source_frame_ids']:
+                if fid in frames and fid not in origins:
+                    external.append(fid)
+                    origins[fid] = neighbor['id']
+    own_limit = max(1, limit - 4) if external else limit
+    equivalent = [fid for fid in page.get('content_equivalent_candidate_ids', []) if fid in own]
+    preferred = spread_frame_candidates(equivalent, frames, selected_time, max(0, own_limit-1))
+    chosen = [selected_id] + [fid for fid in preferred if fid != selected_id]
+    remainder = spread_frame_candidates(own, frames, selected_time, own_limit)
+    chosen += [fid for fid in remainder if fid not in chosen][:own_limit-len(chosen)]
+    chosen = [selected_id] + [fid for fid in chosen if fid != selected_id]
+    chosen += spread_frame_candidates(external, frames, selected_time, limit-len(chosen))
+    if len(chosen) < limit:
+        remainder = spread_frame_candidates(own, frames, selected_time, limit)
+        chosen += [fid for fid in remainder if fid not in chosen][:limit-len(chosen)]
+    return chosen, origins
+
+
+def adjacent_source_validity(ink, last_blank, last_positive):
+    """An adjacent interval may support regions with known current-page content."""
+    near_ink = cv2.dilate(ink.astype('uint8'), np.ones((7, 7), np.uint8)).astype(bool)
+    known = (last_blank >= 0) | (last_positive >= 0)
+    current_blank = (last_blank >= 0) & (last_blank >= last_positive)
+    current_ink = (last_positive >= 0) & (last_positive > last_blank)
+    return known & ~(current_blank & ink) & ~(current_ink & ~near_ink)
+
+
+def recover_page_scene(root, folder, page, frames, config, detector, max_candidates=20, feature_observation=None, neighbor_pages=()):
+    """Application adapter: search within the page, register, then compose."""
+    from .storage import write
+    selected_id=page['selected_frame_id'];selected=frames[selected_id]
+    temporal = page.get('terminal_absence_evidence') and page.get('terminal_ink_mask')
+    barriers = page.get('writing_loss_barriers', [])
+    ids, origins = scene_candidates(page, frames, neighbor_pages, max_candidates)
     packed=[];transforms={};rejected=[]
     board = None
     selected_person_pixels = 0
@@ -200,14 +390,21 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
                 last_blank[region] = cv2.resize(blank, size, interpolation=cv2.INTER_NEAREST)
                 last_positive[region] = cv2.resize(positive, size, interpolation=cv2.INTER_NEAREST)
                 terminal_ink[region] = cv2.resize(target, size, interpolation=cv2.INTER_NEAREST) > 0
-        features = feature_observation(fid, image) if feature_observation is not None else None
-        if features is None:
-            features = measure_features(image, config.board)
         detected = np.asarray(detector(image), dtype=bool)
         if detected.shape != image.shape[:2]:
             raise ValueError('Person mask must match the source frame')
-        person = cv2.dilate(detected.astype('uint8'), np.ones((9,9),np.uint8)).astype(bool)
-        ink=features['ink'];valid=np.ones((h,w),bool)
+        person = cv2.dilate(detected.astype('uint8'), _K9).astype(bool)
+        if fid == selected_id:
+            selected_person_pixels = int((person & board).sum())
+            if not selected_person_pixels:
+                valid = np.ones((h, w), bool)
+                packed.append(dict(id=fid, image=image, person=person, ink=np.zeros((h, w), bool),
+                                   valid=valid, external=False, page_id=origins[fid], comparison_valid=valid))
+                transforms[fid] = np.eye(2, 3, dtype='float32').tolist()
+                break
+        features = feature_observation(fid, image) if feature_observation is not None else None
+        ink = features['ink'] if features is not None else _measure_ink_for_frame(image, config)
+        valid=np.ones((h,w),bool)
         transform=np.eye(2,3,dtype='float32')
         if packed:
             if image.shape!=packed[0]['image'].shape:rejected.append(fid);continue
@@ -217,16 +414,19 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
             def warp_mask(mask,border=0):
                 return cv2.warpAffine(mask.astype('uint8'),transform,(w,h),flags=cv2.INTER_NEAREST|cv2.WARP_INVERSE_MAP,borderValue=border).astype(bool)
             person=warp_mask(person,1);ink=warp_mask(ink);valid=warp_mask(valid)
+        external = origins[fid] != page['id']
+        comparison_valid = valid.copy() if external else valid
         if temporal and fid != selected_id:
             valid &= temporal_source_validity(ink, frames[fid]['time'], last_blank, last_positive)
-        packed.append(dict(id=fid,image=image,person=person,ink=ink,valid=valid));transforms[fid]=transform.tolist()
-        if fid == selected_id:
-            selected_person_pixels = int((person & board).sum())
-            if not selected_person_pixels:
-                break
-        elif not (person & board).any():
-            candidate_result = recover_scene(packed, selected_id, board, terminal_ink=terminal_ink)
-            if candidate_result['status'] == 'reselected':
+            if external:
+                valid &= adjacent_source_validity(ink, last_blank, last_positive)
+        packed.append(dict(id=fid,image=image,person=person,ink=ink,valid=valid,
+                           external=external, page_id=origins[fid], comparison_valid=comparison_valid))
+        transforms[fid]=transform.tolist()
+        if fid != selected_id and not (person & board).any():
+            candidate_result = recover_scene(packed, selected_id, board, terminal_ink=terminal_ink,
+                                             allow_composition=False)
+            if candidate_result is not None and candidate_result['status'] == 'reselected':
                 break
     result=recover_scene(packed,selected_id,board,terminal_ink=terminal_ink)
     output=result['image'];unknown=result['unresolved']
@@ -235,11 +435,12 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
     cv2.imwrite(str(image_path), output)
     unresolved_path=folder/(page['id']+'.unknown.png');cv2.imwrite(str(unresolved_path),unknown.astype('uint8')*255)
     maps=folder/(page['id']+'.scene-sources.npz')
-    np.savez_compressed(maps,source=result['provenance'],witness=result['witnesses'])
+    np.savez_compressed(maps,source=result['provenance'],witness=result['witnesses'],region=result['region_map'])
     provenance=folder/(page['id']+'.scene-provenance.json')
     write(provenance,dict(source_index=[f['id'] for f in packed],transforms=transforms,
         maps=maps.relative_to(root).as_posix(),alignment_rejected=rejected,content_rejected=result['rejected'],
-        rule='same-page observations, per-region terminal absence/positive evidence when available, two agreeing witnesses for hidden pixels',
+        candidate_pages={fid: origins[fid] for fid in ids}, regions=result['regions'],
+        rule='current and adjacent page observations with shared-writing checks, temporal region validity, connected witnessed source regions',
         temporal_evidence=page.get('terminal_absence_evidence'), legacy_erasure_barriers=barriers if not temporal else [],
         unobserved_rendering='original pixels retained; unknown mask saved separately',inpainting=False))
     status=result['status']
@@ -256,4 +457,7 @@ def recover_page_scene(root, folder, page, frames, config, detector, max_candida
             candidate_limit=max_candidates, unresolved=bool(unknown.any()),
             rule='person overlap with inferred board region requires equivalent-frame search, then witnessed composition'),
         quality_flags=['incomplete_board_person_occlusion'] if unknown.any() else [],
+        linked_page_ids=sorted({f['page_id'] for i, f in enumerate(packed) if f['external']
+            and (np.any(result['provenance'] == i) or np.any(result['witnesses'] == i))}),
+        composed_regions=len(result['regions']),
         coverage=float((board&~unknown).sum()/board.sum()),coverage_basis='configured_board_roi_observed_fraction',lost_visible_ink_pixels=0)

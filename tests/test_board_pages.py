@@ -196,3 +196,39 @@ def test_scattered_threshold_flecks_do_not_make_partial_erasure_a_new_page():
     assert result['pages'][0]['end']>=12
     assert result['pages'][0]['end']==result['pages'][1]['start']
     assert [fid for p in result['pages'] for fid in p['source_frame_ids']]==[str(i) for i in range(60)]
+
+
+def test_multiple_camera_moves_warp_each_frame_once_with_cumulative_transform(monkeypatch):
+    import easylecture.pages as pages_mod
+
+    _, _, c = writing()
+    s1 = cv2.warpAffine(c.astype('uint8'), np.float32([[1, 0, 2], [0, 1, 0]]), (200, 100)).astype(bool)
+    s2 = cv2.warpAffine(s1.astype('uint8'), np.float32([[1, 0, 3], [0, 1, 1]]), (200, 100)).astype(bool)
+    s3 = cv2.warpAffine(s2.astype('uint8'), np.float32([[1, 0, 2], [0, 1, 0]]), (200, 100)).astype(bool)
+    inks = [c] * 6 + [s1] * 6 + [s2] * 6 + [s3] * 6
+    frames = [dict(id=str(i), time=i * .5) for i in range(len(inks))]
+    data = dict(ink=np.array([np.packbits(x) for x in inks]), mask=np.zeros((24, 2500), np.uint8),
+                sharp=np.ones(24) * 40, shape=c.shape)
+    metrics = [
+        dict(id='6', event='camera_motion', camera=dict(verified=True, transform=[[1, 0, 2], [0, 1, 0]], scale=1, rotation_degrees=0)),
+        dict(id='12', event='camera_motion', camera=dict(verified=True, transform=[[1, 0, 3], [0, 1, 1]], scale=1, rotation_degrees=0)),
+        dict(id='18', event='camera_motion', camera=dict(verified=True, transform=[[1, 0, 2], [0, 1, 0]], scale=1, rotation_degrees=0)),
+    ]
+    warp_calls = []
+    orig_warp = cv2.warpAffine
+    def count_warp(*args, **kwargs):
+        warp_calls.append(1)
+        return orig_warp(*args, **kwargs)
+    monkeypatch.setattr(pages_mod.cv2, 'warpAffine', count_warp)
+    result = group_pages(frames, data, Config(), 12, metrics)
+    assert len(result['pages']) == 1
+    assert len(result['events']) == 3
+    # Only frames 0..17 are warped once each (36) + native_target & native_board in emit (2) = 38, not 2*(6+12+18)+2=74.
+    assert len(warp_calls) == 38
+    # Cumulative shift from frame 0 to frame 18+ is (+7, +1).
+    selected = int(result['pages'][0]['selected_frame_id'])
+    inverse = np.asarray(result['pages'][0]['analysis_to_selected_transform'])
+    if selected < 6:
+        assert np.allclose(inverse[:, 2], [-7, -1], atol=1e-5)
+    elif selected >= 18:
+        assert np.allclose(inverse[:, 2], [0, 0], atol=1e-5)

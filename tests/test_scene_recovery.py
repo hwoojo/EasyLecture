@@ -314,3 +314,157 @@ def test_page_composition_crosses_barrier_only_in_unchanged_regions(tmp_path, mo
     assert np.array_equal(actual[:, :5], truth[:, :5])
     assert np.array_equal(actual[45:50, 10:15], frames[0]['image'][45:50, 10:15])
     assert result['verification_status'] == 'review_required'
+
+
+def test_opencv_feature_reader_maps_hd_and_roi_and_deep_signature(tmp_path):
+    import easylecture.pages as pages
+    from easylecture.vision import Config, small
+    hd = np.full((720, 1280, 3), 230, np.uint8)
+    cv2.putText(hd, 'HD ROI', (320, 360), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 0, 0), 4)
+    cv2.imwrite(str(tmp_path / 'hd.png'), hd)
+    frames = [dict(id='f0', image='hd.png', time=0.)]
+    cfg = Config(board='whiteboard', roi=(0.1, 0.2, 0.8, 0.6))
+    pages.observations(tmp_path, tmp_path, frames, cfg)
+    reader = pages.opencv_feature_reader(tmp_path, frames, cfg)
+    mapped = reader('f0', hd)
+    assert mapped is not None
+    assert mapped['ink'].shape == (720, 1280)
+    assert mapped['ink'][144:576, 128:1152].any()
+    assert not mapped['ink'][:144, :].any()
+    assert not mapped['ink'][:, :128].any()
+
+    # Deep mode observation cache with ink_signature is read independently.
+    deep_ink = np.zeros(small(hd, cfg).shape[:2], bool)
+    deep_ink[10:20, 10:20] = True
+    pages.observations(
+        tmp_path, tmp_path, frames, cfg,
+        ink_observation=lambda img, shape: deep_ink,
+        ink_signature={'name': 'deep-test'},
+    )
+    deep_reader = pages.opencv_feature_reader(tmp_path, frames, cfg, ink_signature={'name': 'deep-test'})
+    deep_mapped = deep_reader('f0', hd)
+    assert deep_mapped is not None and deep_mapped['ink'].sum() > 0
+
+
+def test_recover_page_scene_skips_ink_when_clear_and_downscales_fallback_and_caches_orb(tmp_path, monkeypatch):
+    import easylecture.scene_recovery as recovery
+    import easylecture.vision as vision
+    from easylecture.vision import Config
+
+    hd = np.full((720, 1280, 3), 220, np.uint8)
+    rng = np.random.default_rng(9)
+    for idx, (x, y) in enumerate(rng.integers([40, 40], [1200, 680], size=(80, 2))):
+        cv2.putText(hd, f'M{idx}', (int(x), int(y)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2)
+    cv2.imwrite(str(tmp_path / '0.png'), hd)
+    cv2.imwrite(str(tmp_path / '1.png'), cv2.warpAffine(hd, np.float32([[1, 0, 3], [0, 1, -2]]), (1280, 720), borderValue=(220, 220, 220)))
+    board_mask = np.zeros((360, 640), np.uint8)
+    board_mask[10:-10, 10:-10] = 255
+    cv2.imwrite(str(tmp_path / 'board.png'), board_mask)
+    sources = {'0': dict(id='0', image='0.png', time=0.), '1': dict(id='1', image='1.png', time=1.)}
+    page = dict(id='p00000', selected_frame_id='0', source_frame_ids=['0', '1'], analysis_board_mask='board.png')
+
+    # 1. Clear selected frame must skip both feature_observation and measure_features.
+    calls = []
+    out_clear = tmp_path / 'clear'
+    out_clear.mkdir()
+    with monkeypatch.context() as mp:
+        mp.setattr(vision, 'measure_features', lambda *a, **kw: calls.append(1) or {})
+        res_clear = recovery.recover_page_scene(
+            tmp_path, out_clear, page, sources, Config(board='whiteboard'),
+            lambda im: np.zeros(im.shape[:2], bool),
+            feature_observation=lambda fid, im: calls.append(fid),
+        )
+    assert res_clear['verification_status'] == 'passed'
+    assert calls == []
+
+    # 2. Fallback measure_features runs at analysis_width (640), not full 1280.
+    measured_widths = []
+    orig_mf = vision.measure_features
+    def spy_mf(im, board='auto'):
+        measured_widths.append(im.shape[1])
+        return orig_mf(im, board)
+    monkeypatch.setattr(vision, 'measure_features', spy_mf)
+
+    recovery._register_orb_state()['cache'].clear()
+    orb_calls = []
+    det = recovery._register_orb_state()['detector']
+    orig_detect = det.detectAndCompute
+    class SpyDet:
+        def detectAndCompute(self, im, mask):
+            orb_calls.append(1)
+            return orig_detect(im, mask)
+    monkeypatch.setitem(recovery._register_orb_state(), 'detector', SpyDet())
+
+    occ = np.zeros((720, 1280), bool)
+    occ[200:500, 100:250] = True
+    masks = iter([occ, np.zeros((720, 1280), bool)])
+    out_occ = tmp_path / 'occ'
+    out_occ.mkdir()
+    res_occ = recovery.recover_page_scene(
+        tmp_path, out_occ, page, sources, Config(board='whiteboard'),
+        lambda im: next(masks),
+    )
+    assert measured_widths == [640, 640]
+    assert res_occ['scene_recovery_status'] == 'reselected'
+    # Second call to register_candidate with same base reuses cached ORB features.
+    occ_dilated = cv2.dilate(occ.astype('uint8'), np.ones((9, 9), np.uint8)).astype(bool)
+    assert recovery.register_candidate(hd, cv2.imread(str(tmp_path / '1.png')), occ_dilated, np.zeros((720, 1280), bool)) is not None
+    assert len(orb_calls) == 2
+
+
+def test_pipeline_person_cache_is_bounded_and_reuses_recent_masks(tmp_path, monkeypatch):
+    import easylecture.pipeline as pipeline
+    import easylecture.person_segmentation as segmentation
+    import easylecture.media as media
+
+    video = tmp_path / 'clip.mp4'
+    video.write_bytes(b'stub')
+    out_dir = tmp_path / 'out'
+    out_dir.mkdir()
+    frames = []
+    for i in range(66):
+        img = np.full((32, 48, 3), 200, np.uint8)
+        img[0, 0] = (i, i * 2 % 256, i * 3 % 256)
+        name = f'f{i:02d}.png'
+        cv2.imwrite(str(out_dir / name), img)
+        frames.append(dict(id=f'f{i:06d}', time=i * 0.5, pts=i, time_base='1/2',
+                           decode_index=i, image=name, width=48, height=32))
+    monkeypatch.setattr(media, 'probe', lambda p: dict(width=48, height=32, duration=33.0, fps=2.0,
+                                                       codec='h264', audio=False, audio_codec=None))
+    monkeypatch.setattr(media, 'extract', lambda src, root, folder, s: frames)
+    monkeypatch.setattr(pipeline, 'analyze', lambda *a, **kw: dict(metrics=[], states=[]))
+    monkeypatch.setattr(pipeline, 'build_pages', lambda *a, **kw: dict(pages=[dict(id='p00000', scene=0, start=0., end=33.,
+        selected_frame_id='f000000', source_frame_ids=[f['id'] for f in frames])], events=[]))
+
+    calls = []
+    def fake_yolo(path):
+        def detect(image):
+            calls.append(tuple(int(v) for v in image[0, 0]))
+            out = np.zeros(image.shape[:2], bool)
+            out[4:10, 4:10] = True
+            return out
+        return detect
+
+    def capture_restore(root, folder, pages, frms, config, policy=None, states=(), progress=None, **opts):
+        detect = opts['scene_detector']
+        loaded = [cv2.imread(str(root / f['image'])) for f in frms]
+        # Fill 64 entries (0..63), hit 63, then insert 64 and 65 (evicting 0 and 1).
+        for im in loaded[:64]:
+            assert detect(im)[5, 5]
+        assert detect(loaded[63])[5, 5]
+        assert len(calls) == 64
+        detect(loaded[64])
+        detect(loaded[65])
+        assert detect(loaded[63])[5, 5]  # Still cached
+        assert len(calls) == 66
+        detect(loaded[0])  # Evicted -> recomputed
+        assert len(calls) == 67
+        return []
+
+    weights = tmp_path / 'model.pt'
+    weights.write_bytes(b'w')
+    monkeypatch.delenv('EASYLECTURE_PERSON_URL', raising=False)
+    monkeypatch.setenv('EASYLECTURE_PERSON_MODEL', str(weights))
+    monkeypatch.setattr(segmentation, 'Yolo', fake_yolo)
+    monkeypatch.setattr(pipeline, 'restore_pages', capture_restore)
+    pipeline.process(video, tmp_path / 'out', diagnostic_reconstruction=False)

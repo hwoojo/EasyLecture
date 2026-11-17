@@ -61,18 +61,29 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
                                    adapter_sha256=digest(Path(__file__).with_name('person_segmentation.py')))
         scene_key = [dict(person_identity, observation_version='post-selection-person-verification-2',
                           recovery_sha256=digest(Path(__file__).with_name('scene_recovery.py')))]
+        from collections import OrderedDict
         import hashlib
-        person_cache = {}
+        import numpy as np
+
+        person_cache = OrderedDict()
+        person_cache_limit = 64
 
         def detect_person(image):
             nonlocal detector
-            signature = hashlib.sha256(image.tobytes()).digest()
-            if signature not in person_cache:
-                if detector is None:
-                    from .person_segmentation import Yolo
-                    detector = Yolo(Path(person_model).expanduser())
-                person_cache[signature] = detector(image)
-            return person_cache[signature]
+            signature = hashlib.blake2b(np.ascontiguousarray(image), digest_size=16).digest()
+            cached = person_cache.get(signature)
+            if cached is not None:
+                person_cache.move_to_end(signature)
+                packed, shape = cached
+                return np.unpackbits(packed, count=shape[0] * shape[1]).reshape(shape).astype(bool)
+            if detector is None:
+                from .person_segmentation import Yolo
+                detector = Yolo(Path(person_model).expanduser())
+            mask = np.asarray(detector(image), dtype=bool)
+            person_cache[signature] = (np.packbits(mask), mask.shape)
+            if len(person_cache) > person_cache_limit:
+                person_cache.popitem(last=False)
+            return mask
 
     root.mkdir(parents=True, exist_ok=True)
     def report(message):
@@ -219,8 +230,8 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             if scene_key and config.reconstruction:
                 from .pages import opencv_feature_reader
                 options['scene_detector'] = detect_person
-                options['feature_observation'] = opencv_feature_reader(root, frames, config)
-            if ink_signature is not None and config.reconstruction and pages:
+                options['feature_observation'] = opencv_feature_reader(root, frames, config, ink_signature=ink_signature)
+            elif ink_signature is not None and config.reconstruction and pages:
                 import numpy as np
 
                 data = observations(root, folder, frames, config, **observation_options)
