@@ -116,9 +116,9 @@ function renderOCR(){
  $('ocr-copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.text);$('ocr-message').textContent='텍스트를 복사했습니다.';$('ocr-message').hidden=false}catch(e){$('ocr-message').textContent='클립보드 복사에 실패했습니다. 아래 텍스트를 직접 선택해 복사하세요.';$('ocr-message').hidden=false}};
  if(!result.regions.length)$('ocr-regions').append(text('p','인식된 글자가 없습니다.','hint'));
  for(const region of result.regions){
-  const row=text('div','','ocr-region');
-  row.append(text('p',region.text));
-  $('ocr-regions').append(row);
+  const row=text('div','','ocr-region');const a=document.createElement('a');a.href=file(region.image);a.target='_blank';a.rel='noopener';
+  const im=document.createElement('img');im.src=file(region.image);im.loading='lazy';im.alt=`인식 영역 ${region.order}`;a.append(im);
+  row.append(a,text('p',region.text));$('ocr-regions').append(row);
  }
 }
 
