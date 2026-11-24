@@ -45,6 +45,23 @@ def test_local_default_and_configuration_errors(tmp_path, monkeypatch):
         create_app(tmp_path)
 
 
+def test_trycloudflare_opt_in_coexists_with_allowed_hosts(tmp_path, monkeypatch):
+    monkeypatch.setenv('EASYLECTURE_ALLOWED_HOSTS', 'team.ngrok-free.app')
+    with TestClient(create_app(tmp_path), base_url='https://demo-abc.trycloudflare.com') as client:
+        assert client.get('/api/app').status_code == 400
+    monkeypatch.setenv('EASYLECTURE_ALLOW_TRYCLOUDFLARE', '1')
+    with TestClient(create_app(tmp_path), base_url='https://demo-abc.trycloudflare.com') as client:
+        assert client.get('/api/app').status_code == 200
+        assert client.get('/api/app', headers={'Host': 'team.ngrok-free.app'}).status_code == 200
+        assert client.get('/api/app', headers={'Host': 'nottrycloudflare.com'}).status_code == 400
+        assert client.get('/api/app', headers={'Host': 'evil.example'}).status_code == 400
+        path = '/api/jobs/' + 'a' * 24
+        headers = {'X-EasyLecture': '1', 'Origin': 'https://demo-abc.trycloudflare.com'}
+        assert client.delete(path, headers=headers).status_code == 404
+        headers['Origin'] = 'https://other-xyz.trycloudflare.com'
+        assert client.delete(path, headers=headers).status_code == 403
+
+
 def test_deployment_metadata_is_returned(tmp_path, monkeypatch):
     import json
     from easylecture import server

@@ -11,10 +11,14 @@ if [[ "$action" == activate || "$action" == rollback ]]; then
   flock -n 9 || { echo 'Another deployment is running.' >&2; exit 1; }
 fi
 if [[ "$action" == logs ]]; then
-  exec journalctl --user -u easylecture -u easylecture-ngrok -n 80 -f
+  units=(-u easylecture -u easylecture-ngrok)
+  [[ -f "$HOME/.config/systemd/user/easylecture-cloudflared.service" ]] && units+=(-u easylecture-cloudflared)
+  exec journalctl --user "${units[@]}" -n 80 -f
 fi
 if [[ "$action" == status ]]; then
-  systemctl --user is-active easylecture easylecture-ngrok || true
+  units=(easylecture easylecture-ngrok)
+  [[ -f "$HOME/.config/systemd/user/easylecture-cloudflared.service" ]] && units+=(easylecture-cloudflared)
+  systemctl --user is-active "${units[@]}" || true
   echo 'Available releases:'
   ls -1 "$root/releases"
   exec "$root/current/.venv/bin/python" "$root/current/deploy/probe.py" status
@@ -82,6 +86,14 @@ fi
 mkdir -p "$HOME/.config/systemd/user"
 cp "$next/deploy/easylecture.service" "$HOME/.config/systemd/user/easylecture.service"
 sed "s|/usr/local/bin/ngrok|$ngrok_bin|" "$next/deploy/easylecture-ngrok.service" > "$HOME/.config/systemd/user/easylecture-ngrok.service"
+cloudflared_bin=$(command -v cloudflared || true)
+if [[ -z "$cloudflared_bin" && -x "$HOME/.local/bin/cloudflared" ]]; then
+  cloudflared_bin="$HOME/.local/bin/cloudflared"
+fi
+if [[ -n "$cloudflared_bin" && -f "$next/deploy/easylecture-cloudflared.service" ]]; then
+  [[ "$cloudflared_bin" =~ ^[a-zA-Z0-9_./-]+$ ]] || exit 2
+  sed "s|/usr/local/bin/cloudflared|$cloudflared_bin|" "$next/deploy/easylecture-cloudflared.service" > "$HOME/.config/systemd/user/easylecture-cloudflared.service"
+fi
 systemctl --user daemon-reload
 # Shutdown waits for in-flight requests/jobs; the service does not forcibly kill them.
 systemctl --user stop easylecture
@@ -99,4 +111,7 @@ fi
 printf '%s %s\n' "$(date -u +%FT%TZ)" "$release" >> "$root/deployments.log"
 systemctl --user enable --now easylecture-ngrok
 systemctl --user restart easylecture-ngrok
+if [[ -n "$cloudflared_bin" && -f "$HOME/.config/systemd/user/easylecture-cloudflared.service" ]]; then
+  systemctl --user enable --now easylecture-cloudflared
+fi
 "$next/.venv/bin/python" "$next/deploy/probe.py" tunnel

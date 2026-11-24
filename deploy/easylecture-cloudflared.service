@@ -1,0 +1,13 @@
+[Unit]
+Description=EasyLecture Cloudflare Quick Tunnel URL
+After=network-online.target easylecture.service
+Wants=easylecture.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:20241 --url http://127.0.0.1:8765
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

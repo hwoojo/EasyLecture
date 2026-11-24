@@ -57,6 +57,8 @@ def create_app(data_dir=None, record_dir=None):
     extra_hosts = [h.strip() for h in os.environ.get("EASYLECTURE_ALLOWED_HOSTS", "").split(",") if h.strip()]
     if any(not re.fullmatch(r"[A-Za-z0-9.-]+", h) or h.startswith(".") for h in extra_hosts):
         raise ValueError("EASYLECTURE_ALLOWED_HOSTS에는 정확한 호스트 이름만 지정하세요")
+    if os.environ.get("EASYLECTURE_ALLOW_TRYCLOUDFLARE", "").strip().lower() in ("1", "true", "yes"):
+        extra_hosts.append("*.trycloudflare.com")
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts + extra_hosts)
     auth_user = os.environ.get("EASYLECTURE_AUTH_USER", "")
     auth_password = os.environ.get("EASYLECTURE_AUTH_PASSWORD", "")
