@@ -101,7 +101,7 @@ def observations(root, folder, frames, config, progress=None, *, ink_observation
                     mask=np.packbits(base_foreground | foreground)
                 if ink_observation is not None:
                     if progress:
-                        progress(f"심층 모드 · LectureNet 판서 관측 {index}/{len(frames)}")
+                        progress(f"판서 분석 {index}/{len(frames)}")
                     ink = ink_observation(image, shape)
                 if person_observation is not None:
                     ink=ink & ~foreground
@@ -112,7 +112,7 @@ def observations(root, folder, frames, config, progress=None, *, ink_observation
         with np.load(path) as data:
             chunks.append({k: data[k].copy() for k in data.files})
         if progress:
-            progress(f"완성 판서 관측 {min(start+chunk_size,len(frames))}/{len(frames)}")
+            progress(f"판서 분석 {min(start+chunk_size,len(frames))}/{len(frames)}")
     if not chunks:
         return None
     return dict(ink=np.concatenate([c['ink'] for c in chunks]),

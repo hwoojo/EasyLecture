@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const records=()=>manifest.board_pages??manifest.board_states;
-const pageBAvailable=()=>manifest.page_reconstruction_status==='complete'&&manifest.page_reconstructions?.length;
+const pageRestoredAvailable=()=>manifest.page_reconstruction_status==='complete'&&manifest.page_reconstructions?.length;
 let currentId=null, manifest=null, currentState=0, poll=null;
 const selectedBoards=new Set();
 const boardNumber=(s,i)=>s.display_number??i+1;
@@ -27,7 +27,7 @@ function updateElapsedClocks(){document.querySelectorAll('[data-elapsed-base]').
 function showProcessingStatus(status){$('upload-status').replaceChildren(text('span',status.message),elapsedLabel(status));updateElapsedClocks()}
 setInterval(()=>{updateElapsedClocks();if(hasActiveJobs&&!$('library').hidden)library()},1000);
 const notice=message=>{$('action-status').textContent=message};
-const labels={incomplete_board_person_occlusion:"불완전 판서 · 사람 가림 영역 확인 필요",person_occlusion_unresolved:"가림을 해결할 동일 내용의 관측 부족",scene_reselected:"가림이 적은 같은 판서의 다른 시점 선택",observed_regions_composited:"여러 시점에서 관측된 판서 영역 합성",unobserved_regions_marked:"끝까지 확인되지 않은 영역은 회색 표시",no_substantial_board_occluder:'칠판 내부의 뚜렷한 가림이 없어 원본 유지',provisional_terminal_writing:'구간 끝의 필기 포함',no_observed_hidden_writing:'다른 시점에서 확인된 숨은 필기가 없음',fixed_camera_and_board_roi_require_review:'고정 카메라·판서 영역을 확인하세요',sampling_can_miss_short_lived_writing:'분석 간격보다 짧게 나타나는 판서는 누락될 수 있습니다',persistence_can_miss_short_lived_writing:'3초 이내에 추가·삭제되는 필기는 누락될 수 있습니다',input_below_720p:'720p 미만 입력',foreground_heuristic:'가림 추정 사용',unconfirmed_change:'확인되지 않은 변화',camera_motion_reconstruction_disabled:'카메라 이동 · 복원 제한',model_free_masks_require_review:'가림 추정',unsafe_state_original_used:'불확실한 상태 · 원본 제공',insufficient_observations:'관측 프레임 부족',inconsistent_writing_original_used:'판서 불일치 · 원본 제공',unverified_regions_original_retained:'미확인 영역은 선택 원본 유지',no_verified_improvement:'검증된 개선 없음 · 원본 제공',transcript_failed:'음성 전사 실패',reconstruction_disabled:'복원 비활성화',writing_progress:'판서 추가',erasure_or_revision:'삭제·수정',scene_cut:'장면 전환',end_of_video:'영상 끝',initial:'시작',clear_original_sufficient:'원본 하나로 충분함',clear_compatible_original_preferred:'동일 내용의 깨끗한 원본을 우선 사용',observed_hidden_writing_recovered:'다른 원본에서 반복 관측한 필기를 복원',insufficient_same_state_observations:'같은 판서 상태의 원본 부족',insufficient_compatible_observations:'내용·정렬이 일치하는 원본 부족',no_repeatedly_observed_hidden_writing:'다른 원본에서 가린 필기를 확인하지 못함',no_safe_hidden_writing_gain:'안전하게 추가 보존할 필기 부족',visible_writing_loss_original_used:'기존 필기 소실 우려로 합성 취소',foreground_residual_original_used:'합성 영역에 전경 잔상 우려로 취소',hidden_writing_not_preserved:'가린 필기 보존 확인 실패',unsafe_terminal_state:'판서 상태가 불확실해 복원 보류',complete_original_not_observed:'원본에는 최종 판서를 모두 드러낸 장면이 없음',insufficient_stable_observations:'필기를 확인할 안정된 관측이 부족함 · 원본 후보 제공',persistent_foreground_unobserved:'자주 가려지는 영역의 완전성 미확인',foreground_present_original_used:'선택 원본에 전경 가림 가능 영역이 있음',source_illumination_adjusted:'원본의 빈 칠판 관측으로 밝기 보정 · 계수는 출처 JSON에 기록',heuristic_restoration_requires_review:'관측 영역 합성',unobserved_regions_original_retained:'미확인 가림 영역은 원본 유지',page_restoration_failed:'복원 오류 · 원본 유지',terminal_state_unavailable:'동일 판서 구간 확인 불가 · 원본 유지',terminal_target_geometry_mismatch:'판서 좌표 확인 불가 · 원본 유지',terminal_content_uncertain:'삭제 직전 판서 내용 추정에 불확실성 있음'};
+const globalFlagLabels={input_below_720p:'720p 미만 입력',transcript_failed:'음성 전사 실패',playback_conversion_failed_original_available:'재생 영상 변환 실패'};
 const fmt=t=>`${Math.floor(t/3600)?Math.floor(t/3600)+':':''}${String(Math.floor(t/60)%60).padStart(2,'0')}:${String(Math.floor(t)%60).padStart(2,'0')}`;
 const text=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e};
 const file=p=>`/api/jobs/${currentId}/files/${p.split('/').map(encodeURIComponent).join('/')}`;
@@ -62,7 +62,7 @@ async function deleteLecture(id){try{
  notice('강의를 삭제했습니다. 휴지통에서 복원할 수 있습니다.');await library(true);
  }catch(e){notice(e.message)}}
 $('upload').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;showProcessingStatus({status:'running',message:'영상 업로드 중…',elapsed_seconds:0});try{const form=new FormData(e.target);if(!form.get('subtitles').size)form.delete('subtitles');const job=await api('/api/jobs',{method:'POST',headers:{'X-EasyLecture':'1'},body:form});showProcessingStatus({status:'queued',message:'처리 대기',elapsed_seconds:0});poll=setInterval(async()=>{try{const s=await api(`/api/jobs/${job.id}`);showProcessingStatus(s);await library(true);if(s.status==='complete'||s.status==='failed'){clearInterval(poll);b.disabled=false;if(s.status==='complete')await openJob(job.id)}}catch(err){clearInterval(poll);b.disabled=false;$('upload-status').textContent=err.message}},1800)}catch(err){$('upload-status').textContent=err.message;b.disabled=false}};
-async function openJob(id){try{currentId=id;manifest=await api(`/api/jobs/${id}/manifest`);$('library').hidden=true;$('workspace').hidden=false;$('title').textContent=manifest.source.name;$('global-flags').textContent=manifest.quality_flags.filter(x=>!['fixed_camera_and_board_roi_require_review','sampling_can_miss_short_lived_writing','persistence_can_miss_short_lived_writing'].includes(x)).map(x=>labels[x]||x).join(' · ');$('video').src=file(manifest.playback);$('video-error').textContent='';$('source-download').href=file(manifest.source.path);$('manifest-download').href=`/api/jobs/${id}/manifest`;$('manifest-download').download='manifest.json';$('state-count').textContent=records().length;$('mode').querySelector('[value=restored]').textContent=manifest.board_pages?'누적 판서 복원':'기존 중간 상태 복원';$('mode').value=pageBAvailable()?'restored':'source';$('mode').querySelector('[value=restored]').disabled=!!manifest.board_pages&&!pageBAvailable();if(!manifest.board_pages)$('global-flags').textContent+=' · 이전 형식: 중간 관측 상태 목록입니다. 누적 판서는 재분석 후 표시됩니다.';$('global-flags').hidden=!$('global-flags').textContent;$('search').value='';selectedBoards.clear();renderDeletedBoards();renderStates();selectState(0);history.replaceState(null,'',`#${id}`)}catch(e){$('upload-status').textContent=e.message}}
+async function openJob(id){try{currentId=id;manifest=await api(`/api/jobs/${id}/manifest`);$('library').hidden=true;$('workspace').hidden=false;$('title').textContent=manifest.source.name;$('global-flags').textContent=(manifest.quality_flags||[]).filter(x=>globalFlagLabels[x]).map(x=>globalFlagLabels[x]).join(' · ');$('global-flags').hidden=!$('global-flags').textContent;$('video').src=file(manifest.playback);$('video-error').textContent='';$('state-count').textContent=records().length;$('mode').value=pageRestoredAvailable()?'restored':'source';$('mode').querySelector('[value=restored]').disabled=!!manifest.board_pages&&!pageRestoredAvailable();$('search').value='';selectedBoards.clear();renderDeletedBoards();renderStates();selectState(0);history.replaceState(null,'',`#${id}`)}catch(e){$('upload-status').textContent=e.message}}
 function updateBoardSelection(){
  $('selected-count').textContent=selectedBoards.size?`${selectedBoards.size}개 선택`:'';
  $('delete-selected-boards').disabled=selectedBoards.size===0;
@@ -73,7 +73,7 @@ function renderStates(){const q=$('search').value.toLocaleLowerCase();$('states'
  const number=boardNumber(s,i),row=text('div','','state-item'),check=document.createElement('input');check.type='checkbox';check.checked=selectedBoards.has(s.id);check.setAttribute('aria-label',`판서 ${number} 선택`);check.onchange=()=>{if(check.checked)selectedBoards.add(s.id);else selectedBoards.delete(s.id);updateBoardSelection()};
  const b=text('button','',`state-button${i===currentState?' active':''}`),f=manifest.source_frames.find(f=>f.id===s.selected_frame_id),im=document.createElement('img');
  const rb=manifest.page_reconstructions?.find(r=>r.board_page_id===s.id);im.src=file($('mode').value==='restored'&&rb?rb.image:f.image);im.loading='lazy';im.alt=`판서 ${number}`;
- b.append(im,text('small',`${fmt(s.start)} — ${fmt(s.end)}`),text('span',`판서 ${number}${rb?.verification_status==='review_required'?' · 확인 필요':''}`));b.onclick=()=>selectState(i);row.append(check,b);$('states').append(row)
+ b.append(im,text('small',`${fmt(s.start)} — ${fmt(s.end)}`),text('span',`판서 ${number}`));b.onclick=()=>selectState(i);row.append(check,b);$('states').append(row)
  });updateBoardSelection()}
 function renderDeletedBoards(){
  const deleted=manifest.deleted_boards||[];$('deleted-board-count').textContent=`(${deleted.length})`;$('deleted-boards').replaceChildren();
@@ -90,56 +90,35 @@ async function editBoards(ids,deleting=true){
  }catch(e){notice(e.message)}
 }
 function selectState(index){
- currentState=index;const s=records()[index];$('board-empty').hidden=!!s;$('board-content').hidden=!s;if(!s){$('evidence').replaceChildren();$('ocr-regions').replaceChildren();renderStates();renderTranscript();return;}
+ currentState=index;const s=records()[index];$('board-empty').hidden=!!s;$('board-content').hidden=!s;if(!s){$('ocr-regions').replaceChildren();renderStates();renderTranscript();return;}
  const r=manifest.board_pages?manifest.page_reconstructions?.find(r=>r.board_page_id===s.id):manifest.reconstructed_boards.find(r=>r.board_state_id===s.id);
  const f=manifest.source_frames.find(f=>f.id===s.selected_frame_id);
  const restored=$('mode').value==='restored'&&!!r;
  $('board-title').textContent=`판서 ${boardNumber(s,index)}`;
- $('period').textContent=`${fmt(s.start)} — ${fmt(s.end)} · 대표 원본 ${fmt(f.time)}`;
+ $('period').textContent=`${fmt(s.start)} — ${fmt(s.end)}`;
  const p=restored?r.image:f.image;$('board-image').src=file(p);$('image-link').href=file(p);
- const best=s.selection_candidates?.[0];
- $('result-status').textContent=restored&&manifest.board_pages?`복원 · ${{composited:'원본 영역 합성',partial:'일부 가림 복원 · 미확인 영역은 원본 유지',original:['clear_original_sufficient','no_substantial_board_occluder','no_observed_hidden_writing'].includes(r.reason)?'원본 유지 · 추가 복원 불필요':r.reason==='clear_compatible_original_preferred'?'깨끗한 호환 원본 제공':'복원 보류 · 원본 유지'}[r.status]}${r.coverage!=null&&r.status!=='original'?` · 감지 가림 영역 중 ${(r.coverage*100).toFixed(1)}% 대체`:''}`:manifest.board_pages?`원본 · 누적 판서의 선택 원본${best?` · 확인된 최종 판서 노출 ${(best.readable_fraction*100).toFixed(1)}% (추정)`:''}`:restored?`${{composited:'관측 영역 합성',partial:'부분 합성',fallback:'원본 제공'}[r.status]}`:'선택한 원본 프레임';
- if(restored&&r.scene_recovery_status){
-  const sceneLabels=r.verification_status
-   ? {original:'가림 검사 통과 · 선택 원본',reselected:'가림 검사 통과 · 다른 시점의 판서 선택',composited:'여러 프레임의 판서 합성',partial:'불완전 · 일부 합성 후 남은 가림 확인 필요',unresolved:'불완전 · 동일 내용의 깨끗한 관측 부족'}
-   : {original:'선택 원본',reselected:'다른 시점의 판서 선택',composited:'여러 프레임의 판서 합성',partial:'부분 합성 · 미관측 영역은 회색 표시',unresolved:'깨끗한 관측 부족 · 미관측 영역은 회색 표시'};
-  $('result-status').textContent=sceneLabels[r.scene_recovery_status];
- }
- $('quality').textContent=[...s.quality_flags,...(restored?r.quality_flags:[]),...(restored&&r.reason?[r.reason]:[])].map(x=>labels[x]||x).join(' · ')||'선택 원본';
- $('region-map').textContent=r?.scene_recovery_status?'미관측 영역 마스크 (흰색: 미관측)':'대체 영역 지도 (초록: 대체 · 빨강: 미확인 가림)';
- $('region-map').hidden=!restored||!r?.diagnostics?.length;if(restored&&r.diagnostics?.length)$('region-map').href=file(r.diagnostics[0]);
- $('provenance').hidden=!restored||!r?.provenance;if(restored&&r.provenance)$('provenance').href=file(r.provenance);
- $('evidence-count').textContent=`(전체 관측 ${s.source_frame_ids.length}개)`;
- const drawEvidence=all=>{
-  $('evidence').replaceChildren();
-  let ids=s.source_frame_ids;
-  if(!all&&ids.length>32){const chosen=new Set([f.id,...(restored?r.source_frame_ids:[]),...(restored?r.verification_frame_ids||[]:[]),...(s.selection_candidates||[]).map(c=>c.source_frame_id)]);for(let j=0;j<24;j++)chosen.add(ids[Math.round(j*(ids.length-1)/23)]);ids=ids.filter(id=>chosen.has(id));}
-  for(const fid of ids){const sf=manifest.source_frames.find(f=>f.id===fid);const b=text('button','');const im=document.createElement('img');im.src=file(sf.image);im.loading='lazy';im.alt=`원본 ${fmt(sf.time)}`;const candidate=s.selection_candidates?.find(c=>c.source_frame_id===fid);b.append(im,text('small',`${fmt(sf.time)}${fid===f.id?' · 선택 원본':''}${restored&&r.source_frame_ids.includes(fid)?' · 복원에 사용':''}${restored&&r.verification_frame_ids?.includes(fid)?' · 복원 검증 관측':''}${candidate?.readable_fraction!==undefined?` · 노출 ${(candidate.readable_fraction*100).toFixed(1)}%`:''}`));b.onclick=()=>seek(sf.time);$('evidence').append(b)}
-  if(!all&&ids.length<s.source_frame_ids.length){const show=text('button',`모든 원본 관측 ${s.source_frame_ids.length}개 보기`);show.onclick=()=>drawEvidence(true);$('evidence').append(show)}
- };drawEvidence(false);renderStates();renderTranscript();renderOCR()
+ renderStates();renderTranscript();renderOCR()
 }
-function renderTranscript(){const s=records()[currentState],all=$('all-transcript').checked;const tr=manifest.transcript;$('transcript-status').textContent=`${tr.status}${tr.language?' · '+tr.language:''}${tr.message?' · '+tr.message:''}`;$('transcript').replaceChildren();const segments=tr.segments.filter(t=>all||s?.transcript_ids.includes(t.id));if(!segments.length)$('transcript').append(text('p','표시할 전사문이 없습니다.','hint'));segments.forEach(t=>{const b=text('button','','cue');b.dataset.start=t.start;b.dataset.end=t.end;b.append(text('time',`${fmt(t.start)} — ${fmt(t.end)}`),document.createTextNode(t.text));b.onclick=()=>seek(t.start);$('transcript').append(b)})}
+function renderTranscript(){const s=records()[currentState],all=$('all-transcript').checked;const tr=manifest.transcript;$('transcript-hint').textContent=all?'전체 강의의 전사문입니다.':'선택한 판서 구간의 전사문입니다.';let statusMsg='';if(tr.status==='failed')statusMsg='음성 전사에 실패했습니다.';else if(tr.status==='skipped')statusMsg='음성 전사를 실행하지 않았습니다.';$('transcript-status').textContent=statusMsg;$('transcript-status').hidden=!statusMsg;$('transcript').replaceChildren();const segments=tr.segments.filter(t=>all||s?.transcript_ids.includes(t.id));if(!segments.length)$('transcript').append(text('p','표시할 전사문이 없습니다.','hint'));segments.forEach(t=>{const b=text('button','','cue');b.dataset.start=t.start;b.dataset.end=t.end;b.append(text('time',`${fmt(t.start)} — ${fmt(t.end)}`),document.createTextNode(t.text));b.onclick=()=>seek(t.start);$('transcript').append(b)})}
 function seek(t){$('video').currentTime=t;$('video').play().catch(()=>{})}
 $('video').ontimeupdate=()=>{const t=$('video').currentTime;document.querySelectorAll('.cue').forEach(e=>e.classList.toggle('playing',t>=Number(e.dataset.start)&&t<Number(e.dataset.end)))};
-$('video').onerror=()=>{$('video-error').textContent='이 브라우저에서 재생할 수 없는 코덱입니다. 등록 시 H.264/AAC 사본 생성을 선택하거나 원본을 외부 플레이어에서 여세요.'};
+$('video').onerror=()=>{$('video-error').textContent='이 브라우저에서 재생할 수 없는 영상 형식입니다.'};
 $('mode').onchange=()=>selectState(currentState);$('search').oninput=renderStates;$('all-transcript').onchange=renderTranscript;$('back').onclick=()=>{$('workspace').hidden=true;$('library').hidden=false;$('video').pause();history.replaceState(null,'',location.pathname);library()};
 library();if(/^[a-f0-9]{24}$/.test(location.hash.slice(1)))openJob(location.hash.slice(1));
 
 function renderOCR(){
  const page=records()[currentState],ocr=manifest.ocr;
  const result=ocr?.pages?.find(p=>p.board_page_id===page.id);
- $('ocr-regions').replaceChildren();$('ocr-actions').hidden=true;$('ocr-message').textContent='';
- if(!result){$('ocr-status').textContent=ocr?.status==='failed'?'처리 실패':'미실행';$('ocr-message').textContent=ocr?.message||'이 기록에는 OCR 결과가 없습니다.';return}
- $('ocr-status').textContent=`${result.regions.length}개 영역 · ${ocr.language==='ko'?'한글·영문':'영문'}`;
- $('ocr-message').textContent=`${result.input.output} 이미지에서 인식 · 원본 ${fmt(result.input.time)}`;
- $('ocr-actions').hidden=false;$('ocr-text').href=file(result.text_file);$('ocr-json').href=file(result.json_file);$('ocr-overlay').href=file(result.overlay);
- $('ocr-copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.text);$('ocr-message').textContent='텍스트를 복사했습니다.'}catch(e){$('ocr-message').textContent='TXT 파일에서 텍스트를 복사할 수 있습니다.'}};
+ $('ocr-regions').replaceChildren();$('ocr-actions').hidden=true;$('ocr-message').textContent='';$('ocr-message').hidden=true;
+ if(!result){$('ocr-status').textContent=ocr?.status==='failed'?'처리 실패':'미실행';$('ocr-message').textContent=ocr?.status==='failed'?'판서 텍스트 인식에 실패했습니다.':'이 기록에는 판서 텍스트가 없습니다.';$('ocr-message').hidden=false;return}
+ $('ocr-status').textContent=ocr.language==='ko'?'한글·영문':'영문';
+ $('ocr-actions').hidden=!result.regions.length;
+ $('ocr-copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.text);$('ocr-message').textContent='텍스트를 복사했습니다.';$('ocr-message').hidden=false}catch(e){$('ocr-message').textContent='클립보드 복사에 실패했습니다. 아래 텍스트를 직접 선택해 복사하세요.';$('ocr-message').hidden=false}};
  if(!result.regions.length)$('ocr-regions').append(text('p','인식된 글자가 없습니다.','hint'));
  for(const region of result.regions){
-  const row=text('div','','ocr-region');const a=document.createElement('a');a.href=file(region.image);a.target='_blank';a.rel='noopener';
-  const im=document.createElement('img');im.src=file(region.image);im.loading='lazy';im.alt=`인식 영역 ${region.order}`;a.append(im);
-  const body=text('div','');body.append(text('p',region.text),text('small',`${region.order} · 인식 점수 ${(region.score*100).toFixed(0)}%${region.review?' · 낮은 점수':''}`));
-  row.append(a,body);$('ocr-regions').append(row);
+  const row=text('div','','ocr-region');
+  row.append(text('p',region.text));
+  $('ocr-regions').append(row);
  }
 }
 

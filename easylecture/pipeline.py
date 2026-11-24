@@ -138,7 +138,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
          ThreadPoolExecutor(max_workers=1, thread_name_prefix="ocr") as ocr_pool:
         transcript_future = speech_pool.submit(run_transcript)
         transcript = dict(status="running", segments=[])
-        report("원본 해상도 프레임 추출 (캐시 확인)")
+        report("영상 프레임 추출")
         timings["input"] = dict(elapsed_seconds=round(time.monotonic()-started, 3), cache_hit=False)
         visual_error = None
         try:
@@ -166,7 +166,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
                 boundary_reason="analysis_failure", quality_flags=["unconfirmed_change"], transcript_ids=[])
                 for i, f in enumerate(frames)])
         states = copy.deepcopy(analyzed["states"])
-        report("누적 판서 구간과 완성 원본 선정")
+        report("판서 구간 정리")
         mode_key = [ink_signature] if ink_signature is not None else []
         page_scene_key = scene_key if (scene_key and config.reconstruction) else []
         page_analysis = run_stage(root, "pages", [fingerprint, analysis_config, *mode_key, *page_scene_key],
@@ -206,7 +206,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
                 if checkpoint.exists():
                     results.append(read(checkpoint))
                     if number % 25 == 0 or number == len(states):
-                        report(f"판서 복원 {number}/{len(states)} (캐시 포함)")
+                        report(f"판서 복원 {number}/{len(states)}")
                     continue
                 try:
                     results.append(reconstruct(root, folder, s, by_id, config, context=contexts.get(s["scene"])))
@@ -220,13 +220,13 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
                     report(f"판서 복원 {number}/{len(states)}")
             return results
         if diagnostic_reconstruction or "reconstruction" in rerun:
-            report("중간 판서 진단용 복원")
+            report("판서 복원")
             reconstructions = run_stage(root, "reconstruction", [fingerprint, config.json(), analyzed["states"]], restore,
                                         force="reconstruction" in rerun)
         else:
             reconstructions = []
             timings["reconstruction"] = dict(elapsed_seconds=0.0, cache_hit=False, status="skipped")
-        report("판서 후보 AI 검증·재탐색·복원" if scene_key else "누적 판서 복원")
+        report("판서 복원")
         def restore_accumulated(folder):
             options = dict(page_ready=page_ready)
             if scene_key and config.reconstruction:
@@ -252,7 +252,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
             page_ready(page, restoration)
         playback_path = source.name
         if make_playback or not media.browser_compatible(meta, source.suffix):
-            report("브라우저 재생용 영상 변환")
+            report("재생 영상 변환")
             def convert(folder):
                 dest = folder / "playback.mp4"
                 media.playback(source, dest)
@@ -276,7 +276,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
                       future_annotations=[], temporal_links_only=True, visual_error=visual_error)
         write(root / "manifest.json", result)
         if ocr_language:
-            report("판서별 OCR 결과 수집")
+            report("판서 텍스트 인식")
             if not ocr_tasks:
                 ocr_tasks['empty'] = ocr_pool.submit(run_ocr, result)
             batches = [future.result() for future in ocr_tasks.values()]
@@ -302,7 +302,7 @@ def process(video, root, config=None, subtitles=None, model=None, language=None,
                 status=result['ocr']['status'], cache_hits=result['ocr'].get('cache_hits', 0),
                 batches=[dict(page_id=page_id, **timing) for page_id, (_, timing) in zip(ocr_tasks, batches)])
         if not transcript_future.done():
-            report("음성 전사 완료 대기")
+            report("음성 전사 처리")
         transcript, timings['transcript'] = transcript_future.result()
         if transcript['status'] == 'failed':
             flags.append('transcript_failed')

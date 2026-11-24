@@ -422,5 +422,5 @@ def restore_pages(root,folder,pages,frames,config,policy=None,states=(),progress
         results.append(result)
         if page_ready is not None:
             page_ready(page, result)
-        if progress:progress(f'누적 판서 복원 {i+1}/{len(pages)} · {result["status"]} · {result["reason"]}')
+        if progress:progress(f'판서 복원 {i+1}/{len(pages)}')
     return results

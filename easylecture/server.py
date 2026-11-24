@@ -142,7 +142,7 @@ def create_app(data_dir=None, record_dir=None):
     def current_status(item, job_id):
         item = dict(item)
         if item["status"] in ("running", "queued") and not active(job_id):
-            item.update(status="interrupted", message="서버가 중단되었습니다. CLI로 같은 폴더를 다시 처리하세요")
+            item.update(status="interrupted", message="처리 중 서버가 중단되었습니다. 강의를 다시 등록하세요.")
         clock = app.state.run_clocks.get(job_id)
         if item["status"] == "running" and clock is not None:
             item["elapsed_seconds"] = round(time.monotonic()-clock, 3)
@@ -210,7 +210,7 @@ def create_app(data_dir=None, record_dir=None):
             result = process(video, folder, config, subs, model or None, language or None,
                     download, playback, progress=update, source_name=title, ocr_language=ocr_language or None,
                     analysis_mode=analysis_mode, diagnostic_reconstruction=False)
-            message = "A/B 완료 · OCR 처리 실패" if result.get("ocr", {}).get("status") == "failed" else "완료"
+            message = "완료 (판서 텍스트 인식 실패)" if result.get("ocr", {}).get("status") == "failed" else "완료"
             update(message, "complete")
         except Exception as exc:
             update(f"{type(exc).__name__}: {exc}", "failed")
