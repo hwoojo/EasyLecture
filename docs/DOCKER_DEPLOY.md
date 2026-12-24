@@ -47,9 +47,9 @@ revision=$(git rev-parse HEAD)
 git archive --format=tar.gz HEAD Dockerfile compose.yaml compose.gpu-check.yaml \
   .dockerignore .env.example pyproject.toml easylecture deploy/docker \
   > "/tmp/easylecture-container-$revision.tar.gz"
-ssh smarcle48@smarcle48-desktop 'mkdir -p ~/easylecture-container'
+ssh <user>@<jetson-host> 'mkdir -p ~/easylecture-container'
 scp "/tmp/easylecture-container-$revision.tar.gz" \
-  smarcle48@smarcle48-desktop:~/easylecture-container/source.tar.gz
+  <user>@<jetson-host>:~/easylecture-container/source.tar.gz
 ```
 
 Jetson에서:

@@ -38,3 +38,5 @@ deploy/ngrok.yml
 .env.*
 !.env.example
 deploy/docker/*.env
+
+*.swp

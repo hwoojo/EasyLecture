@@ -48,7 +48,7 @@ MP4V·MKV 등 브라우저 재생 비호환 형식은 자동으로 H.264/AAC 사
 
 ## CLI
 
-V1.1부터 판서 분석은 기본 `--analysis-mode fast`(OpenCV)이며, `--analysis-mode deep`을 지정하면 LectureNet 필기 관측을 사용합니다. 웹 강의 등록에도 같은 선택이 있습니다. 모델 설치와 다운로드는 [V1.1 변경 내역](../README.md#v11-변경-내역--심층-모드-추가)을 참고하세요.
+V1.1부터 판서 분석은 기본 `--analysis-mode fast`(OpenCV)이며, `--analysis-mode deep`을 지정하면 LectureNet 필기 관측을 사용합니다. 웹 강의 등록에도 같은 선택이 있습니다. 개요는 [루트 README](../README.md), 비교 실험은 [외부 영상 비교](EXTERNAL_BOARD_COMPARISON.md)를 참고하세요.
 
 ```bash
 # 자막을 사용한 CPU 누적 판서 기록
@@ -169,8 +169,6 @@ python scripts/evaluate.py --root experiments/new-run
 - [참고 저장소 코드 조사](RESEARCH.md)
 - [아키텍처와 데이터 계약](ARCHITECTURE.md)
 - [실제 영상 재현 절차](../scripts/real_example.sh)
-
-![웹 뷰어](viewer-desktop.png)
 
 ## 알려진 한계
 

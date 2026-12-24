@@ -5,7 +5,7 @@
   "models": [
     {
       "name": "tiny",
-      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/tiny",
+      "path": "<jetson-home>/easylecture-service/shared/models/whisper/tiny",
       "runtime": {
         "load_and_silent_decode_seconds": 0.853,
         "device": "cpu",
@@ -33,7 +33,7 @@
     },
     {
       "name": "base",
-      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/base",
+      "path": "<jetson-home>/easylecture-service/shared/models/whisper/base",
       "runtime": {
         "load_and_silent_decode_seconds": 1.373,
         "device": "cpu",
@@ -61,7 +61,7 @@
     },
     {
       "name": "small",
-      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/small",
+      "path": "<jetson-home>/easylecture-service/shared/models/whisper/small",
       "runtime": {
         "load_and_silent_decode_seconds": 4.128,
         "device": "cpu",
@@ -89,7 +89,7 @@
     },
     {
       "name": "medium",
-      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/medium",
+      "path": "<jetson-home>/easylecture-service/shared/models/whisper/medium",
       "runtime": {
         "load_and_silent_decode_seconds": 10.846,
         "device": "cpu",
@@ -117,7 +117,7 @@
     },
     {
       "name": "large-v3",
-      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/large-v3",
+      "path": "<jetson-home>/easylecture-service/shared/models/whisper/large-v3",
       "runtime": {
         "load_and_silent_decode_seconds": 22.916,
         "device": "cpu",

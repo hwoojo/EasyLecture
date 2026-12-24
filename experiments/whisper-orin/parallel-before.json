@@ -56,7 +56,7 @@
     "origin": "faster-whisper",
     "model": "small",
     "language": "en",
-    "model_path": "/home/smarcle48/easylecture-service/shared/models/whisper/small",
+    "model_path": "<jetson-home>/easylecture-service/shared/models/whisper/small",
     "model_file_hashes": {
       "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
       "model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",

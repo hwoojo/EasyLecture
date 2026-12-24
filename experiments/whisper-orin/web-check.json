@@ -8,7 +8,7 @@
     "origin": "faster-whisper",
     "model": "base",
     "language": "en",
-    "model_path": "/home/smarcle48/easylecture-service/shared/models/whisper/base",
+    "model_path": "<jetson-home>/easylecture-service/shared/models/whisper/base",
     "model_file_hashes": {
       "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
       "model.bin": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
