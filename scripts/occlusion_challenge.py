@@ -14,9 +14,9 @@ import cv2
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read,write
-from lecture2doc.vision import Config,small,measure_features,rank_candidates
-from lecture2doc.reconstruct import reconstruct,scene_context
+from easylecture.storage import read,write
+from easylecture.vision import Config,small,measure_features,rank_candidates
+from easylecture.reconstruct import reconstruct,scene_context
 from accessmath_run import hardlink_or_copy
 
 

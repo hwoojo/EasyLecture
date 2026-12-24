@@ -4,8 +4,8 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]),str(Path(__file__).resolve().parent)]
-from lecture2doc.storage import read,write,digest
-from lecture2doc.page_restore import corrected_patch
+from easylecture.storage import read,write,digest
+from easylecture.page_restore import corrected_patch
 from accessmath_evaluate import predicted_ink,score
 root=Path('experiments/ab-refinement');out=root/'review';out.mkdir(exist_ok=True)
 def href(path):return html.escape(os.path.relpath(path,out),quote=True)
@@ -55,6 +55,6 @@ syn=root/'current/synthetic';sm=read(syn/'manifest.json');sp=sm['board_pages'][0
 sheet=Image.new('RGB',(1440,300),'white');draw=ImageDraw.Draw(sheet)
 for j,(im,label) in enumerate([(A,'SYNTHETIC A'),(B,'SYNTHETIC B'),(truth,'Synthetic reference')]):sheet.paste(Image.fromarray(cv2.cvtColor(cv2.resize(im,(480,270)),cv2.COLOR_BGR2RGB)),(j*480,28));draw.text((j*480+5,5),label,fill='black')
 sheet.save(out/'synthetic-comparison.jpg',quality=95);parts.append('<section><h2>통제된 합성 영상 시험</h2>'+table(metrics)+img(out/'synthetic-comparison.jpg')+'<p>실제 영상 성능과 구분합니다. 원본에 없는 필기를 생성하지 않습니다.</p></section>')
-write(out/'summary.json',dict(A_version='2026-11-02.pages-17',B_version='2026-11-02.page-restoration-19',official=summary,real_intervals_reference_only=mean,synthetic=metrics,software_tests_log='../validation/A17-full-tests.log',code_sha256={str(p):digest(p) for p in [Path('lecture2doc/pages.py'),Path('lecture2doc/page_restore.py'),Path('lecture2doc/vision.py')]}))
+write(out/'summary.json',dict(A_version='2026-11-02.pages-17',B_version='2026-11-02.page-restoration-19',official=summary,real_intervals_reference_only=mean,synthetic=metrics,software_tests_log='../validation/A17-full-tests.log',code_sha256={str(p):digest(p) for p in [Path('easylecture/pages.py'),Path('easylecture/page_restore.py'),Path('easylecture/vision.py')]}))
 if (out/'viewer-A17-B19.png').exists():parts.append('<section><h2>최종 뷰어 확인</h2>'+img(out/'viewer-A17-B19.png')+'</section>')
 (out/'index.html').write_text('\n'.join(parts));print(summary,mean,metrics,flush=True)

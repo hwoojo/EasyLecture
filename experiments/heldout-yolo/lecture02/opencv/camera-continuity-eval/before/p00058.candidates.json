@@ -1,0 +1,108 @@
+{
+  "page": {
+    "id": "p00058",
+    "scene": 182,
+    "start": 517.0165,
+    "end": 518.518,
+    "source_frame_ids": [
+      "f001033",
+      "f001034",
+      "f001035"
+    ],
+    "selected_frame_id": "f001034",
+    "selection_reason": "terminal_readable_writing",
+    "selection_tolerance_ink_pixels": 5,
+    "content_equivalent_candidate_ids": [
+      "f001034"
+    ],
+    "selection_candidates": [
+      {
+        "source_frame_id": "f001034",
+        "time": 517.517,
+        "score": 0.5158870037885027,
+        "readable_fraction": 0.9192884203590842,
+        "hidden_fraction": 0.06769889639268654,
+        "extra_fraction": 0.6554109701861308,
+        "foreground_fraction": 0.09815393518518518,
+        "ink_sharpness": 30.76592445373535
+      },
+      {
+        "source_frame_id": "f001033",
+        "time": 517.0165,
+        "score": 0.2319551968374239,
+        "readable_fraction": 0.9225827705485093,
+        "hidden_fraction": 0.007247570416735299,
+        "extra_fraction": 1.1492340635809586,
+        "foreground_fraction": 0.11331597222222223,
+        "ink_sharpness": 32.2497673034668
+      },
+      {
+        "source_frame_id": "f001035",
+        "time": 518.0175,
+        "score": 0.10957008730028006,
+        "readable_fraction": 0.6865425794761983,
+        "hidden_fraction": 0.0,
+        "extra_fraction": 0.9616208202931972,
+        "foreground_fraction": 0.0791087962962963,
+        "ink_sharpness": 30.92099952697754
+      }
+    ],
+    "boundary_reason": "camera_or_scene_change",
+    "quality_flags": [
+      "provisional_terminal_writing",
+      "insufficient_stable_observations",
+      "complete_original_not_observed",
+      "foreground_present_original_used",
+      "terminal_content_uncertain"
+    ],
+    "transcript_ids": [],
+    "target_ink_pixels": 6071,
+    "original_complete_estimate": false,
+    "provisional_ink_pixels": 6071,
+    "terminal_target_coordinate_system": "selected_frame_analysis_roi",
+    "analysis_to_selected_transform": [
+      [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      [
+        -0.0,
+        1.0,
+        0.0
+      ]
+    ]
+  },
+  "candidates": [
+    {
+      "source_frame_id": "f001033",
+      "time": 517.0165,
+      "score": 0.2319551968374239,
+      "readable_fraction": 0.9225827705485093,
+      "hidden_fraction": 0.007247570416735299,
+      "extra_fraction": 1.1492340635809586,
+      "foreground_fraction": 0.11331597222222223,
+      "ink_sharpness": 32.2497673034668
+    },
+    {
+      "source_frame_id": "f001034",
+      "time": 517.517,
+      "score": 0.5158870037885027,
+      "readable_fraction": 0.9192884203590842,
+      "hidden_fraction": 0.06769889639268654,
+      "extra_fraction": 0.6554109701861308,
+      "foreground_fraction": 0.09815393518518518,
+      "ink_sharpness": 30.76592445373535
+    },
+    {
+      "source_frame_id": "f001035",
+      "time": 518.0175,
+      "score": 0.10957008730028006,
+      "readable_fraction": 0.6865425794761983,
+      "hidden_fraction": 0.0,
+      "extra_fraction": 0.9616208202931972,
+      "foreground_fraction": 0.0791087962962963,
+      "ink_sharpness": 30.92099952697754
+    }
+  ]
+}

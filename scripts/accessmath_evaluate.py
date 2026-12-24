@@ -1,4 +1,4 @@
-"""Evaluate a frozen Lecture2Doc run against AccessMath keyframe annotations.
+"""Evaluate a frozen EasyLecture run against AccessMath keyframe annotations.
 
 This is a diagnostic pixel/CC-coverage evaluation, NOT the official unique-CC
 summary metric. All thresholds and temporal selection policies are recorded.
@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import digest, read, write
+from easylecture.storage import digest, read, write
 
 
 def annotations(folder):

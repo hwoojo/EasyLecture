@@ -12,8 +12,8 @@ import numpy as np
 from PIL import Image,ImageDraw
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read,write,digest
-from lecture2doc.vision import Config,small,measure_features,rank_candidates
+from easylecture.storage import read,write,digest
+from easylecture.vision import Config,small,measure_features,rank_candidates
 
 
 def diagnostics(base,new,output,archive):

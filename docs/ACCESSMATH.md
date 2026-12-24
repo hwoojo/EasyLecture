@@ -79,7 +79,7 @@ python scripts/accessmath_run.py --download
 python scripts/accessmath_run.py
 python scripts/accessmath_motion_check.py
 python -m pytest tests/test_accessmath_evaluation.py -q
-lecture2doc serve --record experiments/accessmath/lecture01_part1 --port 8766
+easylecture serve --record experiments/accessmath/lecture01_part1 --port 8766
 python -m http.server 8767 --bind 127.0.0.1 --directory experiments/accessmath
 ```
 

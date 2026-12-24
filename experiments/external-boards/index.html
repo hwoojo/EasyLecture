@@ -1,0 +1,56 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<title>AccessMath 세그멘테이션 비교</title>
+<style>body{max-width:1280px;margin:2rem auto;padding:0 1rem;font:16px system-ui}
+img{width:100%;height:auto}table{border-collapse:collapse}td,th{padding:.4rem;border:1px solid #aaa}
+section{margin-bottom:2rem}</style>
+<h1>AccessMath 세그멘테이션 비교</h1>
+<p>동일한 실제 가림 구간에서 다시 생성한 A/B를 구간 밖 참고 원본으로 평가했습니다.</p>
+<table><tr><th>실행<th>A R / P / F1<th>B R / P / F1<th>평균 모델 시간 (ms)
+<tr><td>mit-lecturenet<td>99.90% / 99.60% / 99.75%<td>99.90% / 99.60% / 99.75%<td>290.6
+<tr><td>mit-opencv<td>99.98% / 99.48% / 99.73%<td>99.98% / 99.48% / 99.73%<td>—
+<tr><td>stanford-empty-lecturenet<td>—<td>—<td>377.0
+<tr><td>stanford-empty-opencv<td>—<td>—<td>—
+<tr><td>stanford-writing-lecturenet<td>52.69% / 45.96% / 49.01%<td>52.69% / 45.96% / 49.01%<td>386.0
+<tr><td>stanford-writing-opencv<td>54.99% / 47.62% / 51.04%<td>54.99% / 47.62% / 51.04%<td>—
+</table>
+<section><h2>record · 구간 1</h2>
+<h3>mit-lecturenet · 2.500–8.500초</h3>
+<p>A 99.59% · B 99.59% · no_repeatedly_observed_hidden_writing · 판서 1장 · 선택 6.506초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mit-lecturenet/record-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mit-opencv · 2.500–8.500초</h3>
+<p>A 99.47% · B 99.47% · no_substantial_board_occluder · 판서 1장 · 선택 7.508초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mit-opencv/record-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>record · 구간 2</h2>
+<h3>mit-lecturenet · 24.000–34.000초</h3>
+<p>A 99.91% · B 99.91% · clear_original_sufficient · 판서 1장 · 선택 33.533초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mit-lecturenet/record-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>mit-opencv · 24.000–34.000초</h3>
+<p>A 99.98% · B 99.98% · no_substantial_board_occluder · 판서 1장 · 선택 32.532초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="mit-opencv/record-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>stanford-record · 구간 1</h2>
+<h3>stanford-empty-lecturenet · 0.000–6.000초</h3>
+<p>완성 판서 없음 · 출력 1장</p>
+<img src="stanford-empty-lecturenet/stanford-record-00/comparison.jpg" alt="빈 구간에서 선택한 프레임" loading="lazy">
+<h3>stanford-empty-opencv · 0.000–6.000초</h3>
+<p>완성 판서 없음 · 출력 2장</p>
+<img src="stanford-empty-opencv/stanford-record-00/comparison.jpg" alt="빈 구간에서 선택한 프레임" loading="lazy">
+</section>
+<section><h2>stanford-writing-record · 구간 1</h2>
+<h3>stanford-writing-lecturenet · 4.000–15.000초</h3>
+<p>A 77.97% · B 77.97% · no_repeatedly_observed_hidden_writing · 판서 1장 · 선택 14.014초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="stanford-writing-lecturenet/stanford-writing-record-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>stanford-writing-opencv · 4.000–15.000초</h3>
+<p>A 71.32% · B 71.32% · insufficient_compatible_observations · 판서 1장 · 선택 13.514초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="stanford-writing-opencv/stanford-writing-record-00/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+<section><h2>stanford-writing-record · 구간 2</h2>
+<h3>stanford-writing-lecturenet · 20.000–27.500초</h3>
+<p>A 20.06% · B 20.06% · no_safe_hidden_writing_gain · 판서 1장 · 선택 26.026초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="stanford-writing-lecturenet/stanford-writing-record-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+<h3>stanford-writing-opencv · 20.000–27.500초</h3>
+<p>A 30.76% · B 30.76% · observed_hidden_writing_recovered · 판서 1장 · 선택 25.526초</p>
+<p>왼쪽부터 A 원본, 마스크 표시, B 복원, 평가 참고 원본</p><img src="stanford-writing-opencv/stanford-writing-record-01/comparison.jpg" alt="구간 비교 이미지" loading="lazy">
+</section>
+</html>

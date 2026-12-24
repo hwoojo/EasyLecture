@@ -1,0 +1,1211 @@
+{
+  "model_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+  "recovery_sha256": "18567f3c61c4555c3383faaad5ddaa39e450d104b1249943f358431be0120f9f",
+  "device": "CPU",
+  "conditions": "Frozen OpenCV pages; full-length sources; YOLO 640/confidence 0.25; model flags require visual review",
+  "cases": [
+    {
+      "lecture": "lecture01",
+      "source_sha256": "f9dacbb0950737985408437fc8569a27478abef1f2d6370f54d960783a0762d2",
+      "duration": 1046.0783666666666,
+      "page_id": "p00000",
+      "start": 0.0,
+      "end": 365.8655,
+      "elapsed_seconds": 1.0379880090004008,
+      "result": {
+        "id": "pr00000",
+        "board_page_id": "p00000",
+        "status": "original",
+        "image": "yolo-reselection-review/p00000.scene.png",
+        "source_frame_ids": [
+          "f000684"
+        ],
+        "provenance": "yolo-reselection-review/p00000.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00000.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00000.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00000.scene-sources.npz",
+          "yolo-reselection-review/p00000.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f000684",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture01",
+      "source_sha256": "f9dacbb0950737985408437fc8569a27478abef1f2d6370f54d960783a0762d2",
+      "duration": 1046.0783666666666,
+      "page_id": "p00001",
+      "start": 365.8655,
+      "end": 652.1515,
+      "elapsed_seconds": 0.16562276399963594,
+      "result": {
+        "id": "pr00001",
+        "board_page_id": "p00001",
+        "status": "original",
+        "image": "yolo-reselection-review/p00001.scene.png",
+        "source_frame_ids": [
+          "f001279"
+        ],
+        "provenance": "yolo-reselection-review/p00001.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00001.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00001.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00001.scene-sources.npz",
+          "yolo-reselection-review/p00001.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f001279",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture01",
+      "source_sha256": "f9dacbb0950737985408437fc8569a27478abef1f2d6370f54d960783a0762d2",
+      "duration": 1046.0783666666666,
+      "page_id": "p00002",
+      "start": 652.1515,
+      "end": 868.3675,
+      "elapsed_seconds": 0.15659298900027352,
+      "result": {
+        "id": "pr00002",
+        "board_page_id": "p00002",
+        "status": "original",
+        "image": "yolo-reselection-review/p00002.scene.png",
+        "source_frame_ids": [
+          "f001570"
+        ],
+        "provenance": "yolo-reselection-review/p00002.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00002.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00002.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00002.scene-sources.npz",
+          "yolo-reselection-review/p00002.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f001570",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture01",
+      "source_sha256": "f9dacbb0950737985408437fc8569a27478abef1f2d6370f54d960783a0762d2",
+      "duration": 1046.0783666666666,
+      "page_id": "p00003",
+      "start": 868.3675,
+      "end": 1046.0783666666666,
+      "elapsed_seconds": 12.009412579000127,
+      "result": {
+        "id": "pr00003",
+        "board_page_id": "p00003",
+        "status": "composited",
+        "image": "yolo-reselection-review/p00003.scene.png",
+        "source_frame_ids": [
+          "f002063",
+          "f002064"
+        ],
+        "provenance": "yolo-reselection-review/p00003.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00003.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00003.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00003.scene-sources.npz",
+          "yolo-reselection-review/p00003.retained.png"
+        ],
+        "reason": "observed_regions_composited",
+        "scene_recovery_status": "composited",
+        "selected_scene_id": "f002063",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 813,
+          "selected_passed": false,
+          "attempted_frames": 20,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 1,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00000",
+      "start": 0.0,
+      "end": 221.7215,
+      "elapsed_seconds": 0.20906337199994596,
+      "result": {
+        "id": "pr00000",
+        "board_page_id": "p00000",
+        "status": "original",
+        "image": "yolo-reselection-review/p00000.scene.png",
+        "source_frame_ids": [
+          "f000362"
+        ],
+        "provenance": "yolo-reselection-review/p00000.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00000.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00000.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00000.scene-sources.npz",
+          "yolo-reselection-review/p00000.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f000362",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00001",
+      "start": 221.7215,
+      "end": 266.7665,
+      "elapsed_seconds": 0.24232894599936117,
+      "result": {
+        "id": "pr00001",
+        "board_page_id": "p00001",
+        "status": "original",
+        "image": "yolo-reselection-review/p00001.scene.png",
+        "source_frame_ids": [
+          "f000527"
+        ],
+        "provenance": "yolo-reselection-review/p00001.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00001.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00001.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00001.scene-sources.npz",
+          "yolo-reselection-review/p00001.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f000527",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00002",
+      "start": 266.7665,
+      "end": 491.491,
+      "elapsed_seconds": 0.21766394799942645,
+      "result": {
+        "id": "pr00002",
+        "board_page_id": "p00002",
+        "status": "original",
+        "image": "yolo-reselection-review/p00002.scene.png",
+        "source_frame_ids": [
+          "f000885"
+        ],
+        "provenance": "yolo-reselection-review/p00002.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00002.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00002.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00002.scene-sources.npz",
+          "yolo-reselection-review/p00002.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f000885",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00003",
+      "start": 491.491,
+      "end": 517.0165,
+      "elapsed_seconds": 0.21941465300005802,
+      "result": {
+        "id": "pr00003",
+        "board_page_id": "p00003",
+        "status": "original",
+        "image": "yolo-reselection-review/p00003.scene.png",
+        "source_frame_ids": [
+          "f001027"
+        ],
+        "provenance": "yolo-reselection-review/p00003.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00003.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00003.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00003.scene-sources.npz",
+          "yolo-reselection-review/p00003.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f001027",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00004",
+      "start": 517.0165,
+      "end": 576.576,
+      "elapsed_seconds": 0.23923185700004979,
+      "result": {
+        "id": "pr00004",
+        "board_page_id": "p00004",
+        "status": "original",
+        "image": "yolo-reselection-review/p00004.scene.png",
+        "source_frame_ids": [
+          "f001092"
+        ],
+        "provenance": "yolo-reselection-review/p00004.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00004.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00004.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00004.scene-sources.npz",
+          "yolo-reselection-review/p00004.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f001092",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00005",
+      "start": 576.576,
+      "end": 633.1325,
+      "elapsed_seconds": 16.903041901000506,
+      "result": {
+        "id": "pr00005",
+        "board_page_id": "p00005",
+        "status": "partial",
+        "image": "yolo-reselection-review/p00005.scene.png",
+        "source_frame_ids": [
+          "f001260",
+          "f001262",
+          "f001263",
+          "f001200",
+          "f001248"
+        ],
+        "provenance": "yolo-reselection-review/p00005.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00005.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00005.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00005.scene-sources.npz",
+          "yolo-reselection-review/p00005.retained.png"
+        ],
+        "reason": "person_occlusion_unresolved",
+        "scene_recovery_status": "partial",
+        "selected_scene_id": "f001260",
+        "verification_status": "review_required",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 19647,
+          "selected_passed": false,
+          "attempted_frames": 20,
+          "candidate_limit": 20,
+          "unresolved": true,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [
+          "incomplete_board_person_occlusion"
+        ],
+        "linked_page_ids": [],
+        "composed_regions": 4,
+        "coverage": 0.9998863354176667,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00006",
+      "start": 633.1325,
+      "end": 759.2585,
+      "elapsed_seconds": 0.21227651300068828,
+      "result": {
+        "id": "pr00006",
+        "board_page_id": "p00006",
+        "status": "original",
+        "image": "yolo-reselection-review/p00006.scene.png",
+        "source_frame_ids": [
+          "f001471"
+        ],
+        "provenance": "yolo-reselection-review/p00006.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00006.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00006.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00006.scene-sources.npz",
+          "yolo-reselection-review/p00006.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f001471",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00007",
+      "start": 759.2585,
+      "end": 969.4685,
+      "elapsed_seconds": 0.19320354499996029,
+      "result": {
+        "id": "pr00007",
+        "board_page_id": "p00007",
+        "status": "original",
+        "image": "yolo-reselection-review/p00007.scene.png",
+        "source_frame_ids": [
+          "f001924"
+        ],
+        "provenance": "yolo-reselection-review/p00007.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00007.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00007.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00007.scene-sources.npz",
+          "yolo-reselection-review/p00007.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f001924",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00008",
+      "start": 969.4685,
+      "end": 1115.114,
+      "elapsed_seconds": 0.20494950400006928,
+      "result": {
+        "id": "pr00008",
+        "board_page_id": "p00008",
+        "status": "original",
+        "image": "yolo-reselection-review/p00008.scene.png",
+        "source_frame_ids": [
+          "f002182"
+        ],
+        "provenance": "yolo-reselection-review/p00008.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00008.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00008.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00008.scene-sources.npz",
+          "yolo-reselection-review/p00008.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f002182",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00009",
+      "start": 1115.114,
+      "end": 1490.489,
+      "elapsed_seconds": 0.21626543100046547,
+      "result": {
+        "id": "pr00009",
+        "board_page_id": "p00009",
+        "status": "original",
+        "image": "yolo-reselection-review/p00009.scene.png",
+        "source_frame_ids": [
+          "f002974"
+        ],
+        "provenance": "yolo-reselection-review/p00009.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00009.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00009.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00009.scene-sources.npz",
+          "yolo-reselection-review/p00009.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f002974",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00010",
+      "start": 1490.489,
+      "end": 1573.572,
+      "elapsed_seconds": 0.25374261700017087,
+      "result": {
+        "id": "pr00010",
+        "board_page_id": "p00010",
+        "status": "original",
+        "image": "yolo-reselection-review/p00010.scene.png",
+        "source_frame_ids": [
+          "f003087"
+        ],
+        "provenance": "yolo-reselection-review/p00010.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00010.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00010.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00010.scene-sources.npz",
+          "yolo-reselection-review/p00010.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f003087",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00011",
+      "start": 1573.572,
+      "end": 1629.628,
+      "elapsed_seconds": 0.2395888279997962,
+      "result": {
+        "id": "pr00011",
+        "board_page_id": "p00011",
+        "status": "original",
+        "image": "yolo-reselection-review/p00011.scene.png",
+        "source_frame_ids": [
+          "f003250"
+        ],
+        "provenance": "yolo-reselection-review/p00011.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00011.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00011.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00011.scene-sources.npz",
+          "yolo-reselection-review/p00011.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f003250",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00012",
+      "start": 1629.628,
+      "end": 1921.4195,
+      "elapsed_seconds": 0.24388426000041363,
+      "result": {
+        "id": "pr00012",
+        "board_page_id": "p00012",
+        "status": "original",
+        "image": "yolo-reselection-review/p00012.scene.png",
+        "source_frame_ids": [
+          "f003755"
+        ],
+        "provenance": "yolo-reselection-review/p00012.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00012.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00012.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00012.scene-sources.npz",
+          "yolo-reselection-review/p00012.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f003755",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00013",
+      "start": 1921.4195,
+      "end": 2090.5885,
+      "elapsed_seconds": 0.23798568000074738,
+      "result": {
+        "id": "pr00013",
+        "board_page_id": "p00013",
+        "status": "original",
+        "image": "yolo-reselection-review/p00013.scene.png",
+        "source_frame_ids": [
+          "f004170"
+        ],
+        "provenance": "yolo-reselection-review/p00013.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00013.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00013.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00013.scene-sources.npz",
+          "yolo-reselection-review/p00013.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f004170",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00014",
+      "start": 2090.5885,
+      "end": 2200.198,
+      "elapsed_seconds": 0.24580130799949984,
+      "result": {
+        "id": "pr00014",
+        "board_page_id": "p00014",
+        "status": "original",
+        "image": "yolo-reselection-review/p00014.scene.png",
+        "source_frame_ids": [
+          "f004328"
+        ],
+        "provenance": "yolo-reselection-review/p00014.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00014.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00014.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00014.scene-sources.npz",
+          "yolo-reselection-review/p00014.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f004328",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "duration": 2599.563633333333,
+      "page_id": "p00015",
+      "start": 2200.198,
+      "end": 2599.563633333333,
+      "elapsed_seconds": 0.22718294900005276,
+      "result": {
+        "id": "pr00015",
+        "board_page_id": "p00015",
+        "status": "original",
+        "image": "yolo-reselection-review/p00015.scene.png",
+        "source_frame_ids": [
+          "f005135"
+        ],
+        "provenance": "yolo-reselection-review/p00015.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00015.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00015.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00015.scene-sources.npz",
+          "yolo-reselection-review/p00015.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f005135",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture06-additional",
+      "source_sha256": "487b62bed9ff3452997c3b7ac68946dcc09ee98c3026ce89e362847c8b949a4c",
+      "duration": 1046.045,
+      "page_id": "p00000",
+      "start": 0.0,
+      "end": 232.7325,
+      "elapsed_seconds": 0.3083461870000974,
+      "result": {
+        "id": "pr00000",
+        "board_page_id": "p00000",
+        "status": "original",
+        "image": "yolo-reselection-review/p00000.scene.png",
+        "source_frame_ids": [
+          "f000441"
+        ],
+        "provenance": "yolo-reselection-review/p00000.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00000.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00000.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00000.scene-sources.npz",
+          "yolo-reselection-review/p00000.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f000441",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture06-additional",
+      "source_sha256": "487b62bed9ff3452997c3b7ac68946dcc09ee98c3026ce89e362847c8b949a4c",
+      "duration": 1046.045,
+      "page_id": "p00001",
+      "start": 232.7325,
+      "end": 314.314,
+      "elapsed_seconds": 0.27121752299990476,
+      "result": {
+        "id": "pr00001",
+        "board_page_id": "p00001",
+        "status": "original",
+        "image": "yolo-reselection-review/p00001.scene.png",
+        "source_frame_ids": [
+          "f000623"
+        ],
+        "provenance": "yolo-reselection-review/p00001.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00001.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00001.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00001.scene-sources.npz",
+          "yolo-reselection-review/p00001.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f000623",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture06-additional",
+      "source_sha256": "487b62bed9ff3452997c3b7ac68946dcc09ee98c3026ce89e362847c8b949a4c",
+      "duration": 1046.045,
+      "page_id": "p00002",
+      "start": 314.314,
+      "end": 442.9425,
+      "elapsed_seconds": 0.2700600280004437,
+      "result": {
+        "id": "pr00002",
+        "board_page_id": "p00002",
+        "status": "original",
+        "image": "yolo-reselection-review/p00002.scene.png",
+        "source_frame_ids": [
+          "f000856"
+        ],
+        "provenance": "yolo-reselection-review/p00002.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00002.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00002.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00002.scene-sources.npz",
+          "yolo-reselection-review/p00002.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f000856",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture06-additional",
+      "source_sha256": "487b62bed9ff3452997c3b7ac68946dcc09ee98c3026ce89e362847c8b949a4c",
+      "duration": 1046.045,
+      "page_id": "p00003",
+      "start": 442.9425,
+      "end": 646.1455,
+      "elapsed_seconds": 0.2707015220003086,
+      "result": {
+        "id": "pr00003",
+        "board_page_id": "p00003",
+        "status": "original",
+        "image": "yolo-reselection-review/p00003.scene.png",
+        "source_frame_ids": [
+          "f001279"
+        ],
+        "provenance": "yolo-reselection-review/p00003.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00003.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00003.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00003.scene-sources.npz",
+          "yolo-reselection-review/p00003.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f001279",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture06-additional",
+      "source_sha256": "487b62bed9ff3452997c3b7ac68946dcc09ee98c3026ce89e362847c8b949a4c",
+      "duration": 1046.045,
+      "page_id": "p00004",
+      "start": 646.1455,
+      "end": 719.719,
+      "elapsed_seconds": 0.2907931270001427,
+      "result": {
+        "id": "pr00004",
+        "board_page_id": "p00004",
+        "status": "original",
+        "image": "yolo-reselection-review/p00004.scene.png",
+        "source_frame_ids": [
+          "f001419"
+        ],
+        "provenance": "yolo-reselection-review/p00004.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00004.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00004.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00004.scene-sources.npz",
+          "yolo-reselection-review/p00004.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f001419",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    },
+    {
+      "lecture": "lecture06-additional",
+      "source_sha256": "487b62bed9ff3452997c3b7ac68946dcc09ee98c3026ce89e362847c8b949a4c",
+      "duration": 1046.045,
+      "page_id": "p00005",
+      "start": 719.719,
+      "end": 1046.045,
+      "elapsed_seconds": 0.41370366099999956,
+      "result": {
+        "id": "pr00005",
+        "board_page_id": "p00005",
+        "status": "original",
+        "image": "yolo-reselection-review/p00005.scene.png",
+        "source_frame_ids": [
+          "f002088"
+        ],
+        "provenance": "yolo-reselection-review/p00005.scene-provenance.json",
+        "diagnostics": [
+          "yolo-reselection-review/p00005.unknown.png"
+        ],
+        "retained_source_image": "yolo-reselection-review/p00005.retained.png",
+        "artifacts": [
+          "yolo-reselection-review/p00005.scene-sources.npz",
+          "yolo-reselection-review/p00005.retained.png"
+        ],
+        "reason": "clear_original_sufficient",
+        "scene_recovery_status": "original",
+        "selected_scene_id": "f002088",
+        "verification_status": "passed",
+        "verification": {
+          "stage": "after_opencv_selection",
+          "selected_person_board_pixels": 0,
+          "selected_passed": true,
+          "attempted_frames": 1,
+          "candidate_limit": 20,
+          "unresolved": false,
+          "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+        },
+        "quality_flags": [],
+        "linked_page_ids": [],
+        "composed_regions": 0,
+        "coverage": 1.0,
+        "coverage_basis": "configured_board_roi_observed_fraction",
+        "lost_visible_ink_pixels": 0
+      }
+    }
+  ]
+}

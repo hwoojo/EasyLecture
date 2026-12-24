@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read, write
+from easylecture.storage import read, write
 
 
 def main():

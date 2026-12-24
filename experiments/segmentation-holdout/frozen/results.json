@@ -1,0 +1,682 @@
+{
+  "ground_truth_used_for_selection": false,
+  "clear_reference_withheld_from_reconstruction": true,
+  "record": "experiments/ab-refinement/unseen-lecture06",
+  "results": [
+    {
+      "proposal": {
+        "parent_page_id": "p00002",
+        "frame_ids": [
+          "f000844",
+          "f000845",
+          "f000846",
+          "f000847",
+          "f000848",
+          "f000849",
+          "f000850",
+          "f000851",
+          "f000852",
+          "f000853"
+        ],
+        "start": 422.422,
+        "end": 427.4265,
+        "qualification_hidden_pixels": 934,
+        "qualification_recoverable_pixels": 934,
+        "score": 934,
+        "reference_frame_id": "f000856",
+        "parent_target": "page-decisions/bbcac2872e8a/p00002.target.png",
+        "parent_board": "page-decisions/bbcac2872e8a/p00002.board.png"
+      },
+      "page": {
+        "id": "p00000",
+        "scene": 0,
+        "start": 422.422,
+        "end": 427.4265,
+        "source_frame_ids": [
+          "f000844",
+          "f000845",
+          "f000846",
+          "f000847",
+          "f000848",
+          "f000849",
+          "f000850",
+          "f000851",
+          "f000852",
+          "f000853"
+        ],
+        "selected_frame_id": "f000853",
+        "selection_reason": "terminal_readable_writing",
+        "selection_tolerance_ink_pixels": 5,
+        "content_equivalent_candidate_ids": [
+          "f000853"
+        ],
+        "selection_candidates": [
+          {
+            "source_frame_id": "f000853",
+            "time": 426.9265,
+            "score": 0.9408363564080903,
+            "readable_fraction": 0.9487154002882274,
+            "hidden_fraction": 0.050340406500024845,
+            "extra_fraction": 0.0005466381752223824,
+            "foreground_fraction": 0.018580729166666667,
+            "ink_sharpness": 46.61735534667969
+          },
+          {
+            "source_frame_id": "f000852",
+            "time": 426.426,
+            "score": 0.9387765243750932,
+            "readable_fraction": 0.9468270138647319,
+            "hidden_fraction": 0.05188093226656065,
+            "extra_fraction": 0.0004472494160910401,
+            "foreground_fraction": 0.07504557291666666,
+            "ink_sharpness": 44.99988555908203
+          },
+          {
+            "source_frame_id": "f000851",
+            "time": 425.9255,
+            "score": 0.9310540177905878,
+            "readable_fraction": 0.9404164389007603,
+            "hidden_fraction": 0.058639367887491925,
+            "extra_fraction": 0.0009441932117477513,
+            "foreground_fraction": 0.093662109375,
+            "ink_sharpness": 44.040855407714844
+          },
+          {
+            "source_frame_id": "f000850",
+            "time": 425.425,
+            "score": 0.9182651692093624,
+            "readable_fraction": 0.9296327585350097,
+            "hidden_fraction": 0.06922427073497987,
+            "extra_fraction": 0.001639914525667147,
+            "foreground_fraction": 0.11478841145833334,
+            "ink_sharpness": 44.118194580078125
+          },
+          {
+            "source_frame_id": "f000849",
+            "time": 424.9245,
+            "score": 0.9105426626248572,
+            "readable_fraction": 0.922924017293644,
+            "hidden_fraction": 0.07459126372807236,
+            "extra_fraction": 0.001987775182626845,
+            "foreground_fraction": 0.109677734375,
+            "ink_sharpness": 44.51350402832031
+          },
+          {
+            "source_frame_id": "f000848",
+            "time": 424.424,
+            "score": 0.9094295085225861,
+            "readable_fraction": 0.9220792128410277,
+            "hidden_fraction": 0.07479004124633504,
+            "extra_fraction": 0.002385330219152214,
+            "foreground_fraction": 0.10788411458333333,
+            "ink_sharpness": 44.36148452758789
+          },
+          {
+            "source_frame_id": "f000847",
+            "time": 423.9235,
+            "score": 0.907352283456741,
+            "readable_fraction": 0.9200914376584008,
+            "hidden_fraction": 0.07479004124633504,
+            "extra_fraction": 0.0025344133578492274,
+            "foreground_fraction": 0.10663736979166667,
+            "ink_sharpness": 44.289669036865234
+          },
+          {
+            "source_frame_id": "f000844",
+            "time": 422.422,
+            "score": 0.9027530686279381,
+            "readable_fraction": 0.9148735278040053,
+            "hidden_fraction": 0.07583362321721414,
+            "extra_fraction": 0.001242359489141778,
+            "foreground_fraction": 0.10439453125,
+            "ink_sharpness": 44.546077728271484
+          }
+        ],
+        "boundary_reason": "end_of_video",
+        "quality_flags": [
+          "provisional_terminal_writing",
+          "complete_original_not_observed"
+        ],
+        "transcript_ids": [],
+        "target_ink_pixels": 20123,
+        "original_complete_estimate": false,
+        "provisional_ink_pixels": 1586,
+        "terminal_target_coordinate_system": "selected_frame_analysis_roi",
+        "analysis_to_selected_transform": [
+          [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "writing_loss_barriers": [],
+        "terminal_ink_mask": "case-00/p00000.target.png",
+        "analysis_board_mask": "case-00/p00000.board.png",
+        "terminal_absence_evidence": "case-00/p00000.evidence.npz"
+      },
+      "result": {
+        "id": "pr00000",
+        "board_page_id": "p00000",
+        "status": "original",
+        "image": "cache/decode/3fa888a6f3eb4e9938f3/frame-000853.png",
+        "source_frame_ids": [
+          "f000853"
+        ],
+        "provenance": null,
+        "quality_flags": [],
+        "reason": "hidden_writing_not_preserved",
+        "coverage": 0.6158023826208829,
+        "diagnostics": [],
+        "estimated_added_ink_pixels": 0,
+        "lost_visible_ink_pixels": 0,
+        "mask_context": {
+          "image": "case-00/p00000.board.png",
+          "rule": "A source-aligned board geometry and persistent border structures",
+          "supplies_output_pixels": false
+        },
+        "occluded_board_fraction": 0.024798091919766792,
+        "board_occluder_core_pixels": 2635,
+        "source_policy": {
+          "rule": "same accumulated page with terminal-target checks, no erasure boundary, mutually compatible writing. Without terminal target: same microstate and within 12 seconds.",
+          "barrier_origin": "accumulated_page",
+          "temporal_absence_evidence": "case-00/p00000.evidence.npz",
+          "terminal_target_used": true,
+          "terminal_target": "case-00/p00000.target.png",
+          "erasure_barriers": [],
+          "microstate_id": "interval",
+          "candidate_frame_ids": [
+            "f000853",
+            "f000852",
+            "f000851",
+            "f000850",
+            "f000849",
+            "f000848",
+            "f000847",
+            "f000846",
+            "f000845",
+            "f000844"
+          ],
+          "accepted_frame_ids": [
+            "f000853",
+            "f000852",
+            "f000851",
+            "f000850",
+            "f000849",
+            "f000848",
+            "f000847",
+            "f000846",
+            "f000845",
+            "f000844"
+          ],
+          "rejected": [],
+          "region_exclusions": [
+            {
+              "source_frame_id": "f000853",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 19
+            },
+            {
+              "source_frame_id": "f000852",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 26
+            },
+            {
+              "source_frame_id": "f000851",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 19
+            },
+            {
+              "source_frame_id": "f000850",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 23
+            },
+            {
+              "source_frame_id": "f000849",
+              "stale_ink_pixels": 2,
+              "missing_terminal_ink_pixels": 50
+            },
+            {
+              "source_frame_id": "f000848",
+              "stale_ink_pixels": 5,
+              "missing_terminal_ink_pixels": 63
+            },
+            {
+              "source_frame_id": "f000847",
+              "stale_ink_pixels": 5,
+              "missing_terminal_ink_pixels": 103
+            },
+            {
+              "source_frame_id": "f000846",
+              "stale_ink_pixels": 3,
+              "missing_terminal_ink_pixels": 139
+            },
+            {
+              "source_frame_id": "f000845",
+              "stale_ink_pixels": 5,
+              "missing_terminal_ink_pixels": 174
+            },
+            {
+              "source_frame_id": "f000844",
+              "stale_ink_pixels": 6,
+              "missing_terminal_ink_pixels": 187
+            }
+          ]
+        },
+        "observed_hidden_ink_pixels": 953,
+        "attempted_added_ink_pixels": 907,
+        "residual_margin_overlap_pixels": 1007,
+        "pruned_rectangles": 0,
+        "residual_foreground_pixels": 32,
+        "feature_lost_visible_ink_pixels": 0,
+        "rejected_proposal": "case-00/p00000.rejected.png"
+      },
+      "metrics": {
+        "A": {
+          "precision": 0.9708328504827021,
+          "recall": 0.9834462277381094,
+          "f1": 0.9770988342572555,
+          "gt_pixels": 109099,
+          "predicted_pixels": 112181,
+          "gt_components_area_ge_10": 313,
+          "component_coverage_at_80pct": 0.9584664536741214
+        },
+        "B": {
+          "precision": 0.9708328504827021,
+          "recall": 0.9834462277381094,
+          "f1": 0.9770988342572555,
+          "gt_pixels": 109099,
+          "predicted_pixels": 112181,
+          "gt_components_area_ge_10": 313,
+          "component_coverage_at_80pct": 0.9584664536741214
+        }
+      },
+      "status": "original",
+      "comparison": "case-00/comparison.jpg"
+    },
+    {
+      "proposal": {
+        "parent_page_id": "p00003",
+        "frame_ids": [
+          "f001237",
+          "f001238",
+          "f001239",
+          "f001240",
+          "f001241",
+          "f001242",
+          "f001243",
+          "f001244",
+          "f001245",
+          "f001246",
+          "f001247",
+          "f001248",
+          "f001249",
+          "f001250",
+          "f001251",
+          "f001252",
+          "f001253"
+        ],
+        "start": 619.1185,
+        "end": 627.6265,
+        "qualification_hidden_pixels": 445,
+        "qualification_recoverable_pixels": 445,
+        "score": 445,
+        "reference_frame_id": "f001279",
+        "parent_target": "page-decisions/bbcac2872e8a/p00003.target.png",
+        "parent_board": "page-decisions/bbcac2872e8a/p00003.board.png"
+      },
+      "page": {
+        "id": "p00000",
+        "scene": 0,
+        "start": 619.1185,
+        "end": 627.6265,
+        "source_frame_ids": [
+          "f001237",
+          "f001238",
+          "f001239",
+          "f001240",
+          "f001241",
+          "f001242",
+          "f001243",
+          "f001244",
+          "f001245",
+          "f001246",
+          "f001247",
+          "f001248",
+          "f001249",
+          "f001250",
+          "f001251",
+          "f001252",
+          "f001253"
+        ],
+        "selected_frame_id": "f001253",
+        "selection_reason": "terminal_readable_writing",
+        "selection_tolerance_ink_pixels": 5,
+        "content_equivalent_candidate_ids": [
+          "f001253"
+        ],
+        "selection_candidates": [
+          {
+            "source_frame_id": "f001253",
+            "time": 627.1265,
+            "score": 0.9628300223040613,
+            "readable_fraction": 0.9684630945588464,
+            "hidden_fraction": 0.029669588671611596,
+            "extra_fraction": 0.0019710565900720994,
+            "foreground_fraction": 0.05937174479166667,
+            "ink_sharpness": 41.772396087646484
+          },
+          {
+            "source_frame_id": "f001248",
+            "time": 624.624,
+            "score": 0.93830333523523,
+            "readable_fraction": 0.9478188702733544,
+            "hidden_fraction": 0.05036568286736864,
+            "extra_fraction": 0.0032678043466984803,
+            "foreground_fraction": 0.08876302083333333,
+            "ink_sharpness": 42.077030181884766
+          },
+          {
+            "source_frame_id": "f001242",
+            "time": 621.621,
+            "score": 0.9364074900150422,
+            "readable_fraction": 0.9457440738627522,
+            "hidden_fraction": 0.0514549509829348,
+            "extra_fraction": 0.0026972353337828725,
+            "foreground_fraction": 0.079619140625,
+            "ink_sharpness": 42.34432601928711
+          },
+          {
+            "source_frame_id": "f001247",
+            "time": 624.1235,
+            "score": 0.9262383941075782,
+            "readable_fraction": 0.9393640749001504,
+            "hidden_fraction": 0.058249909227657035,
+            "extra_fraction": 0.007313657347372789,
+            "foreground_fraction": 0.07747395833333333,
+            "ink_sharpness": 40.87263870239258
+          },
+          {
+            "source_frame_id": "f001246",
+            "time": 623.623,
+            "score": 0.9229861507339593,
+            "readable_fraction": 0.9342289537839099,
+            "hidden_fraction": 0.06208828258727112,
+            "extra_fraction": 0.003215934436433425,
+            "foreground_fraction": 0.07446614583333333,
+            "ink_sharpness": 41.9249153137207
+          },
+          {
+            "source_frame_id": "f001243",
+            "time": 622.1215,
+            "score": 0.9066445355049536,
+            "readable_fraction": 0.9201203381918149,
+            "hidden_fraction": 0.07697494683334198,
+            "extra_fraction": 0.003215934436433425,
+            "foreground_fraction": 0.08230143229166667,
+            "ink_sharpness": 43.81559371948242
+          },
+          {
+            "source_frame_id": "f001245",
+            "time": 623.1225,
+            "score": 0.8862233518336012,
+            "readable_fraction": 0.9023289589709009,
+            "hidden_fraction": 0.09575185434929198,
+            "extra_fraction": 0.0029047149748430935,
+            "foreground_fraction": 0.0709765625,
+            "ink_sharpness": 44.16347122192383
+          },
+          {
+            "source_frame_id": "f001244",
+            "time": 622.622,
+            "score": 0.8856424088386328,
+            "readable_fraction": 0.902277089060636,
+            "hidden_fraction": 0.09575185434929198,
+            "extra_fraction": 0.0037865034493490325,
+            "foreground_fraction": 0.07198567708333334,
+            "ink_sharpness": 44.70096206665039
+          }
+        ],
+        "boundary_reason": "end_of_video",
+        "quality_flags": [
+          "provisional_terminal_writing",
+          "complete_original_not_observed",
+          "foreground_present_original_used"
+        ],
+        "transcript_ids": [],
+        "target_ink_pixels": 19279,
+        "original_complete_estimate": false,
+        "provisional_ink_pixels": 105,
+        "terminal_target_coordinate_system": "selected_frame_analysis_roi",
+        "analysis_to_selected_transform": [
+          [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "writing_loss_barriers": [],
+        "terminal_ink_mask": "case-01/p00000.target.png",
+        "analysis_board_mask": "case-01/p00000.board.png",
+        "terminal_absence_evidence": "case-01/p00000.evidence.npz"
+      },
+      "result": {
+        "id": "pr00000",
+        "board_page_id": "p00000",
+        "status": "partial",
+        "image": "case-01/p00000.png",
+        "source_frame_ids": [
+          "f001245",
+          "f001246",
+          "f001247",
+          "f001249",
+          "f001250",
+          "f001251",
+          "f001253"
+        ],
+        "provenance": "case-01/p00000.provenance.json",
+        "quality_flags": [
+          "heuristic_restoration_requires_review",
+          "source_illumination_adjusted",
+          "unobserved_regions_original_retained"
+        ],
+        "reason": "observed_hidden_writing_recovered",
+        "coverage": 0.894895553484292,
+        "diagnostics": [
+          "case-01/p00000.regions.png"
+        ],
+        "estimated_added_ink_pixels": 591,
+        "lost_visible_ink_pixels": 0,
+        "mask_context": {
+          "image": "case-01/p00000.board.png",
+          "rule": "A source-aligned board geometry and persistent border structures",
+          "supplies_output_pixels": false
+        },
+        "occluded_board_fraction": 0.07785660622204009,
+        "board_occluder_core_pixels": 13841,
+        "source_policy": {
+          "rule": "same accumulated page with terminal-target checks, no erasure boundary, mutually compatible writing. Without terminal target: same microstate and within 12 seconds.",
+          "barrier_origin": "accumulated_page",
+          "temporal_absence_evidence": "case-01/p00000.evidence.npz",
+          "terminal_target_used": true,
+          "terminal_target": "case-01/p00000.target.png",
+          "erasure_barriers": [],
+          "microstate_id": "interval",
+          "candidate_frame_ids": [
+            "f001253",
+            "f001252",
+            "f001251",
+            "f001250",
+            "f001249",
+            "f001248",
+            "f001247",
+            "f001246",
+            "f001245",
+            "f001244",
+            "f001243",
+            "f001242",
+            "f001241",
+            "f001240",
+            "f001239",
+            "f001238",
+            "f001237"
+          ],
+          "accepted_frame_ids": [
+            "f001253",
+            "f001252",
+            "f001251",
+            "f001250",
+            "f001249",
+            "f001248",
+            "f001247",
+            "f001246",
+            "f001245",
+            "f001244",
+            "f001243",
+            "f001242",
+            "f001241",
+            "f001240",
+            "f001239",
+            "f001238",
+            "f001237"
+          ],
+          "rejected": [],
+          "region_exclusions": [
+            {
+              "source_frame_id": "f001253",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 36
+            },
+            {
+              "source_frame_id": "f001252",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 36
+            },
+            {
+              "source_frame_id": "f001251",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 51
+            },
+            {
+              "source_frame_id": "f001250",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 38
+            },
+            {
+              "source_frame_id": "f001249",
+              "stale_ink_pixels": 0,
+              "missing_terminal_ink_pixels": 40
+            },
+            {
+              "source_frame_id": "f001248",
+              "stale_ink_pixels": 1,
+              "missing_terminal_ink_pixels": 34
+            },
+            {
+              "source_frame_id": "f001247",
+              "stale_ink_pixels": 72,
+              "missing_terminal_ink_pixels": 44
+            },
+            {
+              "source_frame_id": "f001246",
+              "stale_ink_pixels": 1,
+              "missing_terminal_ink_pixels": 67
+            },
+            {
+              "source_frame_id": "f001245",
+              "stale_ink_pixels": 6,
+              "missing_terminal_ink_pixels": 37
+            },
+            {
+              "source_frame_id": "f001244",
+              "stale_ink_pixels": 8,
+              "missing_terminal_ink_pixels": 38
+            },
+            {
+              "source_frame_id": "f001243",
+              "stale_ink_pixels": 5,
+              "missing_terminal_ink_pixels": 56
+            },
+            {
+              "source_frame_id": "f001242",
+              "stale_ink_pixels": 5,
+              "missing_terminal_ink_pixels": 52
+            },
+            {
+              "source_frame_id": "f001241",
+              "stale_ink_pixels": 6,
+              "missing_terminal_ink_pixels": 45
+            },
+            {
+              "source_frame_id": "f001240",
+              "stale_ink_pixels": 16,
+              "missing_terminal_ink_pixels": 58
+            },
+            {
+              "source_frame_id": "f001239",
+              "stale_ink_pixels": 6,
+              "missing_terminal_ink_pixels": 58
+            },
+            {
+              "source_frame_id": "f001238",
+              "stale_ink_pixels": 48,
+              "missing_terminal_ink_pixels": 136
+            },
+            {
+              "source_frame_id": "f001237",
+              "stale_ink_pixels": 47,
+              "missing_terminal_ink_pixels": 229
+            }
+          ]
+        },
+        "observed_hidden_ink_pixels": 596,
+        "attempted_added_ink_pixels": 591,
+        "residual_margin_overlap_pixels": 743,
+        "pruned_rectangles": 0,
+        "residual_foreground_pixels": 0,
+        "feature_lost_visible_ink_pixels": 0,
+        "verification_frame_ids": [
+          "f001242",
+          "f001244",
+          "f001245",
+          "f001247",
+          "f001248",
+          "f001249",
+          "f001250"
+        ],
+        "photometric_adjusted": true
+      },
+      "metrics": {
+        "A": {
+          "precision": 0.8958005914659907,
+          "recall": 0.9904483189231957,
+          "f1": 0.9407498501614311,
+          "gt_pixels": 104903,
+          "predicted_pixels": 118350,
+          "gt_components_area_ge_10": 321,
+          "component_coverage_at_80pct": 0.9844236760124611
+        },
+        "B": {
+          "precision": 0.9806330060862418,
+          "recall": 0.9941279086394097,
+          "f1": 0.9873343473771659,
+          "gt_pixels": 104903,
+          "predicted_pixels": 108277,
+          "gt_components_area_ge_10": 321,
+          "component_coverage_at_80pct": 0.9875389408099688
+        }
+      },
+      "status": "partial",
+      "comparison": "case-01/comparison.jpg"
+    }
+  ]
+}

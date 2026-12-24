@@ -4,9 +4,9 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]),str(Path(__file__).resolve().parent)]
-from lecture2doc.storage import read,write,digest
-from lecture2doc.page_restore import restore_page
-from lecture2doc.vision import Config
+from easylecture.storage import read,write,digest
+from easylecture.page_restore import restore_page
+from easylecture.vision import Config
 from accessmath_run import hardlink_or_copy
 from accessmath_evaluate import predicted_ink,score
 p=argparse.ArgumentParser();p.add_argument('--frozen',type=Path,required=True);p.add_argument('--record',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
@@ -35,6 +35,6 @@ for number,old in enumerate(prior['results']):
  for j,(im,label) in enumerate(zip(images,labels)):
   sheet.paste(Image.fromarray(cv2.cvtColor(cv2.resize(im,(480,270)),cv2.COLOR_BGR2RGB)),(j*480,28));draw.text((j*480+4,5),label,fill='black')
  sheet.save(folder/'comparison.jpg',quality=95);row['comparison']=(folder/'comparison.jpg').relative_to(root).as_posix();rows.append(row)
- write(root/'results.json',dict(frozen_input=str(a.frozen),record=str(a.record),uses_gt=False,clear_reference_withheld=True,source_hashes={str(p):digest(p) for p in [Path('lecture2doc/page_restore.py'),Path('lecture2doc/vision.py')]},results=rows))
+ write(root/'results.json',dict(frozen_input=str(a.frozen),record=str(a.record),uses_gt=False,clear_reference_withheld=True,source_hashes={str(p):digest(p) for p in [Path('easylecture/page_restore.py'),Path('easylecture/vision.py')]},results=rows))
  print(number,proposal['start'],r['status'],r['reason'],metrics,flush=True)
 (root/'index.html').write_text('<!doctype html><meta charset="utf-8"><h1>고정 실제 관측·A 근거에서 B 재평가</h1><p>공식 GT가 아닌 보류 원본과 비교합니다.</p>'+''.join(f'<h2>{r["result"]["status"]}: {r["result"]["reason"]}</h2><img style="max-width:100%" src="{r["comparison"]}"><pre>{r["metrics"]}</pre>' for r in rows))

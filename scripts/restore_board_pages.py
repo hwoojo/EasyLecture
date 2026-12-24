@@ -2,9 +2,9 @@
 import argparse,sys,shutil
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lecture2doc.storage import read,write,stage,digest
-from lecture2doc.vision import Config
-from lecture2doc.page_restore import restore_pages
+from easylecture.storage import read,write,stage,digest
+from easylecture.vision import Config
+from easylecture.page_restore import restore_pages
 from accessmath_run import hardlink_or_copy
 p=argparse.ArgumentParser();p.add_argument('--record',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
 src=a.record.resolve();root=a.out.resolve()
@@ -45,6 +45,6 @@ m.update(page_reconstructions=r,page_reconstruction_status='complete',config=con
 # Legacy microstate B artifacts are not exposed as page B results.
 m['reconstructed_boards']=[]
 write(root/'manifest.json',m)
-write(root/'algorithm.json',dict(uses_ground_truth=False,sources={str(f):digest(f) for f in [Path('lecture2doc/page_restore.py'),Path('lecture2doc/reconstruct.py'),Path('lecture2doc/vision.py'),Path('lecture2doc/pages.py')]}))
+write(root/'algorithm.json',dict(uses_ground_truth=False,sources={str(f):digest(f) for f in [Path('easylecture/page_restore.py'),Path('easylecture/reconstruct.py'),Path('easylecture/vision.py'),Path('easylecture/pages.py')]}))
 from collections import Counter
 print(dict(Counter(x['status'] for x in r)),flush=True)

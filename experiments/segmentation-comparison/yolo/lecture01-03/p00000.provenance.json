@@ -1,0 +1,3568 @@
+{
+  "coordinate_system": "full_frame_pixels",
+  "width": 1920,
+  "height": 1080,
+  "roi": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "base_source_frame_id": "f000667",
+  "patches": [
+    {
+      "x": 894,
+      "y": 459,
+      "width": 66,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000663",
+      "source_box": [
+        894,
+        459,
+        960,
+        462
+      ]
+    },
+    {
+      "x": 888,
+      "y": 462,
+      "width": 72,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000663",
+      "source_box": [
+        888,
+        462,
+        960,
+        465
+      ]
+    },
+    {
+      "x": 882,
+      "y": 465,
+      "width": 78,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000663",
+      "source_box": [
+        882,
+        465,
+        960,
+        468
+      ]
+    },
+    {
+      "x": 876,
+      "y": 468,
+      "width": 84,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000663",
+      "source_box": [
+        876,
+        468,
+        960,
+        471
+      ]
+    },
+    {
+      "x": 873,
+      "y": 471,
+      "width": 87,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000663",
+      "source_box": [
+        873,
+        471,
+        960,
+        474
+      ]
+    },
+    {
+      "x": 867,
+      "y": 474,
+      "width": 93,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000663",
+      "source_box": [
+        867,
+        474,
+        960,
+        477
+      ]
+    },
+    {
+      "x": 864,
+      "y": 477,
+      "width": 96,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000663",
+      "source_box": [
+        864,
+        477,
+        960,
+        480
+      ]
+    },
+    {
+      "x": 960,
+      "y": 459,
+      "width": 30,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        459,
+        990,
+        462
+      ]
+    },
+    {
+      "x": 960,
+      "y": 462,
+      "width": 36,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        462,
+        996,
+        465
+      ]
+    },
+    {
+      "x": 960,
+      "y": 465,
+      "width": 42,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        465,
+        1002,
+        468
+      ]
+    },
+    {
+      "x": 960,
+      "y": 468,
+      "width": 51,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        468,
+        1011,
+        471
+      ]
+    },
+    {
+      "x": 960,
+      "y": 471,
+      "width": 57,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        471,
+        1017,
+        474
+      ]
+    },
+    {
+      "x": 960,
+      "y": 474,
+      "width": 63,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        474,
+        1023,
+        477
+      ]
+    },
+    {
+      "x": 960,
+      "y": 477,
+      "width": 66,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        477,
+        1026,
+        480
+      ]
+    },
+    {
+      "x": 858,
+      "y": 480,
+      "width": 6,
+      "height": 3,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        858,
+        480,
+        864,
+        483
+      ]
+    },
+    {
+      "x": 855,
+      "y": 483,
+      "width": 9,
+      "height": 3,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        855,
+        483,
+        864,
+        486
+      ]
+    },
+    {
+      "x": 852,
+      "y": 486,
+      "width": 12,
+      "height": 3,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        852,
+        486,
+        864,
+        489
+      ]
+    },
+    {
+      "x": 849,
+      "y": 489,
+      "width": 15,
+      "height": 3,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        849,
+        489,
+        864,
+        492
+      ]
+    },
+    {
+      "x": 843,
+      "y": 492,
+      "width": 21,
+      "height": 3,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        843,
+        492,
+        864,
+        495
+      ]
+    },
+    {
+      "x": 840,
+      "y": 495,
+      "width": 24,
+      "height": 3,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        840,
+        495,
+        864,
+        498
+      ]
+    },
+    {
+      "x": 837,
+      "y": 498,
+      "width": 27,
+      "height": 6,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        837,
+        498,
+        864,
+        504
+      ]
+    },
+    {
+      "x": 834,
+      "y": 504,
+      "width": 30,
+      "height": 6,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        834,
+        504,
+        864,
+        510
+      ]
+    },
+    {
+      "x": 831,
+      "y": 510,
+      "width": 33,
+      "height": 3,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        831,
+        510,
+        864,
+        513
+      ]
+    },
+    {
+      "x": 828,
+      "y": 513,
+      "width": 36,
+      "height": 6,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        828,
+        513,
+        864,
+        519
+      ]
+    },
+    {
+      "x": 825,
+      "y": 519,
+      "width": 39,
+      "height": 9,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        825,
+        519,
+        864,
+        528
+      ]
+    },
+    {
+      "x": 822,
+      "y": 528,
+      "width": 42,
+      "height": 48,
+      "source_frame_id": "f000663",
+      "witness_frame_id": "f000665",
+      "source_box": [
+        822,
+        528,
+        864,
+        576
+      ]
+    },
+    {
+      "x": 864,
+      "y": 480,
+      "width": 96,
+      "height": 96,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000663",
+      "source_box": [
+        864,
+        480,
+        960,
+        576
+      ]
+    },
+    {
+      "x": 960,
+      "y": 480,
+      "width": 69,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        480,
+        1029,
+        483
+      ]
+    },
+    {
+      "x": 960,
+      "y": 483,
+      "width": 72,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        483,
+        1032,
+        489
+      ]
+    },
+    {
+      "x": 960,
+      "y": 489,
+      "width": 75,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        489,
+        1035,
+        492
+      ]
+    },
+    {
+      "x": 960,
+      "y": 492,
+      "width": 78,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        492,
+        1038,
+        495
+      ]
+    },
+    {
+      "x": 960,
+      "y": 495,
+      "width": 81,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        495,
+        1041,
+        501
+      ]
+    },
+    {
+      "x": 960,
+      "y": 501,
+      "width": 84,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        501,
+        1044,
+        507
+      ]
+    },
+    {
+      "x": 960,
+      "y": 507,
+      "width": 87,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        507,
+        1047,
+        516
+      ]
+    },
+    {
+      "x": 960,
+      "y": 516,
+      "width": 90,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        516,
+        1050,
+        522
+      ]
+    },
+    {
+      "x": 960,
+      "y": 522,
+      "width": 93,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        522,
+        1053,
+        525
+      ]
+    },
+    {
+      "x": 960,
+      "y": 525,
+      "width": 96,
+      "height": 51,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        525,
+        1056,
+        576
+      ]
+    },
+    {
+      "x": 1056,
+      "y": 531,
+      "width": 3,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        531,
+        1059,
+        534
+      ]
+    },
+    {
+      "x": 1056,
+      "y": 534,
+      "width": 6,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        534,
+        1062,
+        540
+      ]
+    },
+    {
+      "x": 1056,
+      "y": 540,
+      "width": 9,
+      "height": 33,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        540,
+        1065,
+        573
+      ]
+    },
+    {
+      "x": 1056,
+      "y": 573,
+      "width": 6,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        573,
+        1062,
+        576
+      ]
+    },
+    {
+      "x": 822,
+      "y": 576,
+      "width": 42,
+      "height": 24,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        822,
+        576,
+        864,
+        600
+      ]
+    },
+    {
+      "x": 825,
+      "y": 600,
+      "width": 39,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        825,
+        600,
+        864,
+        609
+      ]
+    },
+    {
+      "x": 828,
+      "y": 609,
+      "width": 36,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        828,
+        609,
+        864,
+        615
+      ]
+    },
+    {
+      "x": 831,
+      "y": 615,
+      "width": 33,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        831,
+        615,
+        864,
+        624
+      ]
+    },
+    {
+      "x": 834,
+      "y": 624,
+      "width": 30,
+      "height": 18,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        834,
+        624,
+        864,
+        642
+      ]
+    },
+    {
+      "x": 831,
+      "y": 642,
+      "width": 33,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        831,
+        642,
+        864,
+        645
+      ]
+    },
+    {
+      "x": 828,
+      "y": 645,
+      "width": 36,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        828,
+        645,
+        864,
+        648
+      ]
+    },
+    {
+      "x": 825,
+      "y": 648,
+      "width": 39,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        825,
+        648,
+        864,
+        651
+      ]
+    },
+    {
+      "x": 822,
+      "y": 651,
+      "width": 42,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        822,
+        651,
+        864,
+        654
+      ]
+    },
+    {
+      "x": 816,
+      "y": 654,
+      "width": 48,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        816,
+        654,
+        864,
+        657
+      ]
+    },
+    {
+      "x": 813,
+      "y": 657,
+      "width": 51,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        813,
+        657,
+        864,
+        660
+      ]
+    },
+    {
+      "x": 807,
+      "y": 660,
+      "width": 57,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        807,
+        660,
+        864,
+        663
+      ]
+    },
+    {
+      "x": 801,
+      "y": 663,
+      "width": 63,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        801,
+        663,
+        864,
+        666
+      ]
+    },
+    {
+      "x": 795,
+      "y": 666,
+      "width": 69,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        795,
+        666,
+        864,
+        669
+      ]
+    },
+    {
+      "x": 789,
+      "y": 669,
+      "width": 75,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        789,
+        669,
+        864,
+        672
+      ]
+    },
+    {
+      "x": 864,
+      "y": 576,
+      "width": 96,
+      "height": 96,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        864,
+        576,
+        960,
+        672
+      ]
+    },
+    {
+      "x": 960,
+      "y": 576,
+      "width": 96,
+      "height": 12,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        576,
+        1056,
+        588
+      ]
+    },
+    {
+      "x": 960,
+      "y": 588,
+      "width": 93,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        588,
+        1053,
+        594
+      ]
+    },
+    {
+      "x": 960,
+      "y": 594,
+      "width": 90,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        594,
+        1050,
+        600
+      ]
+    },
+    {
+      "x": 960,
+      "y": 600,
+      "width": 87,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        600,
+        1047,
+        606
+      ]
+    },
+    {
+      "x": 960,
+      "y": 606,
+      "width": 84,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        606,
+        1044,
+        612
+      ]
+    },
+    {
+      "x": 960,
+      "y": 612,
+      "width": 81,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        612,
+        1041,
+        618
+      ]
+    },
+    {
+      "x": 960,
+      "y": 618,
+      "width": 78,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        618,
+        1038,
+        624
+      ]
+    },
+    {
+      "x": 960,
+      "y": 624,
+      "width": 75,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        624,
+        1035,
+        633
+      ]
+    },
+    {
+      "x": 960,
+      "y": 633,
+      "width": 72,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        633,
+        1032,
+        642
+      ]
+    },
+    {
+      "x": 960,
+      "y": 642,
+      "width": 69,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        642,
+        1029,
+        651
+      ]
+    },
+    {
+      "x": 960,
+      "y": 651,
+      "width": 66,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        651,
+        1026,
+        660
+      ]
+    },
+    {
+      "x": 960,
+      "y": 660,
+      "width": 63,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        660,
+        1023,
+        666
+      ]
+    },
+    {
+      "x": 960,
+      "y": 666,
+      "width": 60,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        666,
+        1020,
+        669
+      ]
+    },
+    {
+      "x": 960,
+      "y": 669,
+      "width": 57,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        669,
+        1017,
+        672
+      ]
+    },
+    {
+      "x": 1056,
+      "y": 576,
+      "width": 6,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        576,
+        1062,
+        582
+      ]
+    },
+    {
+      "x": 1056,
+      "y": 582,
+      "width": 3,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        582,
+        1059,
+        585
+      ]
+    },
+    {
+      "x": 765,
+      "y": 684,
+      "width": 3,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        765,
+        684,
+        768,
+        687
+      ]
+    },
+    {
+      "x": 762,
+      "y": 687,
+      "width": 6,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        762,
+        687,
+        768,
+        690
+      ]
+    },
+    {
+      "x": 759,
+      "y": 690,
+      "width": 9,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        759,
+        690,
+        768,
+        693
+      ]
+    },
+    {
+      "x": 756,
+      "y": 693,
+      "width": 12,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        756,
+        693,
+        768,
+        696
+      ]
+    },
+    {
+      "x": 753,
+      "y": 696,
+      "width": 15,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        753,
+        696,
+        768,
+        699
+      ]
+    },
+    {
+      "x": 750,
+      "y": 699,
+      "width": 18,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        750,
+        699,
+        768,
+        702
+      ]
+    },
+    {
+      "x": 747,
+      "y": 702,
+      "width": 21,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        747,
+        702,
+        768,
+        705
+      ]
+    },
+    {
+      "x": 744,
+      "y": 705,
+      "width": 24,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        744,
+        705,
+        768,
+        711
+      ]
+    },
+    {
+      "x": 741,
+      "y": 711,
+      "width": 27,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        741,
+        711,
+        768,
+        714
+      ]
+    },
+    {
+      "x": 738,
+      "y": 714,
+      "width": 30,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        738,
+        714,
+        768,
+        720
+      ]
+    },
+    {
+      "x": 735,
+      "y": 720,
+      "width": 33,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        735,
+        720,
+        768,
+        726
+      ]
+    },
+    {
+      "x": 732,
+      "y": 726,
+      "width": 36,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        732,
+        726,
+        768,
+        732
+      ]
+    },
+    {
+      "x": 729,
+      "y": 732,
+      "width": 39,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        729,
+        732,
+        768,
+        741
+      ]
+    },
+    {
+      "x": 726,
+      "y": 741,
+      "width": 42,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        726,
+        741,
+        768,
+        747
+      ]
+    },
+    {
+      "x": 723,
+      "y": 747,
+      "width": 45,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        723,
+        747,
+        768,
+        756
+      ]
+    },
+    {
+      "x": 720,
+      "y": 756,
+      "width": 48,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        720,
+        756,
+        768,
+        765
+      ]
+    },
+    {
+      "x": 717,
+      "y": 765,
+      "width": 51,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        717,
+        765,
+        768,
+        768
+      ]
+    },
+    {
+      "x": 783,
+      "y": 672,
+      "width": 81,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        783,
+        672,
+        864,
+        675
+      ]
+    },
+    {
+      "x": 777,
+      "y": 675,
+      "width": 87,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        777,
+        675,
+        864,
+        678
+      ]
+    },
+    {
+      "x": 774,
+      "y": 678,
+      "width": 90,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        774,
+        678,
+        864,
+        681
+      ]
+    },
+    {
+      "x": 771,
+      "y": 681,
+      "width": 93,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        771,
+        681,
+        864,
+        684
+      ]
+    },
+    {
+      "x": 768,
+      "y": 684,
+      "width": 96,
+      "height": 84,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000664",
+      "source_box": [
+        768,
+        684,
+        864,
+        768
+      ]
+    },
+    {
+      "x": 864,
+      "y": 672,
+      "width": 96,
+      "height": 96,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        864,
+        672,
+        960,
+        768
+      ]
+    },
+    {
+      "x": 960,
+      "y": 672,
+      "width": 57,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        672,
+        1017,
+        675
+      ]
+    },
+    {
+      "x": 960,
+      "y": 675,
+      "width": 60,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        675,
+        1020,
+        678
+      ]
+    },
+    {
+      "x": 960,
+      "y": 678,
+      "width": 63,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        678,
+        1023,
+        681
+      ]
+    },
+    {
+      "x": 960,
+      "y": 681,
+      "width": 69,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        681,
+        1029,
+        684
+      ]
+    },
+    {
+      "x": 960,
+      "y": 684,
+      "width": 75,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        684,
+        1035,
+        687
+      ]
+    },
+    {
+      "x": 960,
+      "y": 687,
+      "width": 81,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        687,
+        1041,
+        690
+      ]
+    },
+    {
+      "x": 960,
+      "y": 690,
+      "width": 87,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        690,
+        1047,
+        693
+      ]
+    },
+    {
+      "x": 960,
+      "y": 693,
+      "width": 96,
+      "height": 75,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        960,
+        693,
+        1056,
+        768
+      ]
+    },
+    {
+      "x": 1056,
+      "y": 696,
+      "width": 6,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        696,
+        1062,
+        699
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 699,
+      "width": 9,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        699,
+        1065,
+        702
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 702,
+      "width": 12,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        702,
+        1068,
+        705
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 705,
+      "width": 15,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        705,
+        1071,
+        708
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 708,
+      "width": 18,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        708,
+        1074,
+        711
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 711,
+      "width": 21,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        711,
+        1077,
+        717
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 717,
+      "width": 24,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        717,
+        1080,
+        720
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 720,
+      "width": 27,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        720,
+        1083,
+        726
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 726,
+      "width": 30,
+      "height": 12,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        726,
+        1086,
+        738
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 738,
+      "width": 33,
+      "height": 30,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000679",
+      "source_box": [
+        1056,
+        738,
+        1089,
+        768
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 717,
+      "y": 768,
+      "width": 51,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        717,
+        768,
+        768,
+        777
+      ]
+    },
+    {
+      "x": 714,
+      "y": 777,
+      "width": 54,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        714,
+        777,
+        768,
+        786
+      ]
+    },
+    {
+      "x": 711,
+      "y": 786,
+      "width": 57,
+      "height": 12,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        711,
+        786,
+        768,
+        798
+      ]
+    },
+    {
+      "x": 708,
+      "y": 798,
+      "width": 60,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        708,
+        798,
+        768,
+        807
+      ]
+    },
+    {
+      "x": 705,
+      "y": 807,
+      "width": 63,
+      "height": 12,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        705,
+        807,
+        768,
+        819
+      ]
+    },
+    {
+      "x": 702,
+      "y": 819,
+      "width": 66,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        702,
+        819,
+        768,
+        828
+      ]
+    },
+    {
+      "x": 699,
+      "y": 828,
+      "width": 69,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        699,
+        828,
+        768,
+        837
+      ]
+    },
+    {
+      "x": 696,
+      "y": 837,
+      "width": 72,
+      "height": 12,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        696,
+        837,
+        768,
+        849
+      ]
+    },
+    {
+      "x": 693,
+      "y": 849,
+      "width": 75,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        693,
+        849,
+        768,
+        855
+      ]
+    },
+    {
+      "x": 690,
+      "y": 855,
+      "width": 78,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        690,
+        855,
+        768,
+        861
+      ]
+    },
+    {
+      "x": 687,
+      "y": 861,
+      "width": 81,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        687,
+        861,
+        768,
+        864
+      ]
+    },
+    {
+      "x": 768,
+      "y": 768,
+      "width": 96,
+      "height": 96,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        768,
+        768,
+        864,
+        864
+      ]
+    },
+    {
+      "x": 864,
+      "y": 768,
+      "width": 96,
+      "height": 96,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        768,
+        960,
+        864
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 960,
+      "y": 768,
+      "width": 96,
+      "height": 96,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        960,
+        768,
+        1056,
+        864
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 768,
+      "width": 33,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        1056,
+        768,
+        1089,
+        771
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 771,
+      "width": 36,
+      "height": 54,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        1056,
+        771,
+        1092,
+        825
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 825,
+      "width": 39,
+      "height": 39,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        1056,
+        825,
+        1095,
+        864
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 687,
+      "y": 864,
+      "width": 81,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        687,
+        864,
+        768,
+        867
+      ]
+    },
+    {
+      "x": 684,
+      "y": 867,
+      "width": 84,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        684,
+        867,
+        768,
+        870
+      ]
+    },
+    {
+      "x": 681,
+      "y": 870,
+      "width": 87,
+      "height": 69,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        681,
+        870,
+        768,
+        939
+      ]
+    },
+    {
+      "x": 684,
+      "y": 939,
+      "width": 84,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        684,
+        939,
+        768,
+        942
+      ]
+    },
+    {
+      "x": 687,
+      "y": 942,
+      "width": 81,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        687,
+        942,
+        768,
+        945
+      ]
+    },
+    {
+      "x": 690,
+      "y": 945,
+      "width": 78,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        690,
+        945,
+        768,
+        948
+      ]
+    },
+    {
+      "x": 693,
+      "y": 948,
+      "width": 75,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        693,
+        948,
+        768,
+        951
+      ]
+    },
+    {
+      "x": 696,
+      "y": 951,
+      "width": 72,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        696,
+        951,
+        768,
+        954
+      ]
+    },
+    {
+      "x": 699,
+      "y": 954,
+      "width": 69,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        699,
+        954,
+        768,
+        957
+      ]
+    },
+    {
+      "x": 702,
+      "y": 957,
+      "width": 66,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        702,
+        957,
+        768,
+        960
+      ]
+    },
+    {
+      "x": 768,
+      "y": 864,
+      "width": 96,
+      "height": 39,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        768,
+        864,
+        864,
+        903
+      ]
+    },
+    {
+      "x": 768,
+      "y": 903,
+      "width": 24,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        768,
+        903,
+        792,
+        912
+      ]
+    },
+    {
+      "x": 768,
+      "y": 912,
+      "width": 21,
+      "height": 9,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        768,
+        912,
+        789,
+        921
+      ]
+    },
+    {
+      "x": 825,
+      "y": 903,
+      "width": 39,
+      "height": 33,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        825,
+        903,
+        864,
+        936
+      ]
+    },
+    {
+      "x": 822,
+      "y": 936,
+      "width": 42,
+      "height": 12,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        822,
+        936,
+        864,
+        948
+      ]
+    },
+    {
+      "x": 768,
+      "y": 921,
+      "width": 18,
+      "height": 33,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        768,
+        921,
+        786,
+        954
+      ]
+    },
+    {
+      "x": 819,
+      "y": 948,
+      "width": 45,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        819,
+        948,
+        864,
+        954
+      ]
+    },
+    {
+      "x": 768,
+      "y": 954,
+      "width": 96,
+      "height": 6,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        768,
+        954,
+        864,
+        960
+      ]
+    },
+    {
+      "x": 864,
+      "y": 864,
+      "width": 96,
+      "height": 33,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        864,
+        960,
+        897
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 864,
+      "y": 897,
+      "width": 90,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        897,
+        954,
+        903
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 864,
+      "y": 903,
+      "width": 87,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        903,
+        951,
+        909
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 864,
+      "y": 909,
+      "width": 84,
+      "height": 18,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        909,
+        948,
+        927
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 864,
+      "y": 927,
+      "width": 81,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        927,
+        945,
+        936
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 864,
+      "y": 936,
+      "width": 78,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        936,
+        942,
+        945
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 864,
+      "y": 945,
+      "width": 75,
+      "height": 9,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        945,
+        939,
+        954
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 864,
+      "y": 954,
+      "width": 72,
+      "height": 6,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        954,
+        936,
+        960
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 960,
+      "y": 864,
+      "width": 96,
+      "height": 33,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        960,
+        864,
+        1056,
+        897
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 864,
+      "width": 39,
+      "height": 30,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        1056,
+        864,
+        1095,
+        894
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 1056,
+      "y": 894,
+      "width": 42,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        1056,
+        894,
+        1098,
+        897
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 705,
+      "y": 960,
+      "width": 63,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        705,
+        960,
+        768,
+        963
+      ]
+    },
+    {
+      "x": 711,
+      "y": 963,
+      "width": 57,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        711,
+        963,
+        768,
+        966
+      ]
+    },
+    {
+      "x": 717,
+      "y": 966,
+      "width": 51,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        717,
+        966,
+        768,
+        969
+      ]
+    },
+    {
+      "x": 723,
+      "y": 969,
+      "width": 45,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        723,
+        969,
+        768,
+        972
+      ]
+    },
+    {
+      "x": 726,
+      "y": 972,
+      "width": 42,
+      "height": 3,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        726,
+        972,
+        768,
+        975
+      ]
+    },
+    {
+      "x": 768,
+      "y": 960,
+      "width": 96,
+      "height": 15,
+      "source_frame_id": "f000664",
+      "witness_frame_id": "f000662",
+      "source_box": [
+        768,
+        960,
+        864,
+        975
+      ]
+    },
+    {
+      "x": 864,
+      "y": 960,
+      "width": 69,
+      "height": 12,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        960,
+        933,
+        972
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    },
+    {
+      "x": 864,
+      "y": 972,
+      "width": 66,
+      "height": 3,
+      "source_frame_id": "f000669",
+      "witness_frame_id": "f000680",
+      "source_box": [
+        864,
+        972,
+        930,
+        975
+      ],
+      "photometric_correction": {
+        "coefficients": [
+          [
+            -1.2819534799280075,
+            -1.1225622912705284,
+            -1.425413471232068
+          ],
+          [
+            -2.0843392762524884,
+            -1.902162251325577,
+            -1.693120274387948
+          ],
+          [
+            -0.9260885072669016,
+            -1.5182084034309065,
+            -1.5130239243272139
+          ],
+          [
+            -3.831534376311691,
+            -3.5366124384035293,
+            -3.155790900157472
+          ],
+          [
+            2.9540895152668245,
+            2.5940822531861087,
+            2.856554832571829
+          ],
+          [
+            -1.0954023792380196,
+            -2.0919989620683954,
+            -1.6823765524997074
+          ]
+        ],
+        "fit_p90_error": 8.468541786643868,
+        "coordinate_system": "normalized_roi_-1_to_1",
+        "rule": "add smooth illumination offset fitted to co-visible blank board"
+      }
+    }
+  ],
+  "source_policy": {
+    "rule": "same accumulated page with terminal-target checks, no erasure boundary, mutually compatible writing. Without terminal target: same microstate and within 12 seconds.",
+    "barrier_origin": "accumulated_page",
+    "temporal_absence_evidence": "lecture01-03/p00000.evidence.npz",
+    "terminal_target_used": true,
+    "terminal_target": "lecture01-03/p00000.target.png",
+    "erasure_barriers": [],
+    "microstate_id": "interval",
+    "candidate_frame_ids": [
+      "f000667",
+      "f000668",
+      "f000666",
+      "f000669",
+      "f000665",
+      "f000670",
+      "f000664",
+      "f000671",
+      "f000663",
+      "f000672",
+      "f000662",
+      "f000673",
+      "f000661",
+      "f000674",
+      "f000675",
+      "f000676",
+      "f000677",
+      "f000678",
+      "f000679",
+      "f000680"
+    ],
+    "accepted_frame_ids": [
+      "f000667",
+      "f000668",
+      "f000666",
+      "f000669",
+      "f000665",
+      "f000670",
+      "f000664",
+      "f000671",
+      "f000663",
+      "f000672",
+      "f000662",
+      "f000673",
+      "f000661",
+      "f000674",
+      "f000675",
+      "f000676",
+      "f000677",
+      "f000678",
+      "f000679",
+      "f000680"
+    ],
+    "rejected": [],
+    "region_exclusions": [
+      {
+        "source_frame_id": "f000667",
+        "stale_ink_pixels": 478,
+        "missing_terminal_ink_pixels": 69
+      },
+      {
+        "source_frame_id": "f000668",
+        "stale_ink_pixels": 546,
+        "missing_terminal_ink_pixels": 497
+      },
+      {
+        "source_frame_id": "f000666",
+        "stale_ink_pixels": 120,
+        "missing_terminal_ink_pixels": 753
+      },
+      {
+        "source_frame_id": "f000669",
+        "stale_ink_pixels": 0,
+        "missing_terminal_ink_pixels": 761
+      },
+      {
+        "source_frame_id": "f000665",
+        "stale_ink_pixels": 155,
+        "missing_terminal_ink_pixels": 894
+      },
+      {
+        "source_frame_id": "f000670",
+        "stale_ink_pixels": 78,
+        "missing_terminal_ink_pixels": 678
+      },
+      {
+        "source_frame_id": "f000664",
+        "stale_ink_pixels": 130,
+        "missing_terminal_ink_pixels": 834
+      },
+      {
+        "source_frame_id": "f000671",
+        "stale_ink_pixels": 540,
+        "missing_terminal_ink_pixels": 512
+      },
+      {
+        "source_frame_id": "f000663",
+        "stale_ink_pixels": 121,
+        "missing_terminal_ink_pixels": 790
+      },
+      {
+        "source_frame_id": "f000672",
+        "stale_ink_pixels": 617,
+        "missing_terminal_ink_pixels": 233
+      },
+      {
+        "source_frame_id": "f000662",
+        "stale_ink_pixels": 121,
+        "missing_terminal_ink_pixels": 866
+      },
+      {
+        "source_frame_id": "f000673",
+        "stale_ink_pixels": 12,
+        "missing_terminal_ink_pixels": 385
+      },
+      {
+        "source_frame_id": "f000661",
+        "stale_ink_pixels": 120,
+        "missing_terminal_ink_pixels": 835
+      },
+      {
+        "source_frame_id": "f000674",
+        "stale_ink_pixels": 7,
+        "missing_terminal_ink_pixels": 550
+      },
+      {
+        "source_frame_id": "f000675",
+        "stale_ink_pixels": 4,
+        "missing_terminal_ink_pixels": 601
+      },
+      {
+        "source_frame_id": "f000676",
+        "stale_ink_pixels": 1,
+        "missing_terminal_ink_pixels": 588
+      },
+      {
+        "source_frame_id": "f000677",
+        "stale_ink_pixels": 0,
+        "missing_terminal_ink_pixels": 365
+      },
+      {
+        "source_frame_id": "f000678",
+        "stale_ink_pixels": 0,
+        "missing_terminal_ink_pixels": 191
+      },
+      {
+        "source_frame_id": "f000679",
+        "stale_ink_pixels": 0,
+        "missing_terminal_ink_pixels": 432
+      },
+      {
+        "source_frame_id": "f000680",
+        "stale_ink_pixels": 0,
+        "missing_terminal_ink_pixels": 1081
+      }
+    ]
+  },
+  "inpainting": false,
+  "spatial_interpolation": false,
+  "roi_pixel_box": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "photometric_adjustment": true,
+  "unresolved_pixels": "retain selected original"
+}

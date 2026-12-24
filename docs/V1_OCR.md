@@ -86,12 +86,12 @@ Lecture 01·02의 네 판서에서 문장·라벨 **26곳**을 골라 원본을 
 
 ```bash
 python -m pip install -e '.[ocr]'
-lecture2doc ocr-models --language en
-lecture2doc ocr-models --language ko
+easylecture ocr-models --language en
+easylecture ocr-models --language ko
 
-lecture2doc ocr experiments/ab-refinement/accepted/lecture01 \
+easylecture ocr experiments/ab-refinement/accepted/lecture01 \
   --out experiments/v1/new-lecture01 --language en
-lecture2doc serve --record experiments/v1/new-lecture01 --port 8886
+easylecture serve --record experiments/v1/new-lecture01 --port 8886
 ```
 
 모델 URL·SHA-256은 `models/ocr/en.json`, `ko.json`에 있고 각 OCR 결과 JSON에도 복사된다. 추가 의존성 버전은 `requirements-ocr-lock.txt`에 기록했다. OCR 자체에는 음성 전사나 API 키가 필요하지 않다.

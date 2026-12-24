@@ -4,8 +4,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from lecture2doc.vision import Config, camera_evidence, measure_features, rank_candidates, small
-from lecture2doc.reconstruct import _inconsistent
+from easylecture.vision import Config, camera_evidence, measure_features, rank_candidates, small
+from easylecture.reconstruct import _inconsistent
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from fixtures import board
@@ -91,3 +91,65 @@ def test_foreground_core_is_distinct_from_compositing_safety_margin():
     assert m['foreground_core'][100:200,170:240].all()
     assert (m['foreground'] & ~m['foreground_core']).sum()>500
     assert not np.any(m['foreground_core'] & ~m['foreground'])
+
+
+def test_batched_tile_colors_match_per_tile_median_on_odd_sizes():
+    import pytest
+    from easylecture.vision import _fit_tile_colors
+    rng = np.random.default_rng(11)
+    for shape in [(20, 25, 3), (333, 555, 3)]:
+        image = rng.integers(30, 230, shape, dtype=np.uint8)
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        for polarity in ('whiteboard', 'blackboard'):
+            _, batched = _fit_tile_colors(image, gray, polarity)
+            percentiles = (60, 90) if polarity == 'whiteboard' else (10, 40)
+            expected = []
+            for y in range(0, shape[0], 32):
+                for x in range(0, shape[1], 32):
+                    tile, g = image[y:y+32, x:x+32], gray[y:y+32, x:x+32]
+                    lo, hi = np.percentile(g, percentiles)
+                    expected.append(np.median(tile[(g >= lo) & (g <= hi)], axis=0))
+            assert np.array_equal(batched, np.asarray(expected))
+    with pytest.raises(ValueError):
+        Config(roi=(float('nan'), 0.0, 1.0, 1.0)).validate()
+    with pytest.raises(ValueError):
+        Config(roi=(0.0, 0.0, 1.0)).validate()
+
+
+def test_camera_evidence_reuses_orb_features_for_repeated_reference(monkeypatch):
+    import easylecture.vision as vision
+    rng = np.random.default_rng(17)
+    base = np.full((240, 400, 3), 180, np.uint8)
+    for x, y in rng.integers([20, 20], [380, 220], size=(180, 2)):
+        cv2.circle(base, (int(x), int(y)), 2, (35, 35, 35), -1)
+    vision._orb_state()['cache'].clear()
+    calls = []
+    detector = vision._orb_state()['detector']
+    original_detect = detector.detectAndCompute
+    class CountingDetector:
+        def detectAndCompute(self, img, mask):
+            calls.append(1)
+            return original_detect(img, mask)
+    monkeypatch.setitem(vision._orb_state(), 'detector', CountingDetector())
+    for dx in (4, 6, 8):
+        shifted = cv2.warpAffine(base, np.float32([[1, 0, dx], [0, 1, 2]]), (400, 240))
+        moving, info = camera_evidence(base, shifted)
+        assert moving and info['verified']
+    # base is computed once + 3 shifted frames = 4 calls instead of 6.
+    assert len(calls) == 4
+
+
+def test_analyze_reuses_stable_background_without_changing_results(tmp_path):
+    from easylecture.vision import analyze
+    clean = board(2, white=True)
+    frames = []
+    for i in range(6):
+        im = clean.copy()
+        if i >= 3:
+            cv2.putText(im, 'NEW', (280, 120), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (20, 20, 20), 3)
+        name = f'frame-{i}.png'
+        cv2.imwrite(str(tmp_path / name), im)
+        frames.append(dict(id=f'f{i}', time=i * 0.5, image=name))
+    result = analyze(tmp_path, frames, Config(board='whiteboard'), 3.0)
+    assert len(result['states']) == 2
+    assert result['states'][0]['boundary_reason'] == 'writing_progress'

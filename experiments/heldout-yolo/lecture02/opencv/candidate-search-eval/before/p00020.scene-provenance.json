@@ -1,0 +1,79 @@
+{
+  "source_index": [
+    "f000281",
+    "f000282",
+    "f000285"
+  ],
+  "transforms": {
+    "f000281": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "f000282": [
+      [
+        1.0276144742965698,
+        -0.0001566978171467781,
+        -9.803082466125488
+      ],
+      [
+        0.0001566978171467781,
+        1.0276144742965698,
+        -3.2990872859954834
+      ]
+    ],
+    "f000285": [
+      [
+        1.1234990358352661,
+        -0.0014873011969029903,
+        -38.99272918701172
+      ],
+      [
+        0.0014873011969029903,
+        1.1234990358352661,
+        -14.115124702453613
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/before/p00020.scene-sources.npz",
+  "alignment_rejected": [
+    "f000279",
+    "f000278",
+    "f000284",
+    "f000286",
+    "f000287",
+    "f000288",
+    "f000289"
+  ],
+  "content_rejected": [
+    {
+      "frame_id": "f000285",
+      "reason": "different_visible_writing"
+    }
+  ],
+  "candidate_pages": {
+    "f000281": "p00020",
+    "f000282": "p00020",
+    "f000279": "p00019",
+    "f000278": "p00019",
+    "f000284": "p00021",
+    "f000285": "p00021",
+    "f000286": "p00021",
+    "f000287": "p00021",
+    "f000288": "p00021",
+    "f000289": "p00021"
+  },
+  "regions": [],
+  "rule": "current and adjacent page observations with shared-writing checks, temporal region validity, connected witnessed source regions",
+  "temporal_evidence": "cache/pages/77f38c90f1215cb303f0/p00020.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

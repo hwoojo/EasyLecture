@@ -1,0 +1,12 @@
+# Only runtime source and the container's small build inputs enter the context.
+**
+!Dockerfile
+!pyproject.toml
+!easylecture/
+!easylecture/**
+!deploy/
+!deploy/docker/
+!deploy/docker/requirements-cpu.lock
+!deploy/docker/healthcheck.py
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,175 @@
+{
+  "mode": "after",
+  "job": "fac682d2f7cb718fe284950e",
+  "conditions": "28s public TIB Stanford board video with repeated locally synthesized flite speech, small Whisper English, Korean OCR, 0.5s sampling, reconstruction enabled, fresh job cache, no forced playback conversion",
+  "source": {
+    "name": "speech-and-board-28s.mp4",
+    "path": "source.mp4",
+    "sha256": "74fca0888e80c7645bb6dd0ce6dfabc54bc4b88ec2479ee798d345bc9487cb22",
+    "width": 640,
+    "height": 360,
+    "duration": 27.994633333333333,
+    "fps": 29.97002997002997,
+    "codec": "h264",
+    "audio": true,
+    "audio_codec": "aac"
+  },
+  "elapsed_seconds": 16.26,
+  "timings": {
+    "input": {
+      "elapsed_seconds": 0.031,
+      "cache_hit": false
+    },
+    "decode": {
+      "elapsed_seconds": 1.288,
+      "cache_hit": false,
+      "started_at_seconds": 0.031,
+      "finished_at_seconds": 1.319
+    },
+    "analysis": {
+      "elapsed_seconds": 8.137,
+      "cache_hit": false,
+      "started_at_seconds": 1.32,
+      "finished_at_seconds": 9.457
+    },
+    "pages": {
+      "elapsed_seconds": 0.966,
+      "cache_hit": false,
+      "started_at_seconds": 9.459,
+      "finished_at_seconds": 10.425
+    },
+    "reconstruction": {
+      "elapsed_seconds": 0.0,
+      "cache_hit": false,
+      "status": "skipped"
+    },
+    "page-restoration": {
+      "elapsed_seconds": 5.694,
+      "cache_hit": false,
+      "started_at_seconds": 10.427,
+      "finished_at_seconds": 16.121
+    },
+    "ocr": {
+      "elapsed_seconds": 5.012,
+      "started_at_seconds": 11.247,
+      "finished_at_seconds": 16.259,
+      "compute_seconds": 1.549,
+      "status": "complete",
+      "cache_hits": 0,
+      "batches": [
+        {
+          "page_id": "p00000",
+          "started_at_seconds": 11.247,
+          "finished_at_seconds": 12.401,
+          "elapsed_seconds": 1.155
+        },
+        {
+          "page_id": "p00001",
+          "started_at_seconds": 14.051,
+          "finished_at_seconds": 14.304,
+          "elapsed_seconds": 0.253
+        },
+        {
+          "page_id": "p00002",
+          "started_at_seconds": 16.118,
+          "finished_at_seconds": 16.259,
+          "elapsed_seconds": 0.141
+        }
+      ]
+    },
+    "transcript": {
+      "elapsed_seconds": 4.694,
+      "status": "complete",
+      "started_at_seconds": 0.028,
+      "finished_at_seconds": 4.723
+    }
+  },
+  "transcript": {
+    "status": "complete",
+    "origin": "faster-whisper",
+    "model": "small",
+    "language": "en",
+    "language_probability": 1,
+    "model_path": "/home/smarcle48/easylecture-service/shared/models/whisper/small",
+    "model_file_hashes": {
+      "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+      "model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "config.json": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+      "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+    },
+    "segments": [
+      {
+        "id": "t000000",
+        "start": 0.0,
+        "end": 27.68,
+        "text": " This is a Speech Recognition Test for the Lecture Service."
+      },
+      {
+        "id": "t000001",
+        "start": 27.68,
+        "end": 29.68,
+        "text": " This is a Speech Recognition Test for the Lecture Service."
+      }
+    ],
+    "execution": {
+      "device": "cuda:0",
+      "compute_type": "int8_float16",
+      "elapsed_seconds": 3.396,
+      "model": "small",
+      "worker": {
+        "backend": "ctranslate2",
+        "device": "cuda:0",
+        "compute_type": "int8_float16",
+        "ctranslate2": "4.4.0",
+        "faster_whisper": "1.0.3",
+        "ctranslate2_library_sha256": "0ce9972682630bb1492b71d98e2879a3edaefb5a04fade0e088f019c394b21c2",
+        "implementation_sha256": "2f37d347a9b85838838f8a450b0cd78c152769755437f895432d96e30b67dcf3",
+        "models": {
+          "base": {
+            "config.json": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a",
+            "model.bin": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+            "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+            "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+          },
+          "large-v3": {
+            "config.json": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+            "model.bin": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+            "preprocessor_config.json": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+            "tokenizer.json": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+            "vocabulary.json": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+          },
+          "medium": {
+            "config.json": "3622a2ddc41ec0e0fd4e68c13c6830f03b90c38d89aaad184de02c8c642cf807",
+            "model.bin": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae",
+            "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+            "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+          },
+          "small": {
+            "config.json": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+            "model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+            "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+            "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+          },
+          "tiny": {
+            "config.json": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8",
+            "model.bin": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+            "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+            "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+          }
+        }
+      }
+    }
+  },
+  "ocr_counts": {
+    "gpu_calls": 5,
+    "cpu_shape_fallback_calls": 0
+  },
+  "pages": 3,
+  "public_verified": true,
+  "deployment": {
+    "release": "20261116T132803Z-d3eb22d9873a",
+    "commit": "d3eb22d9873a6b77d2e64bc5d34587bc62b6c002",
+    "archive_sha256": "22d59b37ae23f7c2eace2743fb743d175aecb412ed3efda2c94c56353b2b95bc",
+    "prepared_at": "2026-11-16T13:28:52.623291+00:00"
+  }
+}

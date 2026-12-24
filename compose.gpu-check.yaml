@@ -1,0 +1,26 @@
+# Run after the GPU service has built its TensorRT engine on this Jetson.
+name: easylecture-gpu-check
+services:
+  gpu-check:
+    image: ${EASYLECTURE_GPU_IMAGE:-easylecture-person-gpu:jetpack5}
+    platform: linux/arm64
+    runtime: nvidia
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      PYTHONDONTWRITEBYTECODE: "1"
+      HOME: /tmp
+      EASYLECTURE_EXPECTED_L4T: ${EASYLECTURE_EXPECTED_L4T:-35.5.0}
+    volumes:
+      - ./deploy/docker/gpucheck.py:/opt/check/gpucheck.py:ro,z
+      - /etc/nv_tegra_release:/opt/check/host-l4t:ro
+      - gpu-engines:/engines:ro
+    entrypoint: ["python3", "/opt/check/gpucheck.py"]
+volumes:
+  gpu-engines:
+    external: true
+    name: ${EASYLECTURE_GPU_ENGINE_VOLUME:-easylecture_gpu-engines}

@@ -1,0 +1,51 @@
+{
+  "source_index": [
+    "f000921"
+  ],
+  "transforms": {
+    "f000921": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/after-v5/p00030.scene-sources.npz",
+  "alignment_rejected": [],
+  "content_rejected": [],
+  "candidate_pages": {
+    "f000921": "p00030",
+    "f000922": "p00030",
+    "f000920": "p00030",
+    "f000923": "p00030",
+    "f000919": "p00030",
+    "f000924": "p00030",
+    "f000918": "p00030",
+    "f000925": "p00030",
+    "f000860": "p00030",
+    "f000870": "p00030",
+    "f000881": "p00030",
+    "f000892": "p00030",
+    "f000903": "p00030",
+    "f000914": "p00030",
+    "f000936": "p00030",
+    "f000917": "p00030",
+    "f000939": "p00031",
+    "f000940": "p00031",
+    "f000857": "p00029",
+    "f000952": "p00031"
+  },
+  "regions": [],
+  "candidate_checks": [],
+  "rule": "camera-connected representatives, independent clear-source verification, known temporal content protected, unknown regions require two witnessed observations",
+  "temporal_evidence": "cache/pages/d1e854ef018efcca6aad/p00030.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

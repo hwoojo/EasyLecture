@@ -1,0 +1,174 @@
+{
+  "method": "Eight evenly spaced page indices per lecture, with endpoints. Visual review by the coding assistant, not independent annotators.",
+  "criteria": "none/body/fragment/edge_fragment for lecturer presence. Audience excluded. Writing correctness and temporal recall are not scored.",
+  "rows": [
+    {
+      "lecture": "02",
+      "page_id": "p00000",
+      "opencv_presenter": "body",
+      "yolo_presenter": "fragment",
+      "notes": "Presenter visibility in the complete image; audience excluded. This is not a handwriting-occlusion label."
+    },
+    {
+      "lecture": "02",
+      "page_id": "p00009",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Presenter visibility in the complete image; audience excluded. This is not a handwriting-occlusion label."
+    },
+    {
+      "lecture": "02",
+      "page_id": "p00018",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Presenter visibility in the complete image; audience excluded. This is not a handwriting-occlusion label."
+    },
+    {
+      "lecture": "02",
+      "page_id": "p00027",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Presenter visibility in the complete image; audience excluded. This is not a handwriting-occlusion label."
+    },
+    {
+      "lecture": "02",
+      "page_id": "p00036",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Presenter visibility in the complete image; audience excluded. This is not a handwriting-occlusion label."
+    },
+    {
+      "lecture": "02",
+      "page_id": "p00045",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Presenter visibility in the complete image; audience excluded. This is not a handwriting-occlusion label."
+    },
+    {
+      "lecture": "02",
+      "page_id": "p00054",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Presenter visibility in the complete image; audience excluded. This is not a handwriting-occlusion label."
+    },
+    {
+      "lecture": "02",
+      "page_id": "p00063",
+      "opencv_presenter": "edge_fragment",
+      "yolo_presenter": "edge_fragment",
+      "notes": "Presenter visibility in the complete image; audience excluded. This is not a handwriting-occlusion label."
+    },
+    {
+      "lecture": "10",
+      "page_id": "p00000",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "10",
+      "page_id": "p00009",
+      "opencv_presenter": "body",
+      "yolo_presenter": "fragment",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "10",
+      "page_id": "p00019",
+      "opencv_presenter": "none",
+      "yolo_presenter": "none",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "10",
+      "page_id": "p00029",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "10",
+      "page_id": "p00038",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "10",
+      "page_id": "p00048",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "10",
+      "page_id": "p00058",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "10",
+      "page_id": "p00068",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "18",
+      "page_id": "p00000",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "18",
+      "page_id": "p00004",
+      "opencv_presenter": "none",
+      "yolo_presenter": "none",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "18",
+      "page_id": "p00009",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "18",
+      "page_id": "p00014",
+      "opencv_presenter": "none",
+      "yolo_presenter": "none",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "18",
+      "page_id": "p00019",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "18",
+      "page_id": "p00024",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "18",
+      "page_id": "p00029",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    },
+    {
+      "lecture": "18",
+      "page_id": "p00034",
+      "opencv_presenter": "body",
+      "yolo_presenter": "body",
+      "notes": "Lecturer visibility, audience excluded; writing occlusion not scored."
+    }
+  ]
+}

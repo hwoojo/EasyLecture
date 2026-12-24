@@ -1,0 +1,285 @@
+{
+  "person": "pphumanseg",
+  "ink": null,
+  "checkpoints": {
+    "person": {
+      "adapter": "PPHumanSeg",
+      "file": "human_segmentation_pphumanseg_2023mar.onnx",
+      "sha256": "552d8a984054e59b5d773d24b9b12022b22046ceb2bbc4c9aaeaceb36a9ddf24"
+    },
+    "ink": null
+  },
+  "seconds": 16.33184368700313,
+  "cases": [
+    {
+      "lecture": "lecture01",
+      "case": 0,
+      "start": 725.2245,
+      "end": 729.228,
+      "pages": 1,
+      "directory": "lecture01-00",
+      "status": "original",
+      "reason": "hidden_writing_not_preserved",
+      "selected": 727.727,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.4532274454668207,
+          "recall": 0.9425075773204056,
+          "f1": 0.6121080214051055,
+          "gt_pixels": 63017,
+          "predicted_pixels": 143674,
+          "gt_components_area_ge_10": 169,
+          "component_coverage_at_80pct": 0.9289940828402367
+        },
+        "B": {
+          "precision": 0.4532274454668207,
+          "recall": 0.9425075773204056,
+          "f1": 0.6121080214051055,
+          "gt_pixels": 63017,
+          "predicted_pixels": 143674,
+          "gt_components_area_ge_10": 169,
+          "component_coverage_at_80pct": 0.9289940828402367
+        }
+      }
+    },
+    {
+      "lecture": "lecture01",
+      "case": 1,
+      "start": 1035.034,
+      "end": 1045.0435,
+      "pages": 1,
+      "directory": "lecture01-01",
+      "status": "original",
+      "reason": "hidden_writing_not_preserved",
+      "selected": 1043.5425,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.33220584501889105,
+          "recall": 0.9681040674629565,
+          "f1": 0.4946664279193468,
+          "gt_pixels": 37591,
+          "predicted_pixels": 133926,
+          "gt_components_area_ge_10": 50,
+          "component_coverage_at_80pct": 0.98
+        },
+        "B": {
+          "precision": 0.33220584501889105,
+          "recall": 0.9681040674629565,
+          "f1": 0.4946664279193468,
+          "gt_pixels": 37591,
+          "predicted_pixels": 133926,
+          "gt_components_area_ge_10": 50,
+          "component_coverage_at_80pct": 0.98
+        }
+      }
+    },
+    {
+      "lecture": "lecture01",
+      "case": 2,
+      "start": 591.0905,
+      "end": 598.097,
+      "pages": 1,
+      "directory": "lecture01-02",
+      "status": "original",
+      "reason": "hidden_writing_not_preserved",
+      "selected": 596.596,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.4415198548388263,
+          "recall": 0.9711706811266552,
+          "f1": 0.6070560072970465,
+          "gt_pixels": 58829,
+          "predicted_pixels": 138329,
+          "gt_components_area_ge_10": 142,
+          "component_coverage_at_80pct": 0.971830985915493
+        },
+        "B": {
+          "precision": 0.4415198548388263,
+          "recall": 0.9711706811266552,
+          "f1": 0.6070560072970465,
+          "gt_pixels": 58829,
+          "predicted_pixels": 138329,
+          "gt_components_area_ge_10": 142,
+          "component_coverage_at_80pct": 0.971830985915493
+        }
+      }
+    },
+    {
+      "lecture": "lecture01",
+      "case": 3,
+      "start": 330.8305,
+      "end": 340.84,
+      "pages": 1,
+      "directory": "lecture01-03",
+      "status": "composited",
+      "reason": "observed_hidden_writing_recovered",
+      "selected": 333.8335,
+      "provenance": "lecture01-03/p00000.provenance.json",
+      "metrics": {
+        "A": {
+          "precision": 0.5751859723698194,
+          "recall": 0.932324349346775,
+          "f1": 0.7114510324976714,
+          "gt_pixels": 77768,
+          "predicted_pixels": 131740,
+          "gt_components_area_ge_10": 161,
+          "component_coverage_at_80pct": 0.9130434782608695
+        },
+        "B": {
+          "precision": 0.9508881166135728,
+          "recall": 0.9981869149264478,
+          "f1": 0.9739636085869517,
+          "gt_pixels": 77768,
+          "predicted_pixels": 82872,
+          "gt_components_area_ge_10": 161,
+          "component_coverage_at_80pct": 0.9875776397515528
+        }
+      }
+    },
+    {
+      "lecture": "lecture02",
+      "case": 0,
+      "start": 1880.879,
+      "end": 1885.8835,
+      "pages": 1,
+      "directory": "lecture02-00",
+      "status": "partial",
+      "reason": "observed_hidden_writing_recovered",
+      "selected": 1883.882,
+      "provenance": "lecture02-00/p00000.provenance.json",
+      "metrics": {
+        "A": {
+          "precision": 0.5676734733614038,
+          "recall": 0.9498147246453359,
+          "f1": 0.7106277656688945,
+          "gt_pixels": 121171,
+          "predicted_pixels": 205435,
+          "gt_components_area_ge_10": 222,
+          "component_coverage_at_80pct": 0.9414414414414415
+        },
+        "B": {
+          "precision": 0.8569692086490842,
+          "recall": 0.9991252032251942,
+          "f1": 0.9226034292993127,
+          "gt_pixels": 121171,
+          "predicted_pixels": 143969,
+          "gt_components_area_ge_10": 222,
+          "component_coverage_at_80pct": 0.990990990990991
+        }
+      }
+    },
+    {
+      "lecture": "lecture02",
+      "case": 1,
+      "start": 1885.884,
+      "end": 1891.8895,
+      "pages": 1,
+      "directory": "lecture02-01",
+      "status": "original",
+      "reason": "hidden_writing_not_preserved",
+      "selected": 1889.888,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.5078862218462514,
+          "recall": 0.9701507470651014,
+          "f1": 0.6667305458687273,
+          "gt_pixels": 119936,
+          "predicted_pixels": 236425,
+          "gt_components_area_ge_10": 224,
+          "component_coverage_at_80pct": 0.9508928571428571
+        },
+        "B": {
+          "precision": 0.5078862218462514,
+          "recall": 0.9701507470651014,
+          "f1": 0.6667305458687273,
+          "gt_pixels": 119936,
+          "predicted_pixels": 236425,
+          "gt_components_area_ge_10": 224,
+          "component_coverage_at_80pct": 0.9508928571428571
+        }
+      }
+    },
+    {
+      "lecture": "lecture02",
+      "case": 2,
+      "start": 2158.156,
+      "end": 2162.1595,
+      "pages": 1,
+      "directory": "lecture02-02",
+      "status": "original",
+      "reason": "no_safe_hidden_writing_gain",
+      "selected": 2160.6585,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.5151586966450935,
+          "recall": 0.9658205076953827,
+          "f1": 0.6719214320892912,
+          "gt_pixels": 115069,
+          "predicted_pixels": 232078,
+          "gt_components_area_ge_10": 231,
+          "component_coverage_at_80pct": 0.935064935064935
+        },
+        "B": {
+          "precision": 0.5151586966450935,
+          "recall": 0.9658205076953827,
+          "f1": 0.6719214320892912,
+          "gt_pixels": 115069,
+          "predicted_pixels": 232078,
+          "gt_components_area_ge_10": 231,
+          "component_coverage_at_80pct": 0.935064935064935
+        }
+      }
+    },
+    {
+      "lecture": "lecture02",
+      "case": 3,
+      "start": 433.9335,
+      "end": 437.937,
+      "pages": 1,
+      "directory": "lecture02-03",
+      "status": "original",
+      "reason": "hidden_writing_not_preserved",
+      "selected": 436.436,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.5159746320449923,
+          "recall": 0.9878760524800398,
+          "f1": 0.6778850958137973,
+          "gt_pixels": 64253,
+          "predicted_pixels": 125355,
+          "gt_components_area_ge_10": 141,
+          "component_coverage_at_80pct": 0.9787234042553191
+        },
+        "B": {
+          "precision": 0.5159746320449923,
+          "recall": 0.9878760524800398,
+          "f1": 0.6778850958137973,
+          "gt_pixels": 64253,
+          "predicted_pixels": 125355,
+          "gt_components_area_ge_10": 141,
+          "component_coverage_at_80pct": 0.9787234042553191
+        }
+      }
+    }
+  ],
+  "averages": {
+    "A": {
+      "recall": 0.9609710883928315,
+      "precision": 0.4886040176990123,
+      "f1": 0.644055791069985
+    },
+    "B": {
+      "recall": 0.975367718912773,
+      "precision": 0.5717287526404415,
+      "f1": 0.7033668210349474
+    }
+  },
+  "model_calls": 100,
+  "mean_model_ms": 9.83790555044834
+}

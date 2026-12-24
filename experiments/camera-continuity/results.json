@@ -1,0 +1,2353 @@
+{
+  "conditions": "Same decoded frames, cached ink/foreground, camera metrics, source-detail validation; only grouping logic changes. Previously inspected development clips, not a fresh held-out accuracy test.",
+  "old_sha256": "aa474080623b478044077674bfc6318a1201b34af6bcfc6ef52db20c25b09586",
+  "new_sha256": "47855935b8446deb4c23f99b0bf1777f8b00ae0dcd37ce67ade06b762d9a3cfc",
+  "cases": [
+    {
+      "record": "experiments/heldout-yolo/lecture02/opencv",
+      "source_sha256": "ab34f5ad0658e4446e93be1712a818e7c5167baa33d2130856b07be5bf631701",
+      "runs": {
+        "before": {
+          "pages": 66,
+          "boundaries": {
+            "camera_or_scene_change": 51,
+            "confirmed_erasure_or_revision": 14,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 5.5055,
+              "selected_frame_id": "f000008",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 12.012,
+              "end": 17.017,
+              "selected_frame_id": "f000030",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 18.018,
+              "end": 19.019,
+              "selected_frame_id": "f000036",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 20.02,
+              "end": 22.022,
+              "selected_frame_id": "f000042",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 24.5245,
+              "end": 28.5285,
+              "selected_frame_id": "f000055",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 28.5285,
+              "end": 32.032,
+              "selected_frame_id": "f000061",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 32.032,
+              "end": 46.046,
+              "selected_frame_id": "f000088",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 47.5475,
+              "end": 56.5565,
+              "selected_frame_id": "f000110",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 62.5625,
+              "end": 81.081,
+              "selected_frame_id": "f000155",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 87.087,
+              "end": 88.088,
+              "selected_frame_id": "f000175",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 89.089,
+              "end": 92.5925,
+              "selected_frame_id": "f000182",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 92.5925,
+              "end": 98.098,
+              "selected_frame_id": "f000193",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 100.6005,
+              "end": 102.102,
+              "selected_frame_id": "f000202",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 102.6025,
+              "end": 105.105,
+              "selected_frame_id": "f000207",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 105.6055,
+              "end": 115.115,
+              "selected_frame_id": "f000228",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 115.115,
+              "end": 132.6325,
+              "selected_frame_id": "f000263",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 133.6335,
+              "end": 134.6345,
+              "selected_frame_id": "f000267",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 135.135,
+              "end": 136.6365,
+              "selected_frame_id": "f000272",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 136.6365,
+              "end": 138.138,
+              "selected_frame_id": "f000274",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 139.139,
+              "end": 140.14,
+              "selected_frame_id": "f000278",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 140.6405,
+              "end": 141.6415,
+              "selected_frame_id": "f000281",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 142.142,
+              "end": 145.145,
+              "selected_frame_id": "f000289",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 145.145,
+              "end": 149.149,
+              "selected_frame_id": "f000295",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 149.149,
+              "end": 168.168,
+              "selected_frame_id": "f000334",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 168.6685,
+              "end": 172.172,
+              "selected_frame_id": "f000341",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 174.6745,
+              "end": 178.178,
+              "selected_frame_id": "f000355",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 178.178,
+              "end": 207.207,
+              "selected_frame_id": "f000410",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 208.208,
+              "end": 209.209,
+              "selected_frame_id": "f000416",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 210.21,
+              "end": 211.211,
+              "selected_frame_id": "f000420",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 214.7145,
+              "end": 229.7295,
+              "selected_frame_id": "f000456",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 229.7295,
+              "end": 245.7455,
+              "selected_frame_id": "f000488",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 245.7455,
+              "end": 289.289,
+              "selected_frame_id": "f000575",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 291.291,
+              "end": 312.312,
+              "selected_frame_id": "f000609",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 312.312,
+              "end": 339.339,
+              "selected_frame_id": "f000672",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 339.339,
+              "end": 365.365,
+              "selected_frame_id": "f000678",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 365.365,
+              "end": 378.8785,
+              "selected_frame_id": "f000754",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 380.38,
+              "end": 392.392,
+              "selected_frame_id": "f000781",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 396.8965,
+              "end": 397.8975,
+              "selected_frame_id": "f000794",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 397.8975,
+              "end": 407.9075,
+              "selected_frame_id": "f000812",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 408.9085,
+              "end": 409.9095,
+              "selected_frame_id": "f000817",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 411.411,
+              "end": 412.412,
+              "selected_frame_id": "f000823",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 412.412,
+              "end": 415.9155,
+              "selected_frame_id": "f000827",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 416.416,
+              "end": 421.421,
+              "selected_frame_id": "f000839",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 421.9215,
+              "end": 424.424,
+              "selected_frame_id": "f000847",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 425.9255,
+              "end": 426.9265,
+              "selected_frame_id": "f000851",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 429.9295,
+              "end": 430.9305,
+              "selected_frame_id": "f000860",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 432.432,
+              "end": 433.9335,
+              "selected_frame_id": "f000865",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 433.9335,
+              "end": 435.435,
+              "selected_frame_id": "f000868",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 437.9375,
+              "end": 440.9405,
+              "selected_frame_id": "f000879",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 440.9405,
+              "end": 447.447,
+              "selected_frame_id": "f000892",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 447.447,
+              "end": 448.9485,
+              "selected_frame_id": "f000896",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 448.9485,
+              "end": 457.457,
+              "selected_frame_id": "f000911",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 457.9575,
+              "end": 460.9605,
+              "selected_frame_id": "f000919",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 460.9605,
+              "end": 469.9695,
+              "selected_frame_id": "f000936",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 469.9695,
+              "end": 488.9885,
+              "selected_frame_id": "f000969",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 490.49,
+              "end": 491.491,
+              "selected_frame_id": "f000980",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 494.9945,
+              "end": 498.498,
+              "selected_frame_id": "f000994",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 498.498,
+              "end": 516.516,
+              "selected_frame_id": "f001026",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 517.0165,
+              "end": 518.518,
+              "selected_frame_id": "f001034",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 520.52,
+              "end": 525.525,
+              "selected_frame_id": "f001047",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 525.525,
+              "end": 530.0295,
+              "selected_frame_id": "f001058",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 533.0325,
+              "end": 553.0525,
+              "selected_frame_id": "f001103",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 553.0525,
+              "end": 571.571,
+              "selected_frame_id": "f001131",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 571.571,
+              "end": 582.0815,
+              "selected_frame_id": "f001161",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 583.583,
+              "end": 595.595,
+              "selected_frame_id": "f001187",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 595.595,
+              "end": 599.9994,
+              "selected_frame_id": "f001197",
+              "reason": "end_of_video"
+            }
+          ]
+        },
+        "after": {
+          "pages": 56,
+          "boundaries": {
+            "confirmed_erasure_or_revision": 14,
+            "camera_or_scene_change": 41,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 7.007,
+              "selected_frame_id": "f000010",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 7.007,
+              "end": 17.017,
+              "selected_frame_id": "f000022",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 18.018,
+              "end": 19.019,
+              "selected_frame_id": "f000036",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 19.5195,
+              "end": 22.022,
+              "selected_frame_id": "f000042",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 24.5245,
+              "end": 28.5285,
+              "selected_frame_id": "f000055",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 28.5285,
+              "end": 32.032,
+              "selected_frame_id": "f000061",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 32.032,
+              "end": 46.046,
+              "selected_frame_id": "f000088",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 47.5475,
+              "end": 57.057,
+              "selected_frame_id": "f000110",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 57.5575,
+              "end": 60.06,
+              "selected_frame_id": "f000117",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 60.5605,
+              "end": 82.5825,
+              "selected_frame_id": "f000163",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 87.087,
+              "end": 88.088,
+              "selected_frame_id": "f000175",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 88.5885,
+              "end": 98.098,
+              "selected_frame_id": "f000193",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 100.6005,
+              "end": 104.6045,
+              "selected_frame_id": "f000206",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 104.6045,
+              "end": 115.115,
+              "selected_frame_id": "f000228",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 115.115,
+              "end": 132.6325,
+              "selected_frame_id": "f000264",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 133.6335,
+              "end": 134.6345,
+              "selected_frame_id": "f000267",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 135.135,
+              "end": 136.6365,
+              "selected_frame_id": "f000272",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 137.137,
+              "end": 138.138,
+              "selected_frame_id": "f000274",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 138.138,
+              "end": 140.14,
+              "selected_frame_id": "f000277",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 140.14,
+              "end": 143.6435,
+              "selected_frame_id": "f000284",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 143.6435,
+              "end": 172.172,
+              "selected_frame_id": "f000336",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 174.6745,
+              "end": 178.178,
+              "selected_frame_id": "f000355",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 178.178,
+              "end": 209.7095,
+              "selected_frame_id": "f000397",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 210.21,
+              "end": 211.211,
+              "selected_frame_id": "f000420",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 211.7115,
+              "end": 228.228,
+              "selected_frame_id": "f000448",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 228.228,
+              "end": 289.289,
+              "selected_frame_id": "f000575",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 291.291,
+              "end": 312.8125,
+              "selected_frame_id": "f000609",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 312.8125,
+              "end": 369.8695,
+              "selected_frame_id": "f000736",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 369.8695,
+              "end": 392.392,
+              "selected_frame_id": "f000767",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 395.8955,
+              "end": 396.8965,
+              "selected_frame_id": "f000791",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 396.8965,
+              "end": 407.9075,
+              "selected_frame_id": "f000812",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 408.9085,
+              "end": 409.9095,
+              "selected_frame_id": "f000817",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 411.411,
+              "end": 412.412,
+              "selected_frame_id": "f000823",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 412.412,
+              "end": 415.9155,
+              "selected_frame_id": "f000827",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 416.416,
+              "end": 421.421,
+              "selected_frame_id": "f000839",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 421.9215,
+              "end": 424.424,
+              "selected_frame_id": "f000847",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 425.9255,
+              "end": 427.427,
+              "selected_frame_id": "f000852",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 427.427,
+              "end": 431.9315,
+              "selected_frame_id": "f000861",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 432.432,
+              "end": 433.9335,
+              "selected_frame_id": "f000865",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 433.9335,
+              "end": 435.435,
+              "selected_frame_id": "f000868",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 436.9365,
+              "end": 440.9405,
+              "selected_frame_id": "f000879",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 440.9405,
+              "end": 447.447,
+              "selected_frame_id": "f000892",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 447.447,
+              "end": 448.9485,
+              "selected_frame_id": "f000896",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 448.9485,
+              "end": 460.9605,
+              "selected_frame_id": "f000919",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 460.9605,
+              "end": 469.9695,
+              "selected_frame_id": "f000936",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 469.9695,
+              "end": 488.9885,
+              "selected_frame_id": "f000969",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 490.49,
+              "end": 491.491,
+              "selected_frame_id": "f000980",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 492.9925,
+              "end": 494.494,
+              "selected_frame_id": "f000986",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 494.9945,
+              "end": 498.498,
+              "selected_frame_id": "f000994",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 498.498,
+              "end": 518.518,
+              "selected_frame_id": "f001033",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 520.52,
+              "end": 524.524,
+              "selected_frame_id": "f001046",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 524.524,
+              "end": 553.553,
+              "selected_frame_id": "f001103",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 553.553,
+              "end": 570.57,
+              "selected_frame_id": "f001131",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 570.57,
+              "end": 582.0815,
+              "selected_frame_id": "f001162",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 583.583,
+              "end": 595.595,
+              "selected_frame_id": "f001187",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 595.595,
+              "end": 599.9994,
+              "selected_frame_id": "f001197",
+              "reason": "end_of_video"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "experiments/heldout-yolo/lecture10/opencv",
+      "source_sha256": "21a5a60bc7e662e6d54f6adba8c25611c6781854ec53b2157427a2d5a12abfcb",
+      "runs": {
+        "before": {
+          "pages": 69,
+          "boundaries": {
+            "camera_or_scene_change": 63,
+            "confirmed_erasure_or_revision": 5,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 6.006,
+              "selected_frame_id": "f000010",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 7.007,
+              "end": 8.008,
+              "selected_frame_id": "f000015",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 9.009,
+              "end": 17.5175,
+              "selected_frame_id": "f000031",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 18.018,
+              "end": 19.019,
+              "selected_frame_id": "f000037",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 20.02,
+              "end": 22.5225,
+              "selected_frame_id": "f000042",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 26.026,
+              "end": 30.5305,
+              "selected_frame_id": "f000058",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 35.035,
+              "end": 42.5425,
+              "selected_frame_id": "f000084",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 44.044,
+              "end": 48.5485,
+              "selected_frame_id": "f000095",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 49.5495,
+              "end": 84.5845,
+              "selected_frame_id": "f000167",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 84.5845,
+              "end": 102.102,
+              "selected_frame_id": "f000201",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 105.105,
+              "end": 106.6065,
+              "selected_frame_id": "f000211",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 107.107,
+              "end": 108.108,
+              "selected_frame_id": "f000215",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 110.6105,
+              "end": 112.112,
+              "selected_frame_id": "f000222",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 112.112,
+              "end": 114.6145,
+              "selected_frame_id": "f000227",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 115.6155,
+              "end": 117.6175,
+              "selected_frame_id": "f000232",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 118.118,
+              "end": 133.133,
+              "selected_frame_id": "f000264",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 133.133,
+              "end": 134.134,
+              "selected_frame_id": "f000267",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 134.6345,
+              "end": 135.6355,
+              "selected_frame_id": "f000270",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 136.6365,
+              "end": 137.6375,
+              "selected_frame_id": "f000273",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 138.138,
+              "end": 145.6455,
+              "selected_frame_id": "f000283",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 152.152,
+              "end": 168.6685,
+              "selected_frame_id": "f000334",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 173.6735,
+              "end": 183.183,
+              "selected_frame_id": "f000362",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 185.185,
+              "end": 196.196,
+              "selected_frame_id": "f000390",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 198.198,
+              "end": 205.205,
+              "selected_frame_id": "f000406",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 205.205,
+              "end": 206.206,
+              "selected_frame_id": "f000410",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 208.7085,
+              "end": 217.217,
+              "selected_frame_id": "f000431",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 219.7195,
+              "end": 225.225,
+              "selected_frame_id": "f000446",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 227.227,
+              "end": 228.7285,
+              "selected_frame_id": "f000455",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 230.23,
+              "end": 232.232,
+              "selected_frame_id": "f000460",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 233.7335,
+              "end": 236.236,
+              "selected_frame_id": "f000469",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 237.237,
+              "end": 239.239,
+              "selected_frame_id": "f000476",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 239.239,
+              "end": 249.7495,
+              "selected_frame_id": "f000496",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 249.7495,
+              "end": 252.252,
+              "selected_frame_id": "f000502",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 253.253,
+              "end": 259.7595,
+              "selected_frame_id": "f000514",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 260.7605,
+              "end": 261.7615,
+              "selected_frame_id": "f000521",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 264.7645,
+              "end": 265.7655,
+              "selected_frame_id": "f000530",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 265.7655,
+              "end": 276.7765,
+              "selected_frame_id": "f000551",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 277.277,
+              "end": 279.279,
+              "selected_frame_id": "f000556",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 279.279,
+              "end": 280.28,
+              "selected_frame_id": "f000558",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 281.7815,
+              "end": 285.285,
+              "selected_frame_id": "f000567",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 288.7885,
+              "end": 291.7915,
+              "selected_frame_id": "f000581",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 291.7915,
+              "end": 295.295,
+              "selected_frame_id": "f000587",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 295.295,
+              "end": 306.306,
+              "selected_frame_id": "f000609",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 306.306,
+              "end": 326.326,
+              "selected_frame_id": "f000648",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 327.8275,
+              "end": 329.329,
+              "selected_frame_id": "f000656",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 329.329,
+              "end": 339.8395,
+              "selected_frame_id": "f000677",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 342.8425,
+              "end": 361.8615,
+              "selected_frame_id": "f000721",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 361.8615,
+              "end": 398.8985,
+              "selected_frame_id": "f000794",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 401.9015,
+              "end": 407.407,
+              "selected_frame_id": "f000813",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 408.408,
+              "end": 418.418,
+              "selected_frame_id": "f000833",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 421.421,
+              "end": 452.452,
+              "selected_frame_id": "f000901",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 452.452,
+              "end": 474.474,
+              "selected_frame_id": "f000944",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 475.475,
+              "end": 476.476,
+              "selected_frame_id": "f000951",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 476.9765,
+              "end": 484.484,
+              "selected_frame_id": "f000966",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 486.486,
+              "end": 487.9875,
+              "selected_frame_id": "f000973",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 487.9875,
+              "end": 488.9885,
+              "selected_frame_id": "f000975",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 488.9885,
+              "end": 497.9975,
+              "selected_frame_id": "f000993",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 498.498,
+              "end": 506.506,
+              "selected_frame_id": "f001008",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 508.0075,
+              "end": 509.509,
+              "selected_frame_id": "f001016",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 509.509,
+              "end": 511.0105,
+              "selected_frame_id": "f001019",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 511.511,
+              "end": 522.0215,
+              "selected_frame_id": "f001035",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 522.0215,
+              "end": 526.0255,
+              "selected_frame_id": "f001049",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 527.527,
+              "end": 530.53,
+              "selected_frame_id": "f001058",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 532.0315,
+              "end": 541.0405,
+              "selected_frame_id": "f001079",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 541.0405,
+              "end": 543.543,
+              "selected_frame_id": "f001083",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 544.0435,
+              "end": 545.0445,
+              "selected_frame_id": "f001088",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 545.0445,
+              "end": 559.0585,
+              "selected_frame_id": "f001114",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 559.559,
+              "end": 561.561,
+              "selected_frame_id": "f001120",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 562.562,
+              "end": 599.9994,
+              "selected_frame_id": "f001138",
+              "reason": "end_of_video"
+            }
+          ]
+        },
+        "after": {
+          "pages": 63,
+          "boundaries": {
+            "camera_or_scene_change": 52,
+            "confirmed_erasure_or_revision": 10,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 6.5065,
+              "selected_frame_id": "f000010",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 7.007,
+              "end": 8.008,
+              "selected_frame_id": "f000015",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 8.008,
+              "end": 17.5175,
+              "selected_frame_id": "f000031",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 18.018,
+              "end": 19.019,
+              "selected_frame_id": "f000037",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 19.5195,
+              "end": 31.5315,
+              "selected_frame_id": "f000059",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 33.5335,
+              "end": 52.5525,
+              "selected_frame_id": "f000103",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 52.5525,
+              "end": 85.085,
+              "selected_frame_id": "f000164",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 85.085,
+              "end": 103.6035,
+              "selected_frame_id": "f000203",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 103.6035,
+              "end": 104.6045,
+              "selected_frame_id": "f000208",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 105.105,
+              "end": 106.6065,
+              "selected_frame_id": "f000211",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 107.107,
+              "end": 108.108,
+              "selected_frame_id": "f000215",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 108.6085,
+              "end": 109.6095,
+              "selected_frame_id": "f000217",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 109.6095,
+              "end": 110.6105,
+              "selected_frame_id": "f000219",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 110.6105,
+              "end": 112.112,
+              "selected_frame_id": "f000222",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 112.112,
+              "end": 114.6145,
+              "selected_frame_id": "f000227",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 115.6155,
+              "end": 117.6175,
+              "selected_frame_id": "f000232",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 118.118,
+              "end": 134.134,
+              "selected_frame_id": "f000264",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 134.134,
+              "end": 137.6375,
+              "selected_frame_id": "f000272",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 137.6375,
+              "end": 148.6485,
+              "selected_frame_id": "f000295",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 148.6485,
+              "end": 166.166,
+              "selected_frame_id": "f000330",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 166.166,
+              "end": 173.6735,
+              "selected_frame_id": "f000341",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 173.6735,
+              "end": 192.6925,
+              "selected_frame_id": "f000382",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 192.6925,
+              "end": 206.206,
+              "selected_frame_id": "f000389",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 206.206,
+              "end": 207.7075,
+              "selected_frame_id": "f000413",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 207.7075,
+              "end": 218.7185,
+              "selected_frame_id": "f000434",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 218.7185,
+              "end": 225.7255,
+              "selected_frame_id": "f000448",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 226.7265,
+              "end": 229.229,
+              "selected_frame_id": "f000456",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 230.23,
+              "end": 232.7325,
+              "selected_frame_id": "f000463",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 233.7335,
+              "end": 236.236,
+              "selected_frame_id": "f000469",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 237.237,
+              "end": 239.239,
+              "selected_frame_id": "f000476",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 239.239,
+              "end": 249.7495,
+              "selected_frame_id": "f000496",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 249.7495,
+              "end": 252.7525,
+              "selected_frame_id": "f000503",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 252.7525,
+              "end": 259.7595,
+              "selected_frame_id": "f000518",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 260.7605,
+              "end": 261.7615,
+              "selected_frame_id": "f000521",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 261.7615,
+              "end": 263.263,
+              "selected_frame_id": "f000523",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 263.263,
+              "end": 264.264,
+              "selected_frame_id": "f000526",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 264.264,
+              "end": 276.7765,
+              "selected_frame_id": "f000551",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 277.277,
+              "end": 279.279,
+              "selected_frame_id": "f000556",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 279.279,
+              "end": 280.28,
+              "selected_frame_id": "f000558",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 281.7815,
+              "end": 285.285,
+              "selected_frame_id": "f000567",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 288.7885,
+              "end": 291.7915,
+              "selected_frame_id": "f000581",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 291.7915,
+              "end": 295.295,
+              "selected_frame_id": "f000587",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 295.295,
+              "end": 306.8065,
+              "selected_frame_id": "f000610",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 306.8065,
+              "end": 324.8245,
+              "selected_frame_id": "f000642",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 324.8245,
+              "end": 340.34,
+              "selected_frame_id": "f000679",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 341.8415,
+              "end": 358.8585,
+              "selected_frame_id": "f000716",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 358.8585,
+              "end": 474.9745,
+              "selected_frame_id": "f000945",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 475.475,
+              "end": 476.476,
+              "selected_frame_id": "f000951",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 476.476,
+              "end": 484.484,
+              "selected_frame_id": "f000966",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 484.484,
+              "end": 485.485,
+              "selected_frame_id": "f000968",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 485.9855,
+              "end": 488.9885,
+              "selected_frame_id": "f000975",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 488.9885,
+              "end": 497.9975,
+              "selected_frame_id": "f000993",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 498.498,
+              "end": 506.506,
+              "selected_frame_id": "f001008",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 506.506,
+              "end": 508.0075,
+              "selected_frame_id": "f001013",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 508.0075,
+              "end": 509.509,
+              "selected_frame_id": "f001016",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 509.509,
+              "end": 511.0105,
+              "selected_frame_id": "f001019",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 511.511,
+              "end": 522.0215,
+              "selected_frame_id": "f001035",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 522.0215,
+              "end": 526.0255,
+              "selected_frame_id": "f001049",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 527.527,
+              "end": 541.0405,
+              "selected_frame_id": "f001079",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 541.0405,
+              "end": 543.543,
+              "selected_frame_id": "f001084",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 544.0435,
+              "end": 545.0445,
+              "selected_frame_id": "f001088",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 545.0445,
+              "end": 559.0585,
+              "selected_frame_id": "f001114",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 559.559,
+              "end": 599.9994,
+              "selected_frame_id": "f001138",
+              "reason": "end_of_video"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "experiments/heldout-yolo/lecture18/opencv",
+      "source_sha256": "87a59a7d33eb31f2bae404d16d92d06c29623ae87f05df4bd9c82bedf2af6e6b",
+      "runs": {
+        "before": {
+          "pages": 34,
+          "boundaries": {
+            "camera_or_scene_change": 26,
+            "confirmed_erasure_or_revision": 7,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 6.5065,
+              "selected_frame_id": "f000011",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 7.007,
+              "end": 11.011,
+              "selected_frame_id": "f000020",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 11.011,
+              "end": 40.5405,
+              "selected_frame_id": "f000077",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 40.5405,
+              "end": 66.066,
+              "selected_frame_id": "f000126",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 66.066,
+              "end": 76.076,
+              "selected_frame_id": "f000133",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 76.076,
+              "end": 87.087,
+              "selected_frame_id": "f000170",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 87.087,
+              "end": 89.5895,
+              "selected_frame_id": "f000176",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 90.09,
+              "end": 94.5945,
+              "selected_frame_id": "f000185",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 94.5945,
+              "end": 96.096,
+              "selected_frame_id": "f000191",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 97.097,
+              "end": 125.125,
+              "selected_frame_id": "f000246",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 127.6275,
+              "end": 131.131,
+              "selected_frame_id": "f000260",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 131.6315,
+              "end": 193.6935,
+              "selected_frame_id": "f000365",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 194.194,
+              "end": 210.7105,
+              "selected_frame_id": "f000414",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 210.7105,
+              "end": 251.7515,
+              "selected_frame_id": "f000483",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 252.7525,
+              "end": 253.7535,
+              "selected_frame_id": "f000505",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 253.7535,
+              "end": 260.7605,
+              "selected_frame_id": "f000519",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 260.7605,
+              "end": 280.7805,
+              "selected_frame_id": "f000559",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 281.7815,
+              "end": 284.7845,
+              "selected_frame_id": "f000565",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 284.7845,
+              "end": 285.7855,
+              "selected_frame_id": "f000569",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 286.286,
+              "end": 288.288,
+              "selected_frame_id": "f000574",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 288.7885,
+              "end": 300.3,
+              "selected_frame_id": "f000597",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 300.3,
+              "end": 304.8045,
+              "selected_frame_id": "f000607",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 305.305,
+              "end": 306.306,
+              "selected_frame_id": "f000610",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 307.307,
+              "end": 314.8145,
+              "selected_frame_id": "f000620",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 314.8145,
+              "end": 358.8585,
+              "selected_frame_id": "f000713",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 359.359,
+              "end": 370.37,
+              "selected_frame_id": "f000738",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 370.37,
+              "end": 426.426,
+              "selected_frame_id": "f000849",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 426.426,
+              "end": 428.9285,
+              "selected_frame_id": "f000856",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 428.9285,
+              "end": 430.43,
+              "selected_frame_id": "f000858",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 430.43,
+              "end": 468.9685,
+              "selected_frame_id": "f000921",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 469.9695,
+              "end": 476.9765,
+              "selected_frame_id": "f000950",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 477.477,
+              "end": 509.0085,
+              "selected_frame_id": "f001001",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 509.0085,
+              "end": 542.542,
+              "selected_frame_id": "f001061",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 542.542,
+              "end": 599.9994,
+              "selected_frame_id": "f001196",
+              "reason": "end_of_video"
+            }
+          ]
+        },
+        "after": {
+          "pages": 26,
+          "boundaries": {
+            "camera_or_scene_change": 16,
+            "confirmed_erasure_or_revision": 9,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 7.007,
+              "selected_frame_id": "f000012",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 7.007,
+              "end": 10.01,
+              "selected_frame_id": "f000019",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 10.01,
+              "end": 43.5435,
+              "selected_frame_id": "f000051",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 43.5435,
+              "end": 66.066,
+              "selected_frame_id": "f000126",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 66.066,
+              "end": 76.076,
+              "selected_frame_id": "f000133",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 76.076,
+              "end": 87.087,
+              "selected_frame_id": "f000170",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 87.087,
+              "end": 89.5895,
+              "selected_frame_id": "f000176",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 90.09,
+              "end": 94.5945,
+              "selected_frame_id": "f000185",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 94.5945,
+              "end": 96.096,
+              "selected_frame_id": "f000191",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 97.097,
+              "end": 125.125,
+              "selected_frame_id": "f000246",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 127.127,
+              "end": 250.25,
+              "selected_frame_id": "f000498",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 250.25,
+              "end": 280.7805,
+              "selected_frame_id": "f000560",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 281.7815,
+              "end": 284.7845,
+              "selected_frame_id": "f000565",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 284.7845,
+              "end": 285.7855,
+              "selected_frame_id": "f000569",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 286.286,
+              "end": 288.288,
+              "selected_frame_id": "f000574",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 288.7885,
+              "end": 304.8045,
+              "selected_frame_id": "f000607",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 305.305,
+              "end": 306.306,
+              "selected_frame_id": "f000610",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 307.307,
+              "end": 314.8145,
+              "selected_frame_id": "f000620",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 314.8145,
+              "end": 322.322,
+              "selected_frame_id": "f000640",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 322.322,
+              "end": 371.371,
+              "selected_frame_id": "f000740",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 371.371,
+              "end": 426.426,
+              "selected_frame_id": "f000849",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 426.426,
+              "end": 428.9285,
+              "selected_frame_id": "f000856",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 428.9285,
+              "end": 430.43,
+              "selected_frame_id": "f000858",
+              "reason": "camera_or_scene_change"
+            },
+            {
+              "start": 430.43,
+              "end": 514.0135,
+              "selected_frame_id": "f001025",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 514.0135,
+              "end": 543.0425,
+              "selected_frame_id": "f001061",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 543.0425,
+              "end": 599.9994,
+              "selected_frame_id": "f001196",
+              "reason": "end_of_video"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "experiments/ab-refinement/accepted/lecture01",
+      "source_sha256": "f9dacbb0950737985408437fc8569a27478abef1f2d6370f54d960783a0762d2",
+      "runs": {
+        "before": {
+          "pages": 4,
+          "boundaries": {
+            "confirmed_erasure_or_revision": 3,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 365.8655,
+              "selected_frame_id": "f000684",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 365.8655,
+              "end": 652.1515,
+              "selected_frame_id": "f001279",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 652.1515,
+              "end": 868.3675,
+              "selected_frame_id": "f001570",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 868.3675,
+              "end": 1046.0783666666666,
+              "selected_frame_id": "f002063",
+              "reason": "end_of_video"
+            }
+          ]
+        },
+        "after": {
+          "pages": 4,
+          "boundaries": {
+            "confirmed_erasure_or_revision": 3,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 365.8655,
+              "selected_frame_id": "f000684",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 365.8655,
+              "end": 652.1515,
+              "selected_frame_id": "f001279",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 652.1515,
+              "end": 868.3675,
+              "selected_frame_id": "f001570",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 868.3675,
+              "end": 1046.0783666666666,
+              "selected_frame_id": "f002063",
+              "reason": "end_of_video"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "experiments/ab-refinement/accepted/lecture02-testing",
+      "source_sha256": "4cd2a3c6428baca918a72c0b43d5b4926d3eeca9145ece5059038e8cb9b19773",
+      "runs": {
+        "before": {
+          "pages": 16,
+          "boundaries": {
+            "confirmed_erasure_or_revision": 15,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 221.7215,
+              "selected_frame_id": "f000362",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 221.7215,
+              "end": 266.7665,
+              "selected_frame_id": "f000527",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 266.7665,
+              "end": 491.491,
+              "selected_frame_id": "f000885",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 491.491,
+              "end": 517.0165,
+              "selected_frame_id": "f001027",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 517.0165,
+              "end": 576.576,
+              "selected_frame_id": "f001092",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 576.576,
+              "end": 633.1325,
+              "selected_frame_id": "f001260",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 633.1325,
+              "end": 759.2585,
+              "selected_frame_id": "f001471",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 759.2585,
+              "end": 969.4685,
+              "selected_frame_id": "f001924",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 969.4685,
+              "end": 1115.114,
+              "selected_frame_id": "f002182",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1115.114,
+              "end": 1490.489,
+              "selected_frame_id": "f002974",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1490.489,
+              "end": 1573.572,
+              "selected_frame_id": "f003087",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1573.572,
+              "end": 1629.628,
+              "selected_frame_id": "f003250",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1629.628,
+              "end": 1921.4195,
+              "selected_frame_id": "f003755",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1921.4195,
+              "end": 2090.5885,
+              "selected_frame_id": "f004170",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 2090.5885,
+              "end": 2200.198,
+              "selected_frame_id": "f004328",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 2200.198,
+              "end": 2599.563633333333,
+              "selected_frame_id": "f005135",
+              "reason": "end_of_video"
+            }
+          ]
+        },
+        "after": {
+          "pages": 16,
+          "boundaries": {
+            "confirmed_erasure_or_revision": 15,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 221.7215,
+              "selected_frame_id": "f000362",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 221.7215,
+              "end": 266.7665,
+              "selected_frame_id": "f000527",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 266.7665,
+              "end": 491.491,
+              "selected_frame_id": "f000885",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 491.491,
+              "end": 517.0165,
+              "selected_frame_id": "f001027",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 517.0165,
+              "end": 576.576,
+              "selected_frame_id": "f001092",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 576.576,
+              "end": 633.1325,
+              "selected_frame_id": "f001260",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 633.1325,
+              "end": 759.2585,
+              "selected_frame_id": "f001471",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 759.2585,
+              "end": 969.4685,
+              "selected_frame_id": "f001924",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 969.4685,
+              "end": 1115.114,
+              "selected_frame_id": "f002182",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1115.114,
+              "end": 1490.489,
+              "selected_frame_id": "f002974",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1490.489,
+              "end": 1573.572,
+              "selected_frame_id": "f003087",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1573.572,
+              "end": 1629.628,
+              "selected_frame_id": "f003250",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1629.628,
+              "end": 1921.4195,
+              "selected_frame_id": "f003755",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 1921.4195,
+              "end": 2090.5885,
+              "selected_frame_id": "f004170",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 2090.5885,
+              "end": 2200.198,
+              "selected_frame_id": "f004328",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 2200.198,
+              "end": 2599.563633333333,
+              "selected_frame_id": "f005135",
+              "reason": "end_of_video"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "experiments/ab-refinement/accepted/lecture06-additional",
+      "source_sha256": "487b62bed9ff3452997c3b7ac68946dcc09ee98c3026ce89e362847c8b949a4c",
+      "runs": {
+        "before": {
+          "pages": 6,
+          "boundaries": {
+            "confirmed_erasure_or_revision": 5,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 232.7325,
+              "selected_frame_id": "f000441",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 232.7325,
+              "end": 314.314,
+              "selected_frame_id": "f000623",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 314.314,
+              "end": 442.9425,
+              "selected_frame_id": "f000856",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 442.9425,
+              "end": 646.1455,
+              "selected_frame_id": "f001279",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 646.1455,
+              "end": 719.719,
+              "selected_frame_id": "f001419",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 719.719,
+              "end": 1046.045,
+              "selected_frame_id": "f002088",
+              "reason": "end_of_video"
+            }
+          ]
+        },
+        "after": {
+          "pages": 6,
+          "boundaries": {
+            "confirmed_erasure_or_revision": 5,
+            "end_of_video": 1
+          },
+          "page_intervals": [
+            {
+              "start": 0.0,
+              "end": 232.7325,
+              "selected_frame_id": "f000441",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 232.7325,
+              "end": 314.314,
+              "selected_frame_id": "f000623",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 314.314,
+              "end": 442.9425,
+              "selected_frame_id": "f000856",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 442.9425,
+              "end": 646.1455,
+              "selected_frame_id": "f001279",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 646.1455,
+              "end": 719.719,
+              "selected_frame_id": "f001419",
+              "reason": "confirmed_erasure_or_revision"
+            },
+            {
+              "start": 719.719,
+              "end": 1046.045,
+              "selected_frame_id": "f002088",
+              "reason": "end_of_video"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

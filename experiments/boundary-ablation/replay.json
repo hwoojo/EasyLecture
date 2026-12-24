@@ -1,0 +1,1251 @@
+{
+  "stanford": {
+    "r1-rawNone": {
+      "pages": [
+        {
+          "end": 2404.505,
+          "reason": "camera_or_scene_change",
+          "selected": 2403.503
+        },
+        {
+          "end": 2411.512,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 2408.508
+        },
+        {
+          "end": 2427.995,
+          "reason": "end_of_video",
+          "selected": 2426.026
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 14.014,
+          "onset": 11.5115,
+          "proposed": 1032,
+          "still_visible": 0,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 14.5145,
+          "onset": 13.013,
+          "proposed": 545,
+          "still_visible": 0,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 16.016,
+          "onset": 13.5135,
+          "proposed": 608,
+          "still_visible": 0,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 17.5175,
+          "onset": 15.015,
+          "proposed": 654,
+          "still_visible": 0,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 21.021,
+          "onset": 16.5165,
+          "proposed": 513,
+          "still_visible": 0,
+          "threshold": 507
+        },
+        {
+          "kind": "global_probe",
+          "time": 24.5245,
+          "onset": 20.02,
+          "proposed": 983,
+          "still_visible": 0,
+          "threshold": 611
+        },
+        {
+          "kind": "global_probe",
+          "time": 25.025,
+          "onset": 23.5235,
+          "proposed": 685,
+          "still_visible": 0,
+          "threshold": 617
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.026,
+          "onset": 24.024,
+          "proposed": 636,
+          "still_visible": 0,
+          "threshold": 588
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.5265,
+          "onset": 25.025,
+          "proposed": 813,
+          "still_visible": 0,
+          "threshold": 607
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.027,
+          "onset": 25.5255,
+          "proposed": 732,
+          "still_visible": 0,
+          "threshold": 563
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.5275,
+          "onset": 26.026,
+          "proposed": 782,
+          "still_visible": 0,
+          "threshold": 518
+        }
+      ]
+    },
+    "r2-rawNone": {
+      "pages": [
+        {
+          "end": 2404.505,
+          "reason": "camera_or_scene_change",
+          "selected": 2403.503
+        },
+        {
+          "end": 2411.512,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 2408.508
+        },
+        {
+          "end": 2427.995,
+          "reason": "end_of_video",
+          "selected": 2425.526
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 14.5145,
+          "onset": 11.5115,
+          "proposed": 1191,
+          "still_visible": 0,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 17.017,
+          "onset": 13.5135,
+          "proposed": 653,
+          "still_visible": 0,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 18.5185,
+          "onset": 16.016,
+          "proposed": 475,
+          "still_visible": 0,
+          "threshold": 472
+        },
+        {
+          "kind": "global_probe",
+          "time": 25.025,
+          "onset": 21.5215,
+          "proposed": 882,
+          "still_visible": 0,
+          "threshold": 713
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.5265,
+          "onset": 24.024,
+          "proposed": 1022,
+          "still_visible": 0,
+          "threshold": 731
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.5275,
+          "onset": 25.5255,
+          "proposed": 1283,
+          "still_visible": 0,
+          "threshold": 679
+        }
+      ]
+    },
+    "r3-rawNone": {
+      "pages": [
+        {
+          "end": 2404.505,
+          "reason": "camera_or_scene_change",
+          "selected": 2403.503
+        },
+        {
+          "end": 2412.512,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 2407.007
+        },
+        {
+          "end": 2427.995,
+          "reason": "end_of_video",
+          "selected": 2425.526
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 14.5145,
+          "onset": 12.5125,
+          "proposed": 782,
+          "still_visible": 0,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 18.5185,
+          "onset": 13.5135,
+          "proposed": 630,
+          "still_visible": 0,
+          "threshold": 540
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.026,
+          "onset": 21.5215,
+          "proposed": 849,
+          "still_visible": 0,
+          "threshold": 794
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.5275,
+          "onset": 25.025,
+          "proposed": 1141,
+          "still_visible": 0,
+          "threshold": 809
+        }
+      ]
+    },
+    "r1-raw0": {
+      "pages": [
+        {
+          "end": 2404.505,
+          "reason": "camera_or_scene_change",
+          "selected": 2403.503
+        },
+        {
+          "end": 2411.512,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 2408.508
+        },
+        {
+          "end": 2427.995,
+          "reason": "end_of_video",
+          "selected": 2426.026
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 14.014,
+          "onset": 11.5115,
+          "proposed": 1032,
+          "still_visible": 1,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 14.5145,
+          "onset": 13.013,
+          "proposed": 545,
+          "still_visible": 4,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 16.016,
+          "onset": 13.5135,
+          "proposed": 608,
+          "still_visible": 5,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 17.5175,
+          "onset": 15.015,
+          "proposed": 654,
+          "still_visible": 13,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 21.021,
+          "onset": 16.5165,
+          "proposed": 513,
+          "still_visible": 33,
+          "threshold": 507
+        },
+        {
+          "kind": "global_probe",
+          "time": 21.5215,
+          "onset": 16.5165,
+          "proposed": 543,
+          "still_visible": 38,
+          "threshold": 490
+        },
+        {
+          "kind": "global_probe",
+          "time": 24.5245,
+          "onset": 20.5205,
+          "proposed": 916,
+          "still_visible": 44,
+          "threshold": 611
+        },
+        {
+          "kind": "global_probe",
+          "time": 25.025,
+          "onset": 23.5235,
+          "proposed": 685,
+          "still_visible": 15,
+          "threshold": 617
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.026,
+          "onset": 24.024,
+          "proposed": 636,
+          "still_visible": 2,
+          "threshold": 588
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.5265,
+          "onset": 25.025,
+          "proposed": 813,
+          "still_visible": 9,
+          "threshold": 607
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.027,
+          "onset": 25.5255,
+          "proposed": 732,
+          "still_visible": 15,
+          "threshold": 563
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.5275,
+          "onset": 26.026,
+          "proposed": 782,
+          "still_visible": 22,
+          "threshold": 518
+        }
+      ]
+    },
+    "r1-raw2": {
+      "pages": [
+        {
+          "end": 2404.505,
+          "reason": "camera_or_scene_change",
+          "selected": 2403.503
+        },
+        {
+          "end": 2411.512,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 2408.508
+        },
+        {
+          "end": 2427.995,
+          "reason": "end_of_video",
+          "selected": 2426.026
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 14.014,
+          "onset": 11.5115,
+          "proposed": 1032,
+          "still_visible": 3,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 14.5145,
+          "onset": 13.013,
+          "proposed": 545,
+          "still_visible": 34,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 16.016,
+          "onset": 13.5135,
+          "proposed": 608,
+          "still_visible": 35,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 17.5175,
+          "onset": 15.015,
+          "proposed": 654,
+          "still_visible": 89,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 21.021,
+          "onset": 16.5165,
+          "proposed": 513,
+          "still_visible": 256,
+          "threshold": 507
+        },
+        {
+          "kind": "global_probe",
+          "time": 21.5215,
+          "onset": 16.5165,
+          "proposed": 543,
+          "still_visible": 235,
+          "threshold": 490
+        },
+        {
+          "kind": "global_probe",
+          "time": 24.5245,
+          "onset": 20.5205,
+          "proposed": 916,
+          "still_visible": 188,
+          "threshold": 611
+        },
+        {
+          "kind": "global_probe",
+          "time": 25.025,
+          "onset": 23.5235,
+          "proposed": 685,
+          "still_visible": 261,
+          "threshold": 617
+        },
+        {
+          "kind": "global_probe",
+          "time": 25.5255,
+          "onset": 23.5235,
+          "proposed": 971,
+          "still_visible": 431,
+          "threshold": 576
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.026,
+          "onset": 23.5235,
+          "proposed": 1234,
+          "still_visible": 382,
+          "threshold": 588
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.5265,
+          "onset": 25.025,
+          "proposed": 813,
+          "still_visible": 135,
+          "threshold": 607
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.027,
+          "onset": 25.5255,
+          "proposed": 732,
+          "still_visible": 71,
+          "threshold": 563
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.5275,
+          "onset": 26.026,
+          "proposed": 782,
+          "still_visible": 109,
+          "threshold": 518
+        }
+      ]
+    },
+    "r2-raw2": {
+      "pages": [
+        {
+          "end": 2404.505,
+          "reason": "camera_or_scene_change",
+          "selected": 2403.503
+        },
+        {
+          "end": 2411.512,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 2408.508
+        },
+        {
+          "end": 2427.995,
+          "reason": "end_of_video",
+          "selected": 2425.526
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 14.5145,
+          "onset": 11.5115,
+          "proposed": 1191,
+          "still_visible": 0,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 17.017,
+          "onset": 13.5135,
+          "proposed": 653,
+          "still_visible": 57,
+          "threshold": 460
+        },
+        {
+          "kind": "global_probe",
+          "time": 18.5185,
+          "onset": 16.016,
+          "proposed": 475,
+          "still_visible": 89,
+          "threshold": 472
+        },
+        {
+          "kind": "global_probe",
+          "time": 19.019,
+          "onset": 16.016,
+          "proposed": 537,
+          "still_visible": 94,
+          "threshold": 501
+        },
+        {
+          "kind": "global_probe",
+          "time": 19.5195,
+          "onset": 16.016,
+          "proposed": 575,
+          "still_visible": 105,
+          "threshold": 516
+        },
+        {
+          "kind": "global_probe",
+          "time": 20.02,
+          "onset": 16.016,
+          "proposed": 572,
+          "still_visible": 100,
+          "threshold": 537
+        },
+        {
+          "kind": "global_probe",
+          "time": 20.5205,
+          "onset": 16.016,
+          "proposed": 595,
+          "still_visible": 103,
+          "threshold": 553
+        },
+        {
+          "kind": "global_probe",
+          "time": 21.021,
+          "onset": 16.016,
+          "proposed": 734,
+          "still_visible": 133,
+          "threshold": 557
+        },
+        {
+          "kind": "global_probe",
+          "time": 25.025,
+          "onset": 20.02,
+          "proposed": 928,
+          "still_visible": 104,
+          "threshold": 713
+        },
+        {
+          "kind": "global_probe",
+          "time": 26.5265,
+          "onset": 24.024,
+          "proposed": 1022,
+          "still_visible": 120,
+          "threshold": 731
+        },
+        {
+          "kind": "global_probe",
+          "time": 27.5275,
+          "onset": 25.5255,
+          "proposed": 1283,
+          "still_visible": 159,
+          "threshold": 679
+        }
+      ]
+    },
+    "r1-rawNone-residual": {
+      "pages": [
+        {
+          "end": 2404.505,
+          "reason": "camera_or_scene_change",
+          "selected": 2403.503
+        },
+        {
+          "end": 2427.995,
+          "reason": "end_of_video",
+          "selected": 2424.524
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw0-residual": {
+      "pages": [
+        {
+          "end": 2404.505,
+          "reason": "camera_or_scene_change",
+          "selected": 2403.503
+        },
+        {
+          "end": 2427.995,
+          "reason": "end_of_video",
+          "selected": 2424.524
+        }
+      ],
+      "probes": []
+    }
+  },
+  "erase-deep": {
+    "r1-rawNone": {
+      "pages": [
+        {
+          "end": 493.019,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 487.013
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.037
+        }
+      ],
+      "probes": []
+    },
+    "r2-rawNone": {
+      "pages": [
+        {
+          "end": 493.019,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 487.013
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.037
+        }
+      ],
+      "probes": []
+    },
+    "r3-rawNone": {
+      "pages": [
+        {
+          "end": 493.019,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 487.013
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.037
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw0": {
+      "pages": [
+        {
+          "end": 493.019,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 487.013
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.037
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw2": {
+      "pages": [
+        {
+          "end": 493.019,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 487.013
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.037
+        }
+      ],
+      "probes": []
+    },
+    "r2-raw2": {
+      "pages": [
+        {
+          "end": 493.019,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 487.013
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.037
+        }
+      ],
+      "probes": []
+    }
+  },
+  "erase-fast": {
+    "r1-rawNone": {
+      "pages": [
+        {
+          "end": 491.517,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 488.514
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.538
+        }
+      ],
+      "probes": []
+    },
+    "r2-rawNone": {
+      "pages": [
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.538
+        }
+      ],
+      "probes": []
+    },
+    "r3-rawNone": {
+      "pages": [
+        {
+          "end": 492.018,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 488.514
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.538
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw0": {
+      "pages": [
+        {
+          "end": 491.517,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 488.514
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.538
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw2": {
+      "pages": [
+        {
+          "end": 491.517,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 488.514
+        },
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.538
+        }
+      ],
+      "probes": []
+    },
+    "r2-raw2": {
+      "pages": [
+        {
+          "end": 512.005,
+          "reason": "end_of_video",
+          "selected": 511.538
+        }
+      ],
+      "probes": []
+    }
+  },
+  "wide-erase": {
+    "r1-rawNone": {
+      "pages": [
+        {
+          "end": 651.516,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 644.51
+        },
+        {
+          "end": 687.019,
+          "reason": "end_of_video",
+          "selected": 680.545
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 21.5215,
+          "onset": 16.5165,
+          "proposed": 1168,
+          "still_visible": 0,
+          "threshold": 789
+        }
+      ]
+    },
+    "r2-rawNone": {
+      "pages": [
+        {
+          "end": 652.017,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 644.51
+        },
+        {
+          "end": 687.019,
+          "reason": "end_of_video",
+          "selected": 680.545
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 21.5215,
+          "onset": 17.017,
+          "proposed": 1151,
+          "still_visible": 0,
+          "threshold": 792
+        }
+      ]
+    },
+    "r3-rawNone": {
+      "pages": [
+        {
+          "end": 652.017,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 644.51
+        },
+        {
+          "end": 687.019,
+          "reason": "end_of_video",
+          "selected": 680.545
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 21.5215,
+          "onset": 17.017,
+          "proposed": 1136,
+          "still_visible": 0,
+          "threshold": 794
+        }
+      ]
+    },
+    "r1-raw0": {
+      "pages": [
+        {
+          "end": 651.516,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 644.51
+        },
+        {
+          "end": 687.019,
+          "reason": "end_of_video",
+          "selected": 680.545
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 21.5215,
+          "onset": 16.5165,
+          "proposed": 1168,
+          "still_visible": 5,
+          "threshold": 789
+        }
+      ]
+    },
+    "r1-raw2": {
+      "pages": [
+        {
+          "end": 651.516,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 644.51
+        },
+        {
+          "end": 687.019,
+          "reason": "end_of_video",
+          "selected": 680.545
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 21.5215,
+          "onset": 16.5165,
+          "proposed": 1168,
+          "still_visible": 8,
+          "threshold": 789
+        }
+      ]
+    },
+    "r2-raw2": {
+      "pages": [
+        {
+          "end": 652.017,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 644.51
+        },
+        {
+          "end": 687.019,
+          "reason": "end_of_video",
+          "selected": 680.545
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 21.5215,
+          "onset": 17.017,
+          "proposed": 1151,
+          "still_visible": 5,
+          "threshold": 792
+        }
+      ]
+    }
+  },
+  "physics": {
+    "r1-rawNone": {
+      "pages": [
+        {
+          "end": 1284.44,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1282.88
+        },
+        {
+          "end": 1341.12,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1339.56
+        },
+        {
+          "end": 1344.0,
+          "reason": "end_of_video",
+          "selected": 1342.68
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 109.72,
+          "onset": 107.12,
+          "proposed": 3918,
+          "still_visible": 0,
+          "threshold": 1310
+        }
+      ]
+    },
+    "r2-rawNone": {
+      "pages": [
+        {
+          "end": 1341.64,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1329.16
+        },
+        {
+          "end": 1344.0,
+          "reason": "end_of_video",
+          "selected": 1341.64
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 109.72,
+          "onset": 107.64,
+          "proposed": 3376,
+          "still_visible": 0,
+          "threshold": 1510
+        }
+      ]
+    },
+    "r3-rawNone": {
+      "pages": [
+        {
+          "end": 1340.08,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1320.32
+        },
+        {
+          "end": 1344.0,
+          "reason": "end_of_video",
+          "selected": 1341.12
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 109.72,
+          "onset": 106.08,
+          "proposed": 2857,
+          "still_visible": 0,
+          "threshold": 1596
+        }
+      ]
+    },
+    "r1-raw0": {
+      "pages": [
+        {
+          "end": 1284.44,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1282.88
+        },
+        {
+          "end": 1341.12,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1339.56
+        },
+        {
+          "end": 1344.0,
+          "reason": "end_of_video",
+          "selected": 1342.68
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 109.72,
+          "onset": 107.12,
+          "proposed": 3918,
+          "still_visible": 32,
+          "threshold": 1310
+        }
+      ]
+    },
+    "r1-raw2": {
+      "pages": [
+        {
+          "end": 1284.44,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1282.88
+        },
+        {
+          "end": 1341.12,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1339.56
+        },
+        {
+          "end": 1344.0,
+          "reason": "end_of_video",
+          "selected": 1342.68
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 109.72,
+          "onset": 107.12,
+          "proposed": 3918,
+          "still_visible": 34,
+          "threshold": 1310
+        }
+      ]
+    },
+    "r2-raw2": {
+      "pages": [
+        {
+          "end": 1341.64,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 1329.16
+        },
+        {
+          "end": 1344.0,
+          "reason": "end_of_video",
+          "selected": 1341.64
+        }
+      ],
+      "probes": [
+        {
+          "kind": "global_probe",
+          "time": 109.72,
+          "onset": 107.64,
+          "proposed": 3376,
+          "still_visible": 4,
+          "threshold": 1510
+        }
+      ]
+    }
+  },
+  "digital": {
+    "r1-rawNone": {
+      "pages": [
+        {
+          "end": 910.4,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 902.08
+        },
+        {
+          "end": 933.96,
+          "reason": "end_of_video",
+          "selected": 933.28
+        }
+      ],
+      "probes": []
+    },
+    "r2-rawNone": {
+      "pages": [
+        {
+          "end": 910.4,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 902.08
+        },
+        {
+          "end": 933.96,
+          "reason": "end_of_video",
+          "selected": 933.28
+        }
+      ],
+      "probes": []
+    },
+    "r3-rawNone": {
+      "pages": [
+        {
+          "end": 910.4,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 902.08
+        },
+        {
+          "end": 933.96,
+          "reason": "end_of_video",
+          "selected": 933.28
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw0": {
+      "pages": [
+        {
+          "end": 910.4,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 902.08
+        },
+        {
+          "end": 933.96,
+          "reason": "end_of_video",
+          "selected": 933.28
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw2": {
+      "pages": [
+        {
+          "end": 910.4,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 902.08
+        },
+        {
+          "end": 933.96,
+          "reason": "end_of_video",
+          "selected": 933.28
+        }
+      ],
+      "probes": []
+    },
+    "r2-raw2": {
+      "pages": [
+        {
+          "end": 910.4,
+          "reason": "confirmed_erasure_or_revision",
+          "selected": 902.08
+        },
+        {
+          "end": 933.96,
+          "reason": "end_of_video",
+          "selected": 933.28
+        }
+      ],
+      "probes": []
+    }
+  },
+  "lecture06": {
+    "r1-rawNone": {
+      "pages": [
+        {
+          "end": 830.005,
+          "reason": "end_of_video",
+          "selected": 828.053
+        }
+      ],
+      "probes": []
+    },
+    "r2-rawNone": {
+      "pages": [
+        {
+          "end": 830.005,
+          "reason": "end_of_video",
+          "selected": 823.048
+        }
+      ],
+      "probes": []
+    },
+    "r3-rawNone": {
+      "pages": [
+        {
+          "end": 830.005,
+          "reason": "end_of_video",
+          "selected": 823.048
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw0": {
+      "pages": [
+        {
+          "end": 830.005,
+          "reason": "end_of_video",
+          "selected": 828.053
+        }
+      ],
+      "probes": []
+    },
+    "r1-raw2": {
+      "pages": [
+        {
+          "end": 830.005,
+          "reason": "end_of_video",
+          "selected": 828.053
+        }
+      ],
+      "probes": []
+    },
+    "r2-raw2": {
+      "pages": [
+        {
+          "end": 830.005,
+          "reason": "end_of_video",
+          "selected": 823.048
+        }
+      ],
+      "probes": []
+    }
+  }
+}

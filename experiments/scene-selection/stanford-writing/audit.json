@@ -1,0 +1,82 @@
+{
+  "model": {
+    "path": "/home/hwoo/EasyLecture/models/segmentation/yolo26n-seg.pt",
+    "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f"
+  },
+  "conditions": {
+    "candidate_limit": 8,
+    "selection": "OpenCV content-equivalent candidates only",
+    "measurement": "person mask fraction inside configured board ROI",
+    "caveat": "person presence is not proof of writing occlusion; manual scene labels required; no miss/duplicate rate without annotated timeline"
+  },
+  "cases": [
+    {
+      "record": "experiments/external-boards/stanford-writing-record",
+      "page_id": "stanford-writing-record-00-p00000",
+      "start": 4.004,
+      "end": 15,
+      "selected_frame_id": "f000027",
+      "proposed_frame_id": "f000027",
+      "candidates": [
+        {
+          "frame_id": "f000027",
+          "time": 13.5135,
+          "person_roi_fraction": 0.2074609375
+        }
+      ],
+      "verification": {
+        "selected_frame_id": "f000027",
+        "status": "review_required",
+        "reason": "no_clear_content_equivalent_scene",
+        "replaced": false,
+        "candidates": [
+          {
+            "frame_id": "f000027",
+            "person_roi_fraction": 0.2074609375,
+            "equivalent": true,
+            "clear": false
+          }
+        ],
+        "threshold": 0.01
+      },
+      "human_label": null,
+      "missed_scene_label": null,
+      "duplicate_scene_label": null,
+      "review_image": "stanford-writing-record-stanford-writing-record-00-p00000.jpg"
+    },
+    {
+      "record": "experiments/external-boards/stanford-writing-record",
+      "page_id": "stanford-writing-record-01-p00000",
+      "start": 20.02,
+      "end": 27.5,
+      "selected_frame_id": "f000051",
+      "proposed_frame_id": "f000051",
+      "candidates": [
+        {
+          "frame_id": "f000051",
+          "time": 25.5255,
+          "person_roi_fraction": 0.18668836805555555
+        }
+      ],
+      "verification": {
+        "selected_frame_id": "f000051",
+        "status": "review_required",
+        "reason": "no_clear_content_equivalent_scene",
+        "replaced": false,
+        "candidates": [
+          {
+            "frame_id": "f000051",
+            "person_roi_fraction": 0.18668836805555555,
+            "equivalent": true,
+            "clear": false
+          }
+        ],
+        "threshold": 0.01
+      },
+      "human_label": null,
+      "missed_scene_label": null,
+      "duplicate_scene_label": null,
+      "review_image": "stanford-writing-record-stanford-writing-record-01-p00000.jpg"
+    }
+  ]
+}

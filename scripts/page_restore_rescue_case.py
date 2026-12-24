@@ -8,10 +8,10 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]),str(Path(__file__).resolve().parent)]
-from lecture2doc.storage import read,write
-from lecture2doc.vision import Config
-from lecture2doc.page_restore import restore_page
-from lecture2doc.reconstruct import scene_context
+from easylecture.storage import read,write
+from easylecture.vision import Config
+from easylecture.page_restore import restore_page
+from easylecture.reconstruct import scene_context
 from accessmath_run import hardlink_or_copy
 from accessmath_evaluate import annotations,predicted_ink,score
 src=Path('experiments/board-pages/lecture01');root=Path('experiments/page-restoration/actual-source-rescue');root.mkdir(parents=True,exist_ok=True)

@@ -85,7 +85,7 @@ B는 먼저 좋은 원본을 유지합니다. 합성이 필요하면 같은 상�
 
 ## 코드·재현·검증
 
-주요 변경은 [vision.py](../lecture2doc/vision.py)의 조명/가림·유형·후보 순위·상태 경계·배경 이동 검증, [reconstruct.py](../lecture2doc/reconstruct.py)의 원본 우선/관측 일치/출처 및 거부 정책입니다. [pipeline.py](../lecture2doc/pipeline.py)는 후보 대안 저장과 상태별 복원 체크포인트만 확장했습니다. 파이프라인 전체를 재작성하거나 새 신경망·의존성을 추가하지 않았습니다. CPU 실행이며 Intel 268V의 속도를 실측한 것은 아닙니다.
+주요 변경은 [vision.py](../easylecture/vision.py)의 조명/가림·유형·후보 순위·상태 경계·배경 이동 검증, [reconstruct.py](../easylecture/reconstruct.py)의 원본 우선/관측 일치/출처 및 거부 정책입니다. [pipeline.py](../easylecture/pipeline.py)는 후보 대안 저장과 상태별 복원 체크포인트만 확장했습니다. 파이프라인 전체를 재작성하거나 새 신경망·의존성을 추가하지 않았습니다. CPU 실행이며 Intel 268V의 속도를 실측한 것은 아닙니다.
 
 ```bash
 source .venv/bin/activate

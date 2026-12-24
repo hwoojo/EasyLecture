@@ -1,0 +1,168 @@
+{
+  "identity": {
+    "onnx_sha256": "8c5f147194ecd98cbb244846e2aeca6ccb9595ae90f6ba9594553504dadc045b",
+    "tensorrt": "8.5.2.2",
+    "precision": "fp16-enabled",
+    "gpu": {
+      "compute_capability": "8.7",
+      "cuda_runtime": 11040
+    },
+    "backend": "tensorrt",
+    "device": "cuda:0",
+    "engine_sha256": "d27b9c47daa2cde76dd84621908464eb0ae343ef7eb9ae3d0d068fc0a1aa16b5",
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ]
+  },
+  "cpu_provider": [
+    "CPUExecutionProvider"
+  ],
+  "conditions": {
+    "repeats": 15,
+    "cpu_threads": 4,
+    "warmup": 5,
+    "model_input": "1x3x640x640",
+    "cpu": "ONNX Runtime FP32",
+    "gpu": "TensorRT FP16 enabled",
+    "model_timing": "CPU run versus GPU execution plus memory copies",
+    "service_timing": "lossless PNG encoding, HTTP, preprocessing, GPU, postprocessing",
+    "hardware": "Jetson Orin NX 16GB",
+    "host_l4t": "35.5.0",
+    "jetpack": "5.1.3",
+    "power_mode": "MAXN (existing setting)",
+    "cpu_ort": "1.32.0",
+    "input_images": "3 public TIB Stanford frames from media 15011, sampled repeatedly",
+    "source_url": "https://av.tib.eu/media/15011",
+    "source_clip_sha256": "fd8f21cb19447f6caf5d27422988a41b50097ab152d7a6e7d9d838bacd150e4d",
+    "note": "Model parity and inference timings; whole-video processing was measured separately"
+  },
+  "median_cpu_model_ms": 128.06607599486597,
+  "median_gpu_model_ms": 23.57931699953042,
+  "median_gpu_service_ms": 50.07269699126482,
+  "minimum_mask_iou": 0.9962291366165259,
+  "rows": [
+    {
+      "image": "f000008.png",
+      "cpu_model_ms": 127.83695000689477,
+      "gpu_model_with_transfers_ms": 23.44987401738763,
+      "gpu_service_roundtrip_ms": 53.786973003298044,
+      "mask_iou": 0.9998314909679159,
+      "foreground_pixels": 29669
+    },
+    {
+      "image": "f000027.png",
+      "cpu_model_ms": 131.1878869892098,
+      "gpu_model_with_transfers_ms": 23.70188001077622,
+      "gpu_service_roundtrip_ms": 50.2434530062601,
+      "mask_iou": 0.9962291366165259,
+      "foreground_pixels": 48521
+    },
+    {
+      "image": "f000051.png",
+      "cpu_model_ms": 129.5032979978714,
+      "gpu_model_with_transfers_ms": 23.994624993065372,
+      "gpu_service_roundtrip_ms": 51.45113400067203,
+      "mask_iou": 0.9994686626469841,
+      "foreground_pixels": 43275
+    },
+    {
+      "image": "f000008.png",
+      "cpu_model_ms": 129.2804120166693,
+      "gpu_model_with_transfers_ms": 24.040033982601017,
+      "gpu_service_roundtrip_ms": 48.87698500533588,
+      "mask_iou": 0.9998314909679159,
+      "foreground_pixels": 29669
+    },
+    {
+      "image": "f000027.png",
+      "cpu_model_ms": 129.01880600838922,
+      "gpu_model_with_transfers_ms": 23.631254996871576,
+      "gpu_service_roundtrip_ms": 49.55044400412589,
+      "mask_iou": 0.9962291366165259,
+      "foreground_pixels": 48521
+    },
+    {
+      "image": "f000051.png",
+      "cpu_model_ms": 128.2439369824715,
+      "gpu_model_with_transfers_ms": 23.42996999504976,
+      "gpu_service_roundtrip_ms": 50.07269699126482,
+      "mask_iou": 0.9994686626469841,
+      "foreground_pixels": 43275
+    },
+    {
+      "image": "f000008.png",
+      "cpu_model_ms": 128.06607599486597,
+      "gpu_model_with_transfers_ms": 23.527764016762376,
+      "gpu_service_roundtrip_ms": 49.04902199632488,
+      "mask_iou": 0.9998314909679159,
+      "foreground_pixels": 29669
+    },
+    {
+      "image": "f000027.png",
+      "cpu_model_ms": 127.93288900866173,
+      "gpu_model_with_transfers_ms": 24.01392100728117,
+      "gpu_service_roundtrip_ms": 50.54960600682534,
+      "mask_iou": 0.9962291366165259,
+      "foreground_pixels": 48521
+    },
+    {
+      "image": "f000051.png",
+      "cpu_model_ms": 128.41498100897297,
+      "gpu_model_with_transfers_ms": 24.01670499239117,
+      "gpu_service_roundtrip_ms": 50.84433400770649,
+      "mask_iou": 0.9994686626469841,
+      "foreground_pixels": 43275
+    },
+    {
+      "image": "f000008.png",
+      "cpu_model_ms": 127.81304499367252,
+      "gpu_model_with_transfers_ms": 23.57931699953042,
+      "gpu_service_roundtrip_ms": 48.35857101716101,
+      "mask_iou": 0.9998314909679159,
+      "foreground_pixels": 29669
+    },
+    {
+      "image": "f000027.png",
+      "cpu_model_ms": 127.98482598736882,
+      "gpu_model_with_transfers_ms": 23.291566001717,
+      "gpu_service_roundtrip_ms": 49.48183300439268,
+      "mask_iou": 0.9962291366165259,
+      "foreground_pixels": 48521
+    },
+    {
+      "image": "f000051.png",
+      "cpu_model_ms": 127.72347498685122,
+      "gpu_model_with_transfers_ms": 23.4949309960939,
+      "gpu_service_roundtrip_ms": 50.09711399907246,
+      "mask_iou": 0.9994686626469841,
+      "foreground_pixels": 43275
+    },
+    {
+      "image": "f000008.png",
+      "cpu_model_ms": 127.59588798508048,
+      "gpu_model_with_transfers_ms": 23.581078014103696,
+      "gpu_service_roundtrip_ms": 48.41322900028899,
+      "mask_iou": 0.9998314909679159,
+      "foreground_pixels": 29669
+    },
+    {
+      "image": "f000027.png",
+      "cpu_model_ms": 127.82834100653417,
+      "gpu_model_with_transfers_ms": 23.493332002544776,
+      "gpu_service_roundtrip_ms": 49.259650986641645,
+      "mask_iou": 0.9962291366165259,
+      "foreground_pixels": 48521
+    },
+    {
+      "image": "f000051.png",
+      "cpu_model_ms": 128.40013302047737,
+      "gpu_model_with_transfers_ms": 23.50945898797363,
+      "gpu_service_roundtrip_ms": 50.46208298881538,
+      "mask_iou": 0.9994686626469841,
+      "foreground_pixels": 43275
+    }
+  ]
+}

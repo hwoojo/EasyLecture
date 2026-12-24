@@ -1,0 +1,94 @@
+{
+  "person": null,
+  "ink": "lecturenet",
+  "person_stage": null,
+  "checkpoints": {
+    "person": null,
+    "ink": {
+      "adapter": "LectureNet",
+      "file": "lecturenet_v34.dat",
+      "sha256": "d3721339db6cc2d2de2a29816bfcaca38f2d4c4bc8a1eb75a7402a194604b144"
+    }
+  },
+  "seconds": 17.20509522199427,
+  "cases": [
+    {
+      "lecture": "stanford-writing-record",
+      "case": 0,
+      "start": 4,
+      "end": 15,
+      "pages": 1,
+      "directory": "stanford-writing-record-00",
+      "status": "original",
+      "reason": "no_repeatedly_observed_hidden_writing",
+      "selected": 14.014,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.7159331607437044,
+          "recall": 0.8558385391638635,
+          "f1": 0.7796592729922446,
+          "gt_pixels": 6243,
+          "predicted_pixels": 8498,
+          "gt_components_area_ge_10": 20,
+          "component_coverage_at_80pct": 0.8
+        },
+        "B": {
+          "precision": 0.7159331607437044,
+          "recall": 0.8558385391638635,
+          "f1": 0.7796592729922446,
+          "gt_pixels": 6243,
+          "predicted_pixels": 8498,
+          "gt_components_area_ge_10": 20,
+          "component_coverage_at_80pct": 0.8
+        }
+      }
+    },
+    {
+      "lecture": "stanford-writing-record",
+      "case": 1,
+      "start": 20,
+      "end": 27.5,
+      "pages": 1,
+      "directory": "stanford-writing-record-01",
+      "status": "original",
+      "reason": "no_safe_hidden_writing_gain",
+      "selected": 26.026,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.20319812792511702,
+          "recall": 0.1979817395482941,
+          "f1": 0.200556020385234,
+          "gt_pixels": 6243,
+          "predicted_pixels": 7692,
+          "gt_components_area_ge_10": 20,
+          "component_coverage_at_80pct": 0.15
+        },
+        "B": {
+          "precision": 0.20319812792511702,
+          "recall": 0.1979817395482941,
+          "f1": 0.200556020385234,
+          "gt_pixels": 6243,
+          "predicted_pixels": 7692,
+          "gt_components_area_ge_10": 20,
+          "component_coverage_at_80pct": 0.15
+        }
+      }
+    }
+  ],
+  "averages": {
+    "A": {
+      "recall": 0.5269101393560788,
+      "precision": 0.4595656443344107,
+      "f1": 0.4901076466887393
+    },
+    "B": {
+      "recall": 0.5269101393560788,
+      "precision": 0.4595656443344107,
+      "f1": 0.4901076466887393
+    }
+  },
+  "model_calls": 37,
+  "mean_model_ms": 385.98103389203726
+}

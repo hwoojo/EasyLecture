@@ -1,0 +1,30 @@
+{
+  "person": null,
+  "ink": "lecturenet",
+  "person_stage": null,
+  "checkpoints": {
+    "person": null,
+    "ink": {
+      "adapter": "LectureNet",
+      "file": "lecturenet_v34.dat",
+      "sha256": "d3721339db6cc2d2de2a29816bfcaca38f2d4c4bc8a1eb75a7402a194604b144"
+    }
+  },
+  "seconds": 5.035114212005283,
+  "cases": [
+    {
+      "lecture": "stanford-record",
+      "case": 0,
+      "start": 0,
+      "end": 6,
+      "pages": 1,
+      "directory": "stanford-record-00",
+      "expected_empty": true,
+      "status": "unexpected_page",
+      "selected": 4.5045
+    }
+  ],
+  "averages": {},
+  "model_calls": 12,
+  "mean_model_ms": 377.04968224958674
+}

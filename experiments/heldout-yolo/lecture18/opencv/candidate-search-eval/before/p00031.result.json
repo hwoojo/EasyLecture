@@ -1,0 +1,56 @@
+{
+  "id": "pr00031",
+  "board_page_id": "p00031",
+  "status": "partial",
+  "image": "candidate-search-eval/before/p00031.scene.png",
+  "source_frame_ids": [
+    "f000950",
+    "f000951",
+    "f000949",
+    "f000952",
+    "f000948",
+    "f000947",
+    "f000946",
+    "f000945",
+    "f000944",
+    "f000943",
+    "f000942",
+    "f000941",
+    "f000940",
+    "f000939",
+    "f000954"
+  ],
+  "provenance": "candidate-search-eval/before/p00031.scene-provenance.json",
+  "diagnostics": [
+    "candidate-search-eval/before/p00031.unknown.png"
+  ],
+  "retained_source_image": "candidate-search-eval/before/p00031.retained.png",
+  "artifacts": [
+    "candidate-search-eval/before/p00031.scene-sources.npz",
+    "candidate-search-eval/before/p00031.retained.png"
+  ],
+  "reason": "person_occlusion_unresolved",
+  "scene_recovery_status": "partial",
+  "selected_scene_id": "f000950",
+  "verification_status": "review_required",
+  "verification": {
+    "stage": "after_opencv_selection",
+    "selected_person_board_pixels": 16150,
+    "selected_passed": false,
+    "attempted_frames": 20,
+    "candidate_limit": 20,
+    "unresolved": true,
+    "rule": "person overlap with inferred board region requires equivalent-frame search, then witnessed composition"
+  },
+  "quality_flags": [
+    "incomplete_board_person_occlusion"
+  ],
+  "linked_page_ids": [
+    "p00032"
+  ],
+  "composed_regions": 109,
+  "coverage": 0.9710635460938352,
+  "coverage_basis": "configured_board_roi_observed_fraction",
+  "lost_visible_ink_pixels": 0,
+  "evaluation_seconds": 1.9179086180010927
+}

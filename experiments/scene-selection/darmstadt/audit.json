@@ -1,0 +1,327 @@
+{
+  "model": {
+    "path": "/home/hwoo/EasyLecture/models/segmentation/yolo26n-seg.pt",
+    "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f"
+  },
+  "conditions": {
+    "candidate_limit": 8,
+    "selection": "OpenCV content-equivalent candidates only",
+    "measurement": "person mask fraction inside configured board ROI",
+    "caveat": "person presence is not proof of writing occlusion; manual scene labels required; no miss/duplicate rate without annotated timeline"
+  },
+  "cases": [
+    {
+      "record": "experiments/darmstadt-audit/physics-fast",
+      "page_id": "p00000",
+      "start": 0.0,
+      "end": 34.0,
+      "selected_frame_id": "f000038",
+      "proposed_frame_id": "f000038",
+      "candidates": [
+        {
+          "frame_id": "f000038",
+          "time": 19.76,
+          "person_roi_fraction": 0.003201377808170605
+        }
+      ],
+      "verification": {
+        "selected_frame_id": "f000038",
+        "status": "verified",
+        "reason": "low_person_presence_in_board_roi",
+        "replaced": false,
+        "candidates": [
+          {
+            "frame_id": "f000038",
+            "person_roi_fraction": 0.003201377808170605,
+            "equivalent": true,
+            "clear": true
+          }
+        ],
+        "threshold": 0.01
+      },
+      "human_label": null,
+      "missed_scene_label": null,
+      "duplicate_scene_label": null,
+      "review_image": "physics-fast-p00000.jpg"
+    },
+    {
+      "record": "experiments/darmstadt-audit/erase-fast",
+      "page_id": "p00000",
+      "start": 0.0,
+      "end": 17.5175,
+      "selected_frame_id": "f000029",
+      "proposed_frame_id": "f000020",
+      "candidates": [
+        {
+          "frame_id": "f000029",
+          "time": 14.5145,
+          "person_roi_fraction": 0.004836033950617284
+        },
+        {
+          "frame_id": "f000020",
+          "time": 10.01,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000018",
+          "time": 9.009,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000017",
+          "time": 8.5085,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000019",
+          "time": 9.5095,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000028",
+          "time": 14.014,
+          "person_roi_fraction": 0.006929012345679012
+        },
+        {
+          "frame_id": "f000030",
+          "time": 15.015,
+          "person_roi_fraction": 0.00730324074074074
+        },
+        {
+          "frame_id": "f000031",
+          "time": 15.5155,
+          "person_roi_fraction": 0.018323688271604938
+        }
+      ],
+      "verification": {
+        "selected_frame_id": "f000029",
+        "status": "verified",
+        "reason": "low_person_presence_in_board_roi",
+        "replaced": false,
+        "candidates": [
+          {
+            "frame_id": "f000029",
+            "person_roi_fraction": 0.004836033950617284,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000020",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000018",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000017",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000019",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000028",
+            "person_roi_fraction": 0.006929012345679012,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000030",
+            "person_roi_fraction": 0.00730324074074074,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000031",
+            "person_roi_fraction": 0.018323688271604938,
+            "equivalent": true,
+            "clear": false
+          }
+        ],
+        "threshold": 0.01
+      },
+      "human_label": null,
+      "missed_scene_label": null,
+      "duplicate_scene_label": null,
+      "review_image": "erase-fast-p00000.jpg"
+    },
+    {
+      "record": "experiments/darmstadt-audit/erase-fast",
+      "page_id": "p00001",
+      "start": 17.5175,
+      "end": 38.00463333333333,
+      "selected_frame_id": "f000075",
+      "proposed_frame_id": "f000075",
+      "candidates": [
+        {
+          "frame_id": "f000075",
+          "time": 37.5375,
+          "person_roi_fraction": 0.0
+        }
+      ],
+      "verification": {
+        "selected_frame_id": "f000075",
+        "status": "verified",
+        "reason": "low_person_presence_in_board_roi",
+        "replaced": false,
+        "candidates": [
+          {
+            "frame_id": "f000075",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          }
+        ],
+        "threshold": 0.01
+      },
+      "human_label": null,
+      "missed_scene_label": null,
+      "duplicate_scene_label": null,
+      "review_image": "erase-fast-p00001.jpg"
+    },
+    {
+      "record": "experiments/darmstadt-audit/digital-fast",
+      "page_id": "p00000",
+      "start": 0.0,
+      "end": 27.04,
+      "selected_frame_id": "f000051",
+      "proposed_frame_id": "f000051",
+      "candidates": [
+        {
+          "frame_id": "f000051",
+          "time": 26.52,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000050",
+          "time": 26.0,
+          "person_roi_fraction": 0.0
+        }
+      ],
+      "verification": {
+        "selected_frame_id": "f000051",
+        "status": "verified",
+        "reason": "low_person_presence_in_board_roi",
+        "replaced": false,
+        "candidates": [
+          {
+            "frame_id": "f000051",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000050",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          }
+        ],
+        "threshold": 0.01
+      },
+      "human_label": null,
+      "missed_scene_label": null,
+      "duplicate_scene_label": null,
+      "review_image": "digital-fast-p00000.jpg"
+    },
+    {
+      "record": "experiments/darmstadt-audit/digital-fast",
+      "page_id": "p00001",
+      "start": 27.04,
+      "end": 33.96,
+      "selected_frame_id": "f000061",
+      "proposed_frame_id": "f000061",
+      "candidates": [
+        {
+          "frame_id": "f000061",
+          "time": 31.72,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000064",
+          "time": 33.28,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000065",
+          "time": 33.8,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000063",
+          "time": 32.76,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000062",
+          "time": 32.24,
+          "person_roi_fraction": 0.0
+        },
+        {
+          "frame_id": "f000060",
+          "time": 31.2,
+          "person_roi_fraction": 0.0
+        }
+      ],
+      "verification": {
+        "selected_frame_id": "f000061",
+        "status": "verified",
+        "reason": "low_person_presence_in_board_roi",
+        "replaced": false,
+        "candidates": [
+          {
+            "frame_id": "f000061",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000064",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000065",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000063",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000062",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          },
+          {
+            "frame_id": "f000060",
+            "person_roi_fraction": 0.0,
+            "equivalent": true,
+            "clear": true
+          }
+        ],
+        "threshold": 0.01
+      },
+      "human_label": null,
+      "missed_scene_label": null,
+      "duplicate_scene_label": null,
+      "review_image": "digital-fast-p00001.jpg"
+    }
+  ]
+}

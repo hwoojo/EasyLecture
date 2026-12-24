@@ -1,0 +1,766 @@
+{
+  "conditions": {
+    "code_commit": "2ee108e",
+    "evaluation": "paired normal process entry point; OCR and diagnostic intermediate reconstruction disabled",
+    "sample_seconds": 0.5,
+    "analysis_width": 640,
+    "model": "YOLO26n-seg",
+    "model_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+    "device": "local CPU",
+    "machine": "x86_64",
+    "ultralytics": "8.4.197",
+    "review": "assistant visual inspection; no independent adjudicator",
+    "timing": "single run CPU observations; erase YOLO resumed cached stages, excluded from latency comparison",
+    "cpu": "Intel Core Ultra 7 268V",
+    "yolo_threads": 4
+  },
+  "cases": [
+    {
+      "name": "physics",
+      "comparison_image": "physics-comparison.jpg",
+      "timeline_image": "physics-timeline.jpg",
+      "runs": {
+        "opencv": {
+          "elapsed_seconds": 5.005,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.011,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.485,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 3.097,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 0.301,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 1.103,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000038",
+              "selected_time": 19.76,
+              "interval": [
+                0.0,
+                34.0
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": null,
+              "reason": "observed_hidden_writing_recovered",
+              "output_image": "experiments/scene-utility/physics/opencv/cache/page-restoration/2b6ea845a5bbd79be24f/p00000.png",
+              "selected_image": "experiments/scene-utility/physics/opencv/cache/decode/776451487a3eae80ca42/frame-000038.png"
+            }
+          ]
+        },
+        "yolo": {
+          "elapsed_seconds": 11.536,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.005,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.524,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 3.084,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 4.292,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 3.623,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000038",
+              "selected_time": 19.76,
+              "interval": [
+                0.0,
+                34.0
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "partial",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/physics/yolo/cache/page-restoration/2caae9afe6ffa3aa48b4/p00000.scene.png",
+              "selected_image": "experiments/scene-utility/physics/yolo/cache/decode/776451487a3eae80ca42/frame-000038.png"
+            }
+          ]
+        }
+      },
+      "source_sha256": "51fd05658cead3fb76f2497af8cb9b19bb7bfb3463caf8e87d094480cce99602",
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "blackboard",
+        "roi": [
+          0.02,
+          0.01,
+          0.96,
+          0.89
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "duration_seconds": 34.0,
+      "selected_frames_equal": true
+    },
+    {
+      "name": "erase",
+      "comparison_image": "erase-comparison.jpg",
+      "timeline_image": "erase-timeline.jpg",
+      "runs": {
+        "opencv": {
+          "elapsed_seconds": 5.597,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.009,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.747,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 4.356,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 0.383,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 0.095,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000029",
+              "selected_time": 14.5145,
+              "interval": [
+                0.0,
+                17.5175
+              ],
+              "result_status": "original",
+              "scene_recovery_status": null,
+              "reason": "clear_original_sufficient",
+              "output_image": "experiments/scene-utility/erase/opencv/cache/decode/3e65bc707ee6755646aa/frame-000029.png",
+              "selected_image": "experiments/scene-utility/erase/opencv/cache/decode/3e65bc707ee6755646aa/frame-000029.png"
+            },
+            {
+              "id": "p00001",
+              "selected_frame": "f000075",
+              "selected_time": 37.5375,
+              "interval": [
+                17.5175,
+                38.00463333333333
+              ],
+              "result_status": "original",
+              "scene_recovery_status": null,
+              "reason": "no_substantial_board_occluder",
+              "output_image": "experiments/scene-utility/erase/opencv/cache/decode/3e65bc707ee6755646aa/frame-000075.png",
+              "selected_image": "experiments/scene-utility/erase/opencv/cache/decode/3e65bc707ee6755646aa/frame-000075.png"
+            }
+          ]
+        },
+        "yolo": {
+          "elapsed_seconds": 30.28,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.02,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": true
+            },
+            "analysis": {
+              "elapsed_seconds": 0.001,
+              "cache_hit": true
+            },
+            "pages": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": true
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 30.251,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000029",
+              "selected_time": 14.5145,
+              "interval": [
+                0.0,
+                17.5175
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "partial",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/erase/yolo/cache/page-restoration/ef5ffe39b8a22de9a6a4/p00000.scene.png",
+              "selected_image": "experiments/scene-utility/erase/yolo/cache/decode/3e65bc707ee6755646aa/frame-000029.png"
+            },
+            {
+              "id": "p00001",
+              "selected_frame": "f000075",
+              "selected_time": 37.5375,
+              "interval": [
+                17.5175,
+                38.00463333333333
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "partial",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/erase/yolo/cache/page-restoration/ef5ffe39b8a22de9a6a4/p00001.scene.png",
+              "selected_image": "experiments/scene-utility/erase/yolo/cache/decode/3e65bc707ee6755646aa/frame-000075.png"
+            }
+          ]
+        }
+      },
+      "source_sha256": "15804ed647037f93dee53f9814342a996d4a3eb6668c407b1d51fb738ca68e8e",
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "whiteboard",
+        "roi": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "duration_seconds": 38.00463333333333,
+      "selected_frames_equal": true
+    },
+    {
+      "name": "digital",
+      "comparison_image": "digital-comparison.jpg",
+      "timeline_image": "digital-timeline.jpg",
+      "runs": {
+        "opencv": {
+          "elapsed_seconds": 3.677,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.005,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.233,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 3.095,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 0.295,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 0.041,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000061",
+              "selected_time": 31.72,
+              "interval": [
+                0.0,
+                33.96
+              ],
+              "result_status": "original",
+              "scene_recovery_status": null,
+              "reason": "clear_original_sufficient",
+              "output_image": "experiments/scene-utility/digital/opencv/cache/decode/41df7b69b36ba0d99f54/frame-000061.png",
+              "selected_image": "experiments/scene-utility/digital/opencv/cache/decode/41df7b69b36ba0d99f54/frame-000061.png"
+            }
+          ]
+        },
+        "yolo": {
+          "elapsed_seconds": 11.046,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.005,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.266,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 3.346,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 3.446,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 3.975,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000061",
+              "selected_time": 31.72,
+              "interval": [
+                0.0,
+                33.96
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "unresolved",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/digital/yolo/cache/page-restoration/17824db13a0ff9d4d805/p00000.scene.png",
+              "selected_image": "experiments/scene-utility/digital/yolo/cache/decode/41df7b69b36ba0d99f54/frame-000061.png"
+            }
+          ]
+        }
+      },
+      "source_sha256": "a1eb847b3b9f54a439b771cf64ffd04ce0a8d44642bada4445d24c0bf646d806",
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "whiteboard",
+        "roi": [
+          0.02,
+          0.08,
+          0.92,
+          0.9
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "duration_seconds": 33.96,
+      "selected_frames_equal": true
+    },
+    {
+      "name": "stanford",
+      "comparison_image": "stanford-comparison.jpg",
+      "timeline_image": "stanford-timeline.jpg",
+      "runs": {
+        "opencv": {
+          "elapsed_seconds": 5.68,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.006,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.467,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 3.834,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 0.471,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 0.892,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000007",
+              "selected_time": 3.5035,
+              "interval": [
+                0.0,
+                4.5045
+              ],
+              "result_status": "original",
+              "scene_recovery_status": null,
+              "reason": "hidden_writing_not_preserved",
+              "output_image": "experiments/scene-utility/stanford/opencv/cache/decode/c468b70f205239d1e1b4/frame-000007.png",
+              "selected_image": "experiments/scene-utility/stanford/opencv/cache/decode/c468b70f205239d1e1b4/frame-000007.png"
+            },
+            {
+              "id": "p00001",
+              "selected_frame": "f000017",
+              "selected_time": 8.5085,
+              "interval": [
+                4.5045,
+                11.5115
+              ],
+              "result_status": "original",
+              "scene_recovery_status": null,
+              "reason": "unsafe_terminal_state",
+              "output_image": "experiments/scene-utility/stanford/opencv/cache/decode/c468b70f205239d1e1b4/frame-000017.png",
+              "selected_image": "experiments/scene-utility/stanford/opencv/cache/decode/c468b70f205239d1e1b4/frame-000017.png"
+            },
+            {
+              "id": "p00002",
+              "selected_frame": "f000052",
+              "selected_time": 26.026,
+              "interval": [
+                11.5115,
+                27.994633333333333
+              ],
+              "result_status": "original",
+              "scene_recovery_status": null,
+              "reason": "no_safe_hidden_writing_gain",
+              "output_image": "experiments/scene-utility/stanford/opencv/cache/decode/c468b70f205239d1e1b4/frame-000052.png",
+              "selected_image": "experiments/scene-utility/stanford/opencv/cache/decode/c468b70f205239d1e1b4/frame-000052.png"
+            }
+          ]
+        },
+        "yolo": {
+          "elapsed_seconds": 8.625,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.004,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.483,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 3.936,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 3.592,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 0.6,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000007",
+              "selected_time": 3.5035,
+              "interval": [
+                0.0,
+                4.5045
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "unresolved",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/stanford/yolo/cache/page-restoration/1459ae4641a3d9b06c49/p00000.scene.png",
+              "selected_image": "experiments/scene-utility/stanford/yolo/cache/decode/c468b70f205239d1e1b4/frame-000007.png"
+            },
+            {
+              "id": "p00001",
+              "selected_frame": "f000017",
+              "selected_time": 8.5085,
+              "interval": [
+                4.5045,
+                11.5115
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "unresolved",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/stanford/yolo/cache/page-restoration/1459ae4641a3d9b06c49/p00001.scene.png",
+              "selected_image": "experiments/scene-utility/stanford/yolo/cache/decode/c468b70f205239d1e1b4/frame-000017.png"
+            },
+            {
+              "id": "p00002",
+              "selected_frame": "f000052",
+              "selected_time": 26.026,
+              "interval": [
+                11.5115,
+                27.994633333333333
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "partial",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/stanford/yolo/cache/page-restoration/1459ae4641a3d9b06c49/p00002.scene.png",
+              "selected_image": "experiments/scene-utility/stanford/yolo/cache/decode/c468b70f205239d1e1b4/frame-000052.png"
+            }
+          ]
+        }
+      },
+      "source_sha256": "fd8f21cb19447f6caf5d27422988a41b50097ab152d7a6e7d9d838bacd150e4d",
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "whiteboard",
+        "roi": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "duration_seconds": 27.994633333333333,
+      "selected_frames_equal": true
+    },
+    {
+      "name": "empty",
+      "comparison_image": "empty-comparison.jpg",
+      "timeline_image": "empty-timeline.jpg",
+      "runs": {
+        "opencv": {
+          "elapsed_seconds": 8.575,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.019,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.581,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 4.0,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 0.309,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 3.658,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000005",
+              "selected_time": 2.5025,
+              "interval": [
+                0.0,
+                4.004
+              ],
+              "result_status": "original",
+              "scene_recovery_status": null,
+              "reason": "hidden_writing_not_preserved",
+              "output_image": "experiments/scene-utility/empty/opencv/cache/decode/16e51d446351bcab460b/frame-000005.png",
+              "selected_image": "experiments/scene-utility/empty/opencv/cache/decode/16e51d446351bcab460b/frame-000005.png"
+            },
+            {
+              "id": "p00001",
+              "selected_frame": "f000061",
+              "selected_time": 30.5305,
+              "interval": [
+                4.004,
+                35.00163333333333
+              ],
+              "result_status": "original",
+              "scene_recovery_status": null,
+              "reason": "insufficient_compatible_observations",
+              "output_image": "experiments/scene-utility/empty/opencv/cache/decode/16e51d446351bcab460b/frame-000061.png",
+              "selected_image": "experiments/scene-utility/empty/opencv/cache/decode/16e51d446351bcab460b/frame-000061.png"
+            }
+          ]
+        },
+        "yolo": {
+          "elapsed_seconds": 10.068,
+          "timings": {
+            "input": {
+              "elapsed_seconds": 0.004,
+              "cache_hit": false
+            },
+            "decode": {
+              "elapsed_seconds": 0.568,
+              "cache_hit": false
+            },
+            "analysis": {
+              "elapsed_seconds": 4.181,
+              "cache_hit": false
+            },
+            "pages": {
+              "elapsed_seconds": 4.832,
+              "cache_hit": false
+            },
+            "transcript": {
+              "elapsed_seconds": 0.0,
+              "status": "skipped"
+            },
+            "reconstruction": {
+              "elapsed_seconds": 0.0,
+              "cache_hit": false,
+              "status": "skipped"
+            },
+            "page-restoration": {
+              "elapsed_seconds": 0.473,
+              "cache_hit": false
+            }
+          },
+          "pages": [
+            {
+              "id": "p00000",
+              "selected_frame": "f000005",
+              "selected_time": 2.5025,
+              "interval": [
+                0.0,
+                4.004
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "unresolved",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/empty/yolo/cache/page-restoration/c505b072b7aa4a47475a/p00000.scene.png",
+              "selected_image": "experiments/scene-utility/empty/yolo/cache/decode/16e51d446351bcab460b/frame-000005.png"
+            },
+            {
+              "id": "p00001",
+              "selected_frame": "f000061",
+              "selected_time": 30.5305,
+              "interval": [
+                4.004,
+                35.00163333333333
+              ],
+              "result_status": "partial",
+              "scene_recovery_status": "unresolved",
+              "reason": "unobserved_regions_marked",
+              "output_image": "experiments/scene-utility/empty/yolo/cache/page-restoration/c505b072b7aa4a47475a/p00001.scene.png",
+              "selected_image": "experiments/scene-utility/empty/yolo/cache/decode/16e51d446351bcab460b/frame-000061.png"
+            }
+          ]
+        }
+      },
+      "source_sha256": "0533412df61b56609dbae2eeda1dffdc90dc644aa922bd46db1d9895fe9edda1",
+      "config": {
+        "sample_seconds": 0.5,
+        "analysis_width": 640,
+        "board": "whiteboard",
+        "roi": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "confirm": 2,
+        "change_pixels": 35,
+        "change_fraction": 0.001,
+        "cut_fraction": 0.65,
+        "tile_size": 32,
+        "reconstruction": true
+      },
+      "duration_seconds": 35.00163333333333,
+      "selected_frames_equal": true
+    }
+  ]
+}

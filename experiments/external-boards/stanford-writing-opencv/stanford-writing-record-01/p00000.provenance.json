@@ -1,0 +1,192 @@
+{
+  "coordinate_system": "full_frame_pixels",
+  "width": 640,
+  "height": 360,
+  "roi": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "base_source_frame_id": "f000051",
+  "patches": [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 4,
+      "height": 4,
+      "source_frame_id": "f000052",
+      "witness_frame_id": "f000050",
+      "source_box": [
+        0,
+        0,
+        4,
+        4
+      ]
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "width": 4,
+      "height": 4,
+      "source_frame_id": "f000052",
+      "witness_frame_id": "f000050",
+      "source_box": [
+        4,
+        0,
+        8,
+        4
+      ]
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "width": 4,
+      "height": 4,
+      "source_frame_id": "f000052",
+      "witness_frame_id": "f000050",
+      "source_box": [
+        8,
+        0,
+        12,
+        4
+      ]
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "width": 2,
+      "height": 1,
+      "source_frame_id": "f000052",
+      "witness_frame_id": "f000050",
+      "source_box": [
+        12,
+        0,
+        14,
+        1
+      ]
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "width": 3,
+      "height": 3,
+      "source_frame_id": "f000052",
+      "witness_frame_id": "f000050",
+      "source_box": [
+        12,
+        1,
+        15,
+        4
+      ]
+    }
+  ],
+  "source_policy": {
+    "rule": "same accumulated page with terminal-target checks, no erasure boundary, mutually compatible writing. Without terminal target: same microstate and within 12 seconds.",
+    "barrier_origin": "accumulated_page",
+    "temporal_absence_evidence": "stanford-writing-record-01/p00000.evidence.npz",
+    "terminal_target_used": true,
+    "terminal_target": "stanford-writing-record-01/p00000.target.png",
+    "erasure_barriers": [],
+    "microstate_id": "interval",
+    "candidate_frame_ids": [
+      "f000051",
+      "f000052",
+      "f000050",
+      "f000053",
+      "f000049",
+      "f000054",
+      "f000048",
+      "f000047",
+      "f000046",
+      "f000045",
+      "f000044",
+      "f000043",
+      "f000042",
+      "f000041",
+      "f000040"
+    ],
+    "accepted_frame_ids": [
+      "f000051",
+      "f000052",
+      "f000050"
+    ],
+    "rejected": [
+      {
+        "source_frame_id": "f000053",
+        "reason": "unverified_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000049",
+        "reason": "changed_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000054",
+        "reason": "unverified_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000048",
+        "reason": "changed_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000047",
+        "reason": "changed_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000046",
+        "reason": "changed_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000045",
+        "reason": "unverified_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000044",
+        "reason": "changed_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000043",
+        "reason": "changed_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000042",
+        "reason": "changed_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000041",
+        "reason": "changed_camera_geometry"
+      },
+      {
+        "source_frame_id": "f000040",
+        "reason": "changed_camera_geometry"
+      }
+    ],
+    "region_exclusions": [
+      {
+        "source_frame_id": "f000051",
+        "stale_ink_pixels": 0,
+        "missing_terminal_ink_pixels": 438
+      },
+      {
+        "source_frame_id": "f000052",
+        "stale_ink_pixels": 0,
+        "missing_terminal_ink_pixels": 582
+      },
+      {
+        "source_frame_id": "f000050",
+        "stale_ink_pixels": 89,
+        "missing_terminal_ink_pixels": 1365
+      }
+    ]
+  },
+  "inpainting": false,
+  "spatial_interpolation": false,
+  "roi_pixel_box": [
+    0,
+    0,
+    640,
+    360
+  ],
+  "photometric_adjustment": false,
+  "unresolved_pixels": "retain selected original"
+}

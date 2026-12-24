@@ -1,0 +1,78 @@
+{
+  "source_index": [
+    "f000994"
+  ],
+  "transforms": {
+    "f000994": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/after-v5/p00055.scene-sources.npz",
+  "alignment_rejected": [
+    "f000993",
+    "f000995",
+    "f000992",
+    "f000991",
+    "f000990",
+    "f000989",
+    "f000996",
+    "f000997",
+    "f000998",
+    "f000999",
+    "f001000",
+    "f001001",
+    "f001002",
+    "f000980",
+    "f001008",
+    "f001016",
+    "f001023",
+    "f001031",
+    "f001003"
+  ],
+  "content_rejected": [],
+  "candidate_pages": {
+    "f000994": "p00055",
+    "f000993": "p00055",
+    "f000995": "p00055",
+    "f000992": "p00055",
+    "f000991": "p00055",
+    "f000990": "p00055",
+    "f000989": "p00055",
+    "f000996": "p00056",
+    "f000997": "p00056",
+    "f000998": "p00056",
+    "f000999": "p00056",
+    "f001000": "p00056",
+    "f001001": "p00056",
+    "f001002": "p00056",
+    "f000980": "p00054",
+    "f001008": "p00056",
+    "f001016": "p00056",
+    "f001023": "p00056",
+    "f001031": "p00056",
+    "f001003": "p00056"
+  },
+  "regions": [],
+  "candidate_checks": [
+    {
+      "frame_id": "f000994",
+      "page_id": "p00055",
+      "person_board_pixels": 24203,
+      "invalid_board_pixels": 0
+    }
+  ],
+  "rule": "camera-connected representatives, independent clear-source verification, known temporal content protected, unknown regions require two witnessed observations",
+  "temporal_evidence": "cache/pages/77f38c90f1215cb303f0/p00055.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from lecture2doc.launcher import PROJECT, same_server
-from lecture2doc.server import code_revision, create_app
+from easylecture.launcher import PROJECT, same_server
+from easylecture.server import code_revision, create_app
 import hashlib
 from pathlib import Path
 
@@ -19,7 +19,7 @@ def test_running_server_identity_and_fresh_assets(tmp_path):
 
 
 def test_changed_script_has_new_url_even_without_server_restart(tmp_path, monkeypatch):
-    from lecture2doc import server
+    from easylecture import server
     package = tmp_path / "package"
     static = package / "static"
     static.mkdir(parents=True)

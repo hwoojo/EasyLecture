@@ -1,15 +1,15 @@
 {
   "variant": "revised",
   "sources": {
-    "lecture2doc/__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
-    "lecture2doc/storage.py": "6f7ee350e9bc69f11acebdb9ccfd70b58107ddaf65fbabb3e06a3f95121c4365",
-    "lecture2doc/media.py": "3b6d288ea81119a2a0e358667e675a97ba0b5a175520dc5043d82496647a2cea",
-    "lecture2doc/vision.py": "c53ca009d2508e8cb189e27397a16746e30098c142e06ab8d7786320020d4ce2",
-    "lecture2doc/reconstruct.py": "a662aa9a5bdc7d3e46ca51beafa951bba585584140c8b91f0171879914ef1215",
-    "lecture2doc/transcript.py": "81bcdeac89a65cf3344a20ccbe5e3f6e6dff9027e9fab6831a72ba855adaf2e5",
-    "lecture2doc/pipeline.py": "07c9be21eb08f0a34ab9614042fabde737f4f74b68f36fdc24b2d4f50105c2ce",
-    "lecture2doc/server.py": "2a495c5da8233e97aa18f8bb124233f9f74cf3edbb93e6b684e195b6fd1b4da7",
-    "lecture2doc/cli.py": "919ab5c160853da48deb930cda48bcc5fde2cc3a4e0f8f2a6b9f18393425e0be"
+    "easylecture/__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+    "easylecture/storage.py": "6f7ee350e9bc69f11acebdb9ccfd70b58107ddaf65fbabb3e06a3f95121c4365",
+    "easylecture/media.py": "3b6d288ea81119a2a0e358667e675a97ba0b5a175520dc5043d82496647a2cea",
+    "easylecture/vision.py": "c53ca009d2508e8cb189e27397a16746e30098c142e06ab8d7786320020d4ce2",
+    "easylecture/reconstruct.py": "a662aa9a5bdc7d3e46ca51beafa951bba585584140c8b91f0171879914ef1215",
+    "easylecture/transcript.py": "81bcdeac89a65cf3344a20ccbe5e3f6e6dff9027e9fab6831a72ba855adaf2e5",
+    "easylecture/pipeline.py": "07c9be21eb08f0a34ab9614042fabde737f4f74b68f36fdc24b2d4f50105c2ce",
+    "easylecture/server.py": "2a495c5da8233e97aa18f8bb124233f9f74cf3edbb93e6b684e195b6fd1b4da7",
+    "easylecture/cli.py": "919ab5c160853da48deb930cda48bcc5fde2cc3a4e0f8f2a6b9f18393425e0be"
   },
   "uses_ground_truth": false
 }

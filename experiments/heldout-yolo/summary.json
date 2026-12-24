@@ -1,0 +1,50 @@
+[
+  {
+    "lecture": "02",
+    "pages": 64,
+    "statuses": {
+      "partial": 37,
+      "unresolved": 18,
+      "original": 9
+    },
+    "flagged": 55,
+    "boundaries": {
+      "camera_or_scene_change": 51,
+      "confirmed_erasure_or_revision": 12,
+      "end_of_video": 1
+    },
+    "same_pages": true
+  },
+  {
+    "lecture": "10",
+    "pages": 69,
+    "statuses": {
+      "partial": 39,
+      "unresolved": 23,
+      "original": 7
+    },
+    "flagged": 62,
+    "boundaries": {
+      "camera_or_scene_change": 63,
+      "confirmed_erasure_or_revision": 5,
+      "end_of_video": 1
+    },
+    "same_pages": true
+  },
+  {
+    "lecture": "18",
+    "pages": 35,
+    "statuses": {
+      "partial": 22,
+      "unresolved": 7,
+      "original": 6
+    },
+    "flagged": 29,
+    "boundaries": {
+      "camera_or_scene_change": 26,
+      "confirmed_erasure_or_revision": 8,
+      "end_of_video": 1
+    },
+    "same_pages": true
+  }
+]

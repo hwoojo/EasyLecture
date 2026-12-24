@@ -1,0 +1,51 @@
+{
+  "source_index": [
+    "f000155"
+  ],
+  "transforms": {
+    "f000155": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ]
+  },
+  "maps": "candidate-search-eval/after-v5/p00008.scene-sources.npz",
+  "alignment_rejected": [],
+  "content_rejected": [],
+  "candidate_pages": {
+    "f000155": "p00008",
+    "f000154": "p00008",
+    "f000156": "p00008",
+    "f000153": "p00008",
+    "f000157": "p00008",
+    "f000158": "p00008",
+    "f000152": "p00008",
+    "f000151": "p00008",
+    "f000125": "p00008",
+    "f000130": "p00008",
+    "f000135": "p00008",
+    "f000140": "p00008",
+    "f000145": "p00008",
+    "f000150": "p00008",
+    "f000161": "p00008",
+    "f000159": "p00008",
+    "f000174": "p00009",
+    "f000175": "p00009",
+    "f000095": "p00007",
+    "f000112": "p00007"
+  },
+  "regions": [],
+  "candidate_checks": [],
+  "rule": "camera-connected representatives, independent clear-source verification, known temporal content protected, unknown regions require two witnessed observations",
+  "temporal_evidence": "cache/pages/77f38c90f1215cb303f0/p00008.evidence.npz",
+  "legacy_erasure_barriers": [],
+  "unobserved_rendering": "original pixels retained; unknown mask saved separately",
+  "inpainting": false
+}

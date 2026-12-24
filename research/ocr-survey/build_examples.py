@@ -4,7 +4,7 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from lecture2doc.storage import read,write,digest
+from easylecture.storage import read,write,digest
 root=Path(__file__).resolve().parent;out=root/'examples';out.mkdir(exist_ok=True)
 examples=[('01-formula','lecture01',1,[.06,.25,.50,.66],'Equation and nearby prose'),('01-prose','lecture01',2,[.40,.47,.94,.83],'Handwritten explanation / inline symbols'),('02-matrix','lecture02-testing',2,[.38,.33,.96,.83],'Matrix / reduction arrows / labels'),('02-multiblock','lecture02-testing',15,[.06,.20,.55,.85],'Multiple matrices / bracket grouping'),('06-symbols','lecture06-additional',5,[.35,.20,.68,.85],'Faint writing / coloured vectors'),('01-diagram','lecture01',1,[.53,.14,.93,.58],'Graph with mathematical labels')]
 rows=[];panels=[]

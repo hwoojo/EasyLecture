@@ -1,0 +1,90 @@
+{
+  "person": null,
+  "ink": null,
+  "person_stage": null,
+  "checkpoints": {
+    "person": null,
+    "ink": null
+  },
+  "seconds": 3.0154451220005285,
+  "cases": [
+    {
+      "lecture": "stanford-writing-record",
+      "case": 0,
+      "start": 4,
+      "end": 15,
+      "pages": 1,
+      "directory": "stanford-writing-record-00",
+      "status": "original",
+      "reason": "insufficient_compatible_observations",
+      "selected": 13.5135,
+      "provenance": null,
+      "metrics": {
+        "A": {
+          "precision": 0.6630196936542669,
+          "recall": 0.7715841742751882,
+          "f1": 0.7131940939135568,
+          "gt_pixels": 6243,
+          "predicted_pixels": 8683,
+          "gt_components_area_ge_10": 20,
+          "component_coverage_at_80pct": 0.75
+        },
+        "B": {
+          "precision": 0.6630196936542669,
+          "recall": 0.7715841742751882,
+          "f1": 0.7131940939135568,
+          "gt_pixels": 6243,
+          "predicted_pixels": 8683,
+          "gt_components_area_ge_10": 20,
+          "component_coverage_at_80pct": 0.75
+        }
+      }
+    },
+    {
+      "lecture": "stanford-writing-record",
+      "case": 1,
+      "start": 20,
+      "end": 27.5,
+      "pages": 1,
+      "directory": "stanford-writing-record-01",
+      "status": "partial",
+      "reason": "observed_hidden_writing_recovered",
+      "selected": 25.5255,
+      "provenance": "stanford-writing-record-01/p00000.provenance.json",
+      "metrics": {
+        "A": {
+          "precision": 0.2893469250588104,
+          "recall": 0.32820759250360404,
+          "f1": 0.3075545720132311,
+          "gt_pixels": 6243,
+          "predicted_pixels": 8927,
+          "gt_components_area_ge_10": 20,
+          "component_coverage_at_80pct": 0.1
+        },
+        "B": {
+          "precision": 0.2893469250588104,
+          "recall": 0.32820759250360404,
+          "f1": 0.3075545720132311,
+          "gt_pixels": 6243,
+          "predicted_pixels": 8927,
+          "gt_components_area_ge_10": 20,
+          "component_coverage_at_80pct": 0.1
+        }
+      }
+    }
+  ],
+  "averages": {
+    "A": {
+      "recall": 0.5498958833893961,
+      "precision": 0.47618330935653863,
+      "f1": 0.510374332963394
+    },
+    "B": {
+      "recall": 0.5498958833893961,
+      "precision": 0.47618330935653863,
+      "f1": 0.510374332963394
+    }
+  },
+  "model_calls": 0,
+  "mean_model_ms": null
+}

@@ -9,10 +9,10 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]),str(Path(__file__).resolve().parent)]
-from lecture2doc.pages import observations,group_pages
-from lecture2doc.page_restore import restore_page
-from lecture2doc.vision import Config,small,measure_features
-from lecture2doc.storage import read,write,digest
+from easylecture.pages import observations,group_pages
+from easylecture.page_restore import restore_page
+from easylecture.vision import Config,small,measure_features
+from easylecture.storage import read,write,digest
 from accessmath_run import hardlink_or_copy
 from accessmath_evaluate import predicted_ink,score
 p=argparse.ArgumentParser();p.add_argument('--record',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--max-cases',type=int,default=4);a=p.parse_args()

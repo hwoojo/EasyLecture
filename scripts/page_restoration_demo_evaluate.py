@@ -4,8 +4,8 @@ from pathlib import Path
 import cv2,numpy as np
 from PIL import Image,ImageDraw
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]),str(Path(__file__).resolve().parent)]
-from lecture2doc.storage import read,write
-from lecture2doc.page_restore import corrected_patch
+from easylecture.storage import read,write
+from easylecture.page_restore import corrected_patch
 from accessmath_evaluate import predicted_ink,score
 root=Path('experiments/page-restoration/synthetic-complementary');record=root/'record';m=read(record/'manifest.json')
 p=m['board_pages'][0];r=m['page_reconstructions'][0];frames={f['id']:f for f in m['source_frames']}

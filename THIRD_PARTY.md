@@ -1,6 +1,6 @@
 # Sources and licenses
 
-Application modules in `lecture2doc/` are newly written for this workspace. No upstream project runtime source is vendored into the package.
+The application includes a LectureNet inference adapter for the optional deep mode. Its upstream MIT notice is in `easylecture/lecturenet.py`.
 
 Research source snapshots are fetched from these MIT-licensed projects, at the revisions documented in `docs/RESEARCH.md` and `research/benchmark.json`. Their LICENSE files are stored alongside local snapshots and fetched by `research/benchmark_upstream.py --fetch`:
 
@@ -14,6 +14,8 @@ Dependency distributions retain their own licenses and notices. System FFmpeg is
 V1 OCR uses [RapidOCR 3.10.0](https://github.com/RapidAI/RapidOCR) (Apache-2.0), ONNX Runtime (MIT), and converted PaddleOCR PP-OCRv6 / Korean PP-OCRv5 models, distributed by their upstream projects under Apache-2.0. Model attribution is described in [RapidOCR model licenses](https://github.com/RapidAI/RapidOCR/blob/main/MODEL_LICENSES.md) and [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE). Model files are downloaded locally to `models/ocr/`; source URLs and SHA-256 hashes are preserved in `models/ocr/*.json` and OCR results. No model runtime source was copied into application modules.
 
 Optional speech transcription downloads [Systran faster-whisper tiny](https://huggingface.co/Systran/faster-whisper-tiny) or [base](https://huggingface.co/Systran/faster-whisper-base) CTranslate2 conversions of OpenAI Whisper. Their upstream model cards specify MIT licensing, and the original [OpenAI Whisper project](https://github.com/openai/whisper) is MIT-licensed. Model files are stored locally under `models/whisper/<name>/`; snapshot identifiers and SHA-256 hashes are recorded in `models/whisper/index.json`. Model weights are excluded from source control.
+
+Segmentation experiments use the public [MediaPipe image segmenter](https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter), the [OpenCV Zoo PP-HumanSeg export](https://github.com/opencv/opencv_zoo/tree/main/models/human_segmentation_pphumanseg), [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26) and the [FCN-LectureNet V34 release](https://github.com/kdavila/lecturemath/blob/245d58a20393166addacb9ece75326ef3455b16f/ACCESS2021_release/README.md). The LectureNet inference adapter follows the upstream MIT-licensed model architecture. Checkpoint URLs and hashes are recorded in [the model index](models/segmentation/index.json). Model files are downloaded separately.
 
 Real example media and derived real-lecture comparisons:
 

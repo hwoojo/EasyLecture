@@ -1,0 +1,371 @@
+{
+  "fast": {
+    "source_sha256": "088023ae0511c9947e522589b42484f9467dc135ed2acd170fe8abaa5251b01a",
+    "duration": 52.018633333333334,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "frames": 104,
+    "pages": [
+      {
+        "start": 0.0,
+        "end": 20.02,
+        "selected_time": 9.5095,
+        "a_sha256": "fa19fa05752c0cc3cc618c8b22b18611e392c6e03fe66ec1ebed97ceba48c706",
+        "b_sha256": "fa19fa05752c0cc3cc618c8b22b18611e392c6e03fe66ec1ebed97ceba48c706",
+        "b_status": "original",
+        "b_reason": "no_substantial_board_occluder",
+        "b_sources": [
+          "f000019"
+        ]
+      },
+      {
+        "start": 20.02,
+        "end": 52.018633333333334,
+        "selected_time": 44.044,
+        "a_sha256": "9538380a06cacfa9ed5f4ba3c6c7f794bac861cb379820e5356262e5615bd793",
+        "b_sha256": "9538380a06cacfa9ed5f4ba3c6c7f794bac861cb379820e5356262e5615bd793",
+        "b_status": "original",
+        "b_reason": "no_substantial_board_occluder",
+        "b_sources": [
+          "f000088"
+        ]
+      }
+    ],
+    "runs": {
+      "before": {
+        "elapsed_seconds": 23.786,
+        "timings": {
+          "input": {
+            "elapsed_seconds": 0.032,
+            "cache_hit": false
+          },
+          "decode": {
+            "elapsed_seconds": 3.482,
+            "cache_hit": false
+          },
+          "analysis": {
+            "elapsed_seconds": 6.95,
+            "cache_hit": false
+          },
+          "pages": {
+            "elapsed_seconds": 5.647,
+            "cache_hit": false
+          },
+          "transcript": {
+            "elapsed_seconds": 0.0,
+            "status": "skipped"
+          },
+          "reconstruction": {
+            "elapsed_seconds": 7.554,
+            "cache_hit": false
+          },
+          "page-restoration": {
+            "elapsed_seconds": 0.113,
+            "cache_hit": false
+          }
+        },
+        "diagnostic_count": 8
+      },
+      "after-diagnostic": {
+        "elapsed_seconds": 18.714,
+        "timings": {
+          "input": {
+            "elapsed_seconds": 0.024,
+            "cache_hit": false
+          },
+          "decode": {
+            "elapsed_seconds": 3.468,
+            "cache_hit": false
+          },
+          "analysis": {
+            "elapsed_seconds": 7.172,
+            "cache_hit": false
+          },
+          "pages": {
+            "elapsed_seconds": 0.488,
+            "cache_hit": false
+          },
+          "transcript": {
+            "elapsed_seconds": 0.0,
+            "status": "skipped"
+          },
+          "reconstruction": {
+            "elapsed_seconds": 7.439,
+            "cache_hit": false
+          },
+          "page-restoration": {
+            "elapsed_seconds": 0.113,
+            "cache_hit": false
+          }
+        },
+        "diagnostic_count": 8
+      },
+      "after-cold": {
+        "elapsed_seconds": 10.827,
+        "timings": {
+          "input": {
+            "elapsed_seconds": 0.035,
+            "cache_hit": false
+          },
+          "decode": {
+            "elapsed_seconds": 3.469,
+            "cache_hit": false
+          },
+          "analysis": {
+            "elapsed_seconds": 6.715,
+            "cache_hit": false
+          },
+          "pages": {
+            "elapsed_seconds": 0.487,
+            "cache_hit": false
+          },
+          "transcript": {
+            "elapsed_seconds": 0.0,
+            "status": "skipped"
+          },
+          "reconstruction": {
+            "elapsed_seconds": 0.0,
+            "cache_hit": false,
+            "status": "skipped"
+          },
+          "page-restoration": {
+            "elapsed_seconds": 0.113,
+            "cache_hit": false
+          }
+        },
+        "diagnostic_count": 0
+      },
+      "after": {
+        "elapsed_seconds": 0.034,
+        "timings": {
+          "input": {
+            "elapsed_seconds": 0.02,
+            "cache_hit": false
+          },
+          "decode": {
+            "elapsed_seconds": 0.0,
+            "cache_hit": true
+          },
+          "analysis": {
+            "elapsed_seconds": 0.001,
+            "cache_hit": true
+          },
+          "pages": {
+            "elapsed_seconds": 0.0,
+            "cache_hit": true
+          },
+          "transcript": {
+            "elapsed_seconds": 0.0,
+            "status": "skipped"
+          },
+          "reconstruction": {
+            "elapsed_seconds": 0.0,
+            "cache_hit": false,
+            "status": "skipped"
+          },
+          "page-restoration": {
+            "elapsed_seconds": 0.0,
+            "cache_hit": true
+          }
+        },
+        "diagnostic_count": 0
+      }
+    }
+  },
+  "deep": {
+    "source_sha256": "93c08a5048dd17668e9e663294fbd87bfaebcaca9f0ad0f8c3aa4a9ff3483e60",
+    "duration": 8.08,
+    "resolution": [
+      640,
+      360
+    ],
+    "frames": 16,
+    "pages": [
+      {
+        "start": 0.0,
+        "end": 8.08,
+        "selected_time": 2.6,
+        "a_sha256": "8e4c61a2e4ac515a2edbea0ee8b387b777f91d457c1441d51779d0047892348a",
+        "b_sha256": "8e4c61a2e4ac515a2edbea0ee8b387b777f91d457c1441d51779d0047892348a",
+        "b_status": "original",
+        "b_reason": "no_safe_hidden_writing_gain",
+        "b_sources": [
+          "f000005"
+        ]
+      }
+    ],
+    "runs": {
+      "deep-before": {
+        "elapsed_seconds": 12.579,
+        "timings": {
+          "input": {
+            "elapsed_seconds": 0.006,
+            "cache_hit": false
+          },
+          "decode": {
+            "elapsed_seconds": 0.127,
+            "cache_hit": false
+          },
+          "analysis": {
+            "elapsed_seconds": 0.841,
+            "cache_hit": false
+          },
+          "pages": {
+            "elapsed_seconds": 9.392,
+            "cache_hit": false
+          },
+          "transcript": {
+            "elapsed_seconds": 0.0,
+            "status": "skipped"
+          },
+          "reconstruction": {
+            "elapsed_seconds": 1.058,
+            "cache_hit": false
+          },
+          "page-restoration": {
+            "elapsed_seconds": 1.15,
+            "cache_hit": false
+          }
+        },
+        "diagnostic_count": 6
+      },
+      "deep-after": {
+        "elapsed_seconds": 13.834,
+        "timings": {
+          "input": {
+            "elapsed_seconds": 0.009,
+            "cache_hit": false
+          },
+          "decode": {
+            "elapsed_seconds": 0.192,
+            "cache_hit": false
+          },
+          "analysis": {
+            "elapsed_seconds": 1.461,
+            "cache_hit": false
+          },
+          "pages": {
+            "elapsed_seconds": 10.953,
+            "cache_hit": false
+          },
+          "transcript": {
+            "elapsed_seconds": 0.0,
+            "status": "skipped"
+          },
+          "reconstruction": {
+            "elapsed_seconds": 0.0,
+            "cache_hit": false,
+            "status": "skipped"
+          },
+          "page-restoration": {
+            "elapsed_seconds": 1.212,
+            "cache_hit": false
+          }
+        },
+        "diagnostic_count": 0
+      }
+    }
+  },
+  "partial": {
+    "source_sha256": "51fd05658cead3fb76f2497af8cb9b19bb7bfb3463caf8e87d094480cce99602",
+    "duration": 34.0,
+    "resolution": [
+      640,
+      360
+    ],
+    "frames": 66,
+    "pages": [
+      {
+        "start": 0.0,
+        "end": 34.0,
+        "selected_time": 19.76,
+        "a_sha256": "8689ba7c80a6848e4811312bf31b2151050b08c33b89db4542d669f039daff58",
+        "b_sha256": "290e8583b2f363e727b907df42ec46bdd09f3e3602f68811d932eb9c6c415d69",
+        "b_status": "partial",
+        "b_reason": "observed_hidden_writing_recovered",
+        "b_sources": [
+          "f000033",
+          "f000035",
+          "f000036",
+          "f000037",
+          "f000038",
+          "f000040",
+          "f000052"
+        ]
+      }
+    ],
+    "runs": {
+      "physics-fast": {
+        "elapsed_seconds": 4.016,
+        "timings": {
+          "input": {
+            "elapsed_seconds": 0.013,
+            "cache_hit": false
+          },
+          "decode": {
+            "elapsed_seconds": 0.0,
+            "cache_hit": true
+          },
+          "analysis": {
+            "elapsed_seconds": 0.001,
+            "cache_hit": true
+          },
+          "pages": {
+            "elapsed_seconds": 1.429,
+            "cache_hit": false
+          },
+          "transcript": {
+            "elapsed_seconds": 0.0,
+            "status": "skipped"
+          },
+          "reconstruction": {
+            "elapsed_seconds": 0.001,
+            "cache_hit": true
+          },
+          "page-restoration": {
+            "elapsed_seconds": 2.555,
+            "cache_hit": false
+          }
+        },
+        "diagnostic_count": 22
+      },
+      "physics-after": {
+        "elapsed_seconds": 8.279,
+        "timings": {
+          "input": {
+            "elapsed_seconds": 0.012,
+            "cache_hit": false
+          },
+          "decode": {
+            "elapsed_seconds": 1.238,
+            "cache_hit": false
+          },
+          "analysis": {
+            "elapsed_seconds": 5.485,
+            "cache_hit": false
+          },
+          "pages": {
+            "elapsed_seconds": 0.37,
+            "cache_hit": false
+          },
+          "transcript": {
+            "elapsed_seconds": 0.0,
+            "status": "skipped"
+          },
+          "reconstruction": {
+            "elapsed_seconds": 0.0,
+            "cache_hit": false,
+            "status": "skipped"
+          },
+          "page-restoration": {
+            "elapsed_seconds": 1.166,
+            "cache_hit": false
+          }
+        },
+        "diagnostic_count": 0
+      }
+    }
+  }
+}

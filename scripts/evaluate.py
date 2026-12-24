@@ -9,9 +9,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lecture2doc.pipeline import process
-from lecture2doc.storage import write
-from lecture2doc.vision import Config
+from easylecture.pipeline import process
+from easylecture.storage import write
+from easylecture.vision import Config
 from fixtures import generate, render
 
 
@@ -65,7 +65,7 @@ def main():
     p.add_argument("--record", type=Path, help="기존 실제 영상 분석 결과의 비교 이미지 생성 (정답 없음)")
     args = p.parse_args()
     if args.record:
-        from lecture2doc.storage import read
+        from easylecture.storage import read
         result = compare(args.record, read(args.record / "manifest.json"))
         write(args.record / "comparison-summary.json", result)
         return
@@ -78,7 +78,7 @@ def main():
         report[name] = compare(folder, m, name)
         report[name]["elapsed_seconds"] = m["elapsed_seconds"]
     write(args.root / "report.json", report)
-    html = '<!doctype html><meta charset="utf-8"><title>Lecture2Doc quality comparison</title><style>body{font:16px system-ui;margin:30px;background:#f5f7f2}img{max-width:100%}section{margin:40px 0}</style><h1>Execution ≠ preservation quality</h1><p>FIRST OBSERVATION / A: SELECTED / B: RESULT / GROUND TRUTH</p>'
+    html = '<!doctype html><meta charset="utf-8"><title>EasyLecture quality comparison</title><style>body{font:16px system-ui;margin:30px;background:#f5f7f2}img{max-width:100%}section{margin:40px 0}</style><h1>Execution ≠ preservation quality</h1><p>FIRST OBSERVATION / A: SELECTED / B: RESULT / GROUND TRUTH</p>'
     for name, item in report.items():
         html += f'<section><h2>{name}: {item["states"]} states</h2><a href="{name}/quality.json">Quality measurements</a>'
         html += ''.join(f'<img src="{name}/{path}" loading="lazy">' for path in item["comparisons"])+"</section>"

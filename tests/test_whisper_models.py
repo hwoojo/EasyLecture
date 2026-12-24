@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from lecture2doc.transcript import resolve_whisper_model
+from easylecture.transcript import resolve_whisper_model
 
 
 def test_shared_alias_and_explicit_folder(tmp_path, monkeypatch):
@@ -13,7 +13,7 @@ def test_shared_alias_and_explicit_folder(tmp_path, monkeypatch):
     tiny.mkdir(parents=True)
     (tiny / "model.bin").write_bytes(b"model")
     (tiny / "config.json").write_text("{}")
-    monkeypatch.setenv("LECTURE2DOC_WHISPER_MODELS", str(shared))
+    monkeypatch.setenv("EASYLECTURE_WHISPER_MODELS", str(shared))
     assert resolve_whisper_model("tiny") == tiny
     assert resolve_whisper_model(str(tiny)) == tiny
     with pytest.raises(FileNotFoundError):
@@ -22,7 +22,7 @@ def test_shared_alias_and_explicit_folder(tmp_path, monkeypatch):
 
 def test_download_uses_shared_folder(tmp_path, monkeypatch):
     shared = tmp_path / "whisper"
-    monkeypatch.setenv("LECTURE2DOC_WHISPER_MODELS", str(shared))
+    monkeypatch.setenv("EASYLECTURE_WHISPER_MODELS", str(shared))
     calls = []
     def download(name, **kwargs):
         calls.append((name, kwargs))

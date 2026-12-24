@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]),str(Path(__file__).resolve().parent)]
 import numpy as np
-from lecture2doc.vision import Config,small,measure_features
-from lecture2doc.pages import group_pages
+from easylecture.vision import Config,small,measure_features
+from easylecture.pages import group_pages
 from fixtures import render,SCENARIOS
 for name in SCENARIOS:
     inks=[];masks=[];sharp=[];frames=[]

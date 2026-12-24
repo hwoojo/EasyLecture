@@ -1,0 +1,151 @@
+{
+  "faster_whisper": "1.2.1",
+  "ctranslate2": "4.9.0",
+  "conditions": "Jetson Orin NX CPU INT8, 4 threads, local-only model load and one-second silent waveform forced decode; not speech accuracy or speed benchmark",
+  "models": [
+    {
+      "name": "tiny",
+      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/tiny",
+      "runtime": {
+        "load_and_silent_decode_seconds": 0.853,
+        "device": "cpu",
+        "compute_type": "int8",
+        "threads": 4
+      },
+      "files": {
+        "vocabulary.txt": {
+          "bytes": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        },
+        "model.bin": {
+          "bytes": 75538270,
+          "sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+        },
+        "config.json": {
+          "bytes": 2249,
+          "sha256": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8"
+        },
+        "tokenizer.json": {
+          "bytes": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        }
+      }
+    },
+    {
+      "name": "base",
+      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/base",
+      "runtime": {
+        "load_and_silent_decode_seconds": 1.373,
+        "device": "cpu",
+        "compute_type": "int8",
+        "threads": 4
+      },
+      "files": {
+        "vocabulary.txt": {
+          "bytes": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        },
+        "model.bin": {
+          "bytes": 145217532,
+          "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9"
+        },
+        "config.json": {
+          "bytes": 2309,
+          "sha256": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a"
+        },
+        "tokenizer.json": {
+          "bytes": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        }
+      }
+    },
+    {
+      "name": "small",
+      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/small",
+      "runtime": {
+        "load_and_silent_decode_seconds": 4.128,
+        "device": "cpu",
+        "compute_type": "int8",
+        "threads": 4
+      },
+      "files": {
+        "vocabulary.txt": {
+          "bytes": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        },
+        "model.bin": {
+          "bytes": 483546902,
+          "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+        },
+        "config.json": {
+          "bytes": 2370,
+          "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828"
+        },
+        "tokenizer.json": {
+          "bytes": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        }
+      }
+    },
+    {
+      "name": "medium",
+      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/medium",
+      "runtime": {
+        "load_and_silent_decode_seconds": 10.846,
+        "device": "cpu",
+        "compute_type": "int8",
+        "threads": 4
+      },
+      "files": {
+        "vocabulary.txt": {
+          "bytes": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        },
+        "model.bin": {
+          "bytes": 1527906378,
+          "sha256": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae"
+        },
+        "config.json": {
+          "bytes": 2257,
+          "sha256": "3622a2ddc41ec0e0fd4e68c13c6830f03b90c38d89aaad184de02c8c642cf807"
+        },
+        "tokenizer.json": {
+          "bytes": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        }
+      }
+    },
+    {
+      "name": "large-v3",
+      "path": "/home/smarcle48/easylecture-service/shared/models/whisper/large-v3",
+      "runtime": {
+        "load_and_silent_decode_seconds": 22.916,
+        "device": "cpu",
+        "compute_type": "int8",
+        "threads": 4
+      },
+      "files": {
+        "vocabulary.json": {
+          "bytes": 1068114,
+          "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+        },
+        "model.bin": {
+          "bytes": 3087284237,
+          "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1"
+        },
+        "preprocessor_config.json": {
+          "bytes": 340,
+          "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+        },
+        "config.json": {
+          "bytes": 2394,
+          "sha256": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9"
+        },
+        "tokenizer.json": {
+          "bytes": 2480617,
+          "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca"
+        }
+      }
+    }
+  ]
+}

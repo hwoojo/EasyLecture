@@ -2,9 +2,9 @@ import sys
 from pathlib import Path
 import cv2
 import numpy as np
-from lecture2doc.page_restore import restore_page
-from lecture2doc.storage import read
-from lecture2doc.vision import Config
+from easylecture.page_restore import restore_page
+from easylecture.storage import read
+from easylecture.vision import Config
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from fixtures import render,board
 
@@ -74,7 +74,7 @@ def test_different_visible_writing_is_rejected(tmp_path):
 
 
 def test_illumination_coefficients_are_replayable_and_do_not_move_writing():
-    from lecture2doc.page_restore import illumination_fit,corrected_patch
+    from easylecture.page_restore import illumination_fit,corrected_patch
     im=np.full((120,200,3),180,np.uint8)
     cv2.putText(im,'x=2',(60,75),cv2.FONT_HERSHEY_SIMPLEX,1,(30,30,30),2)
     donor=(im.astype('int16')+18).astype('uint8')
@@ -86,7 +86,7 @@ def test_illumination_coefficients_are_replayable_and_do_not_move_writing():
 
 
 def test_terminal_target_can_bridge_motion_boundaries_but_not_erasures(tmp_path):
-    from lecture2doc.vision import small,measure_features
+    from easylecture.vision import small,measure_features
     images=[render('occlusion',i*.5,white=True)[0] for i in range(16)]
     frames,page,state,folder=setup_sources(tmp_path,images)
     truth=board(2,white=True)
@@ -115,7 +115,7 @@ def test_missing_state_evidence_preserves_original(tmp_path):
 
 
 def test_temporal_absence_prevents_resurrecting_old_writing(tmp_path):
-    from lecture2doc.vision import small,measure_features
+    from easylecture.vision import small,measure_features
     images=[render('occlusion',i*.5,white=True)[0] for i in range(16)]
     frames,page,state,folder=setup_sources(tmp_path,images)
     shape=small(images[0],Config()).shape[:2]
@@ -134,8 +134,8 @@ def test_temporal_absence_prevents_resurrecting_old_writing(tmp_path):
 
 
 def test_temporal_restoration_replays_source_and_brightness_evidence(tmp_path):
-    from lecture2doc.vision import small,measure_features
-    from lecture2doc.page_restore import corrected_patch
+    from easylecture.vision import small,measure_features
+    from easylecture.page_restore import corrected_patch
     images=[render('occlusion',i*.5,white=True)[0] for i in range(16)]
     frames,page,state,folder=setup_sources(tmp_path,images)
     target=measure_features(small(board(2,white=True),Config()),'whiteboard')['ink']
@@ -154,7 +154,7 @@ def test_temporal_restoration_replays_source_and_brightness_evidence(tmp_path):
 
 
 def test_border_safety_margin_alone_never_triggers_restoration(tmp_path):
-    from lecture2doc.vision import small,measure_features
+    from easylecture.vision import small,measure_features
     image=board(2,white=True);image[:,0:70]=(30,30,30)
     frames,page,state,folder=setup_sources(tmp_path,[image.copy() for _ in range(8)])
     measured=measure_features(small(cv2.imread(str(tmp_path/frames[page['selected_frame_id']]['image'])),Config()),'whiteboard')

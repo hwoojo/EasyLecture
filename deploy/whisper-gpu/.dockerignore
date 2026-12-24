@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!requirements.txt
+!server.py
+!artifacts/
+!artifacts/ct2/
+!artifacts/ct2/lib/
+!artifacts/ct2/lib/**
+!artifacts/wheels/
+!artifacts/wheels/**
+!Dockerfile.builder
+!build.sh
